@@ -244,3 +244,20 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Seven R216 axiom reports passed.")
           PY
+      - name: Check R217 Boolean-ring PC restriction
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean R217.lean | tee axioms-r217.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r217.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"monomial_restrict","degree_restrict","pc_degree","pc_restrict","misothy_retractable_pc_iff"}
+          reports = re.findall(r"'RiemannR217\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Five R217 axiom reports passed.")
+          PY
