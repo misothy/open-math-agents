@@ -58,3 +58,7 @@ In this directory, with elan installed: `lake build` then `lean R202.lean`. Insp
 ## Independent finite checks (executed in the R202 research container)
 
 R50: 278 truth sets. R55: 441 cover instances, 3,354 subset checks, 8 gadget assignments. R68: 8,192 exhaustive case/point checks, 1,000 joint-count instances, 100 width-three parsimonious reductions. R196–197: 3,608 polynomials, 287 false-claim game checks, 14,919 first-deviation checks. Total 31,746 counted test cases (441 cover instances are not added again). No detected counterexamples. These finite checks are not kernel proof certificates. All scientific novelty remains unestablished.
+
+## Consolidated R50–51 theorem (R218)
+
+[Misothy Rigidity Transform — unified manuscript](R218.md) · [Lean source](R218.lean) · [successful kernel audit](https://github.com/misothy/open-math-agents/actions/runs/46095010849). The actual CNF now has one theorem covering satisfiability, three-tag bijection, stabilizer dichotomy, resolution length/width and Boolean-ring PC degree, plus a separate exact enumeration theorem. Treewidth and novelty review remain outstanding.
