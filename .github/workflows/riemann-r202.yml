@@ -300,3 +300,20 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Ten R218 axiom reports passed.")
           PY
+      - name: Check R219 tree decomposition and encoding
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean R219.lean | tee axioms-r219.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r219.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"root_walk","lifted_connected","extra_clause_cover","misothy_r50_tree_decomposition","variable_list_length","clause_list_length","emitted_exact"}
+          reports = re.findall(r"'RiemannR219\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Seven R219 axiom reports passed.")
+          PY
