@@ -1,0 +1,9 @@
+{
+  "random_instances": 350,
+  "algebra_checks": 1400,
+  "path_vector_checks": 4892,
+  "point_updates": 4542,
+  "initial_colliding_rows": 879,
+  "collision_negative_control": "pass",
+  "status": "pass"
+}
