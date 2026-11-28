@@ -119,9 +119,81 @@ theorem node_equality (n c D K m b : Nat) (mid : Nat × Tree)
   exact ⟨hsum,hpoint,weighted_eq_point (mid::others) Prod.fst
     (fun x => score D x.2) c D K m hchild hwe⟩
 
+/-- Exact rational schedule equations, without division. U is c times
+the scaled child rejection probability at a frontier equality node. -/
+theorem node_schedule (n c D K m b : Nat) (mid : Nat × Tree)
+    (others : List (Nat × Tree)) (hn : 0 < n)
+    (h : Valid n c D K (m+1) (.node b mid others))
+    (he : c*b+(m+1)*K = c*D) :
+    (∀ x ∈ others, x.1*(c*D-m*K) = n*K) ∧
+    mid.1*(c*D-m*K)+c*(n*K) = n*(c*D-m*K) ∧
+    (∀ x ∈ mid::others, 0 < x.1 → c*score D x.2+m*K = c*D) := by
+  obtain ⟨_,hpoint,hchild⟩ := node_equality n c D K m b mid others hn h he
+  obtain ⟨hl,hw,_,_,_⟩ := h
+  have hp : ∀ x ∈ others, x.1*(c*D-m*K) = n*K := by
+    intro x hx
+    by_cases hz : x.1 = 0
+    · have hh := hpoint x hx
+      simp [hz] at hh
+      simp [hz,← hh]
+    · have hs := hchild x (by simp [hx]) (Nat.pos_of_ne_zero hz)
+      have hs' : c*score D x.2 = c*D-m*K := by omega
+      calc
+        _ = x.1*(c*score D x.2) := by rw [hs']
+        _ = c*(x.1*score D x.2) := by ac_rfl
+        _ = n*K := hpoint x hx
+  have hs : (c*D-m*K)*total (others.map Prod.fst) = c*(n*K) := by
+    have hh : total (others.map (fun x => (c*D-m*K)*x.1)) =
+        total (others.map (fun _ => n*K)) := by
+      congr 1
+      apply List.map_congr_left
+      intro x hx
+      simpa [Nat.mul_comm] using hp x hx
+    rw [sum_scale,sum_const,hl] at hh
+    exact hh
+  change mid.1+total (others.map Prod.fst) = n at hw
+  refine ⟨hp,?_,hchild⟩
+  calc
+    _ = (c*D-m*K)*mid.1+(c*D-m*K)*total (others.map Prod.fst) := by
+      rw [hs,Nat.mul_comm (c*D-m*K) mid.1]
+    _ = (c*D-m*K)*(mid.1+total (others.map Prod.fst)) := by
+      rw [Nat.mul_add]
+    _ = _ := by rw [hw,Nat.mul_comm]
+
+/-- Every positive-weight descendant follows the same depth-specific
+schedule equations. Zero-probability branches are unconstrained. -/
+def Schedule (n c D K : Nat) : Nat → Tree → Prop
+  | 0, .leaf => True
+  | 0, .node .. => False
+  | _+1, .leaf => False
+  | m+1, .node _ mid others =>
+    (∀ x ∈ others, x.1*(c*D-m*K) = n*K) ∧
+    mid.1*(c*D-m*K)+c*(n*K) = n*(c*D-m*K) ∧
+    (∀ x ∈ mid::others, 0 < x.1 → Schedule n c D K m x.2)
+
+theorem unique_schedule (n c D K m : Nat) (hn : 0 < n)
+    (t : Tree) (h : Valid n c D K m t)
+    (he : c*score D t+m*K = c*D) :
+    Schedule n c D K m t := by
+  induction m generalizing t with
+  | zero =>
+    cases t with
+    | leaf => trivial
+    | node b mid others => exact False.elim h
+  | succ m ih =>
+    cases t with
+    | leaf => exact False.elim h
+    | node b mid others =>
+      obtain ⟨hp,hm,hch⟩ := node_schedule n c D K m b mid others hn h he
+      refine ⟨hp,hm,?_⟩
+      intro x hx hw
+      exact ih x.2 (h.2.2.2.2 x hx hw) (hch x hx hw)
+
 end RiemannR238
 
 #print axioms RiemannR238.sum_eq_point
 #print axioms RiemannR238.max_eq_point
 #print axioms RiemannR238.weighted_eq_point
 #print axioms RiemannR238.node_equality
+#print axioms RiemannR238.node_schedule
+#print axioms RiemannR238.unique_schedule
