@@ -361,10 +361,10 @@ jobs:
           from pathlib import Path
           s = Path("axioms-r222.log").read_text()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          expected = {"choose_stable","adaptive_stable","exposure_bound","sum_swap","minimax_bound","attainment_identity","single_deletion_two_thirds"}
+          expected = {"choose_stable","adaptive_stable","exposure_bound","sum_swap","minimax_bound","attainment_identity","single_deletion_two_thirds","single_delete_stable","covered_count_le","missed_count_ge","single_deletion_bound"}
           reports = re.findall(r"'RiemannR222\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
           assert {name for name, _ in reports} == expected, reports
           for name, axioms in reports:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
-          print("Seven R222 axiom reports passed.")
+          print("Eleven R222 axiom reports passed.")
           PY
