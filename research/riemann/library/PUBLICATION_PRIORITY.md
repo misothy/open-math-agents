@@ -1,0 +1,29 @@
+# Project Riemann — Publication priority checklist (R207)
+
+Each item must pass statement audit, independent mathematical proof, literature comparison, reproducibility, kernel verification of the full main theorem where feasible, and external review before claiming established novelty. Known results remain useful as formalizations, not original discoveries. Publishing a dated research note is not peer review.
+
+| Priority | Candidate | Historical rounds | Present status | Next acceptance gate |
+|---|---|---|---|---|
+| P01 | Exact soundness–rigidity frontier for biased degree-one sum-check | R196–200, R206–207 | Written frontier proof and finite audit; arithmetic formalization underway | Full finite-field/transcript proof; independent prior-work review |
+| P02 | Width-two joint OBDD tractability | R45–46, R68 | Constituent lemmas verified; width-three hardness has prior work | Establish exact model and compare tractable boundary with literature |
+| P03 | Compact universal SAT rigidification and orbit capacity | R50, R203–205 | Central criterion and compact construction verified; capacity formula written | Formalize orbit enumeration; verify novelty of application |
+| P04 | Explicit linear-circuit separations and label completion | R117–119 | Historical derivations | Recheck upper/lower bounds and known cancellation-free constructions |
+| P05 | Faithful algebra embedding and shared-DAG normalization | R193–194 | Partial candidate | Restore exact statements and verify dimension versus representation claims |
+| P06 | Optimal certified lemma selection and XOR cores | R41–55 | Local identities verified | Compare restricted optimization problems with established proof hardness |
+| P07 | Gap-MCSP and meta-complexity | R187–190 | Historical derivations | Audit promise and representation assumptions |
+| P08 | Succinct hitting sets and modular counting | R176–185 | Conditional claims | Audit padding and quantifiers; no unconditional hardness claim |
+| P09 | Algebraic proof complexity and IPS | R121–145 | Historical derivations | Check transfer assumptions and known literature |
+| P10 | Exact symmetry-aware counting and archived experimental work | R1–40 | Recovered records incomplete | Recover R6–10 and rerun reproducible experiments |
+
+## Publication stages
+
+- [x] Recover historical index (195/200 rounds located).
+- [x] Establish public proof library and external kernel workflow.
+- [x] Add public manuscript index and citation metadata.
+- [x] Correct prior-work attribution for multiplicative sum-check soundness (2016).
+- [ ] Fully formalize a publication's main theorem, not just constituent lemmas.
+- [ ] Obtain independent literature/technical review.
+- [ ] Submit a suitable exact catalogue contribution or a research manuscript to an appropriate venue.
+- [ ] Record real upstream acceptance or peer-review outcome.
+
+Do not confuse repository visibility with readership, citations or scientific acceptance.
