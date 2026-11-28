@@ -29,7 +29,9 @@ theorem neutral_append {I : Type} (x : I → Bool) (rs : List (Rule I))
   | nil =>
     induction is with
     | nil => rfl
-    | cons i is ih => simp [evaluateRules,neutral,ih]
+    | cons i is ih =>
+      change evaluateRules x (is.map neutral) = some false at ih
+      simp [evaluateRules,neutral,ih]
   | cons r rs ih => simp [evaluateRules,ih]
 
 structure Layer (I S : Type) where
@@ -64,8 +66,8 @@ theorem scan_exact {I S : Type} (x : I → Bool) (ls : List (Layer I S))
         evaluateRules,runB]
       cases hf : l.rule.flip (x l.rule.var) <;> cases p <;>
         cases he : evaluateRules x (List.map Layer.rule ls) with
-        | none => simp [hf,he]
-        | some b => cases b <;> simp [hf,he]
+        | none => simp [hf,he,ih,rules]
+        | some b => cases b <;> simp [hf,he,ih,rules]
 
 /-- The scan of a padded/reordered term realizes its original evaluation. -/
 theorem aligned_scan {I S : Type} (x : I → Bool) (T : Term I)
@@ -157,6 +159,7 @@ theorem dp_eq_bits {I S : Type} (a : Bool → Bool) (b : S → Bool)
       | none => simp [pathWeight,he,total_zero]
       | some z => simp [pathWeight,he,total_scale,ih]
     rw [h false,h true]
+    rfl
 
 def inputBits {I S : Type} (x : I → Bool) (ls : List (Layer I S)) :=
   ls.map (fun l => x l.rule.var)
@@ -179,6 +182,7 @@ theorem path_assignment {I S : Type} (a : Bool → Bool) (b : S → Bool)
       have h := ih z
       unfold inputBits evalScan at h
       rw [h,Nat.mul_assoc]
+      rfl
 
 /-- Finite product state and two bit choices per layer. For a table on
 d original states, 2*d entries each with two branch contributions.
