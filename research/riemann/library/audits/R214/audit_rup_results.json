@@ -1,0 +1,8 @@
+{
+  "instances": 5050,
+  "selection_checks": 38860,
+  "rup_checks": 14750,
+  "certificate_checks": 14750,
+  "unsat_promise_checks": 2924,
+  "total_checks": 71284
+}
