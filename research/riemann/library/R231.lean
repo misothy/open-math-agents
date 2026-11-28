@@ -146,10 +146,14 @@ theorem covering_list {X T : Type} (hit : X → T → Bool)
     rw [sum_swap] at h1
     have h2 := sum_le targets
       (fun x => count (miss hit x) (trials pool n)) (fun _ => M^n)
-      (by intro x hx; rw [miss_count]; exact Nat.pow_le_pow_left (hm x hx) n)
+      (by
+        intro x hx
+        change count (miss hit x) (trials pool n) ≤ M^n
+        rw [miss_count]
+        exact Nat.pow_le_pow_left (hm x hx) n)
     rw [sum_const] at h2
-    unfold count at h2
-    omega
+    change pool.length^n ≤ total (targets.map (fun x => count (miss hit x) (trials pool n))) at h1
+    exact False.elim (Nat.not_lt_of_ge (Nat.le_trans h1 h2) hsize)
 
 end RiemannR231
 
