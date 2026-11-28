@@ -47,6 +47,7 @@ theorem misothy_first_cost_minimal (q : Nat) (r : Nat × Nat)
   simp only [firstCosts, List.mem_cons, List.mem_map] at hv
   rcases hv with hv | ⟨w,hw,he⟩
   · rw [hv]
+    exact Nat.le_refl _
   · rw [← he]
     exact Nat.mul_le_mul hr.2 (misothy_costs_ge_false_survival q rs ht w hw)
 
