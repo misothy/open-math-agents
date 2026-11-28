@@ -1,4 +1,4 @@
-# Project Riemann — Publication priority checklist (R221)
+# Project Riemann — Publication priority checklist (R222)
 
 Each item must pass statement audit, independent mathematical proof, literature comparison, reproducibility, kernel verification of the full main theorem where feasible, and external review before claiming established novelty. Known results remain useful as formalizations, not original discoveries. Publishing a dated research note is not peer review.
 
@@ -82,3 +82,7 @@ See [R211](R211.md) for restored historical candidates, explicit external prior-
 ## R221 update
 
 [R221](R221.md) verifies finite natural-weight path sums and exact reversal of deterministic histories; 147 cumulative audited declarations. The original R69 oracle barrier is sharpened in writing to the exact two-cardinality promise-game success frontier, implying qt>=N/2 at 2/3 success for single deletion. Full OBDD compilation/runtime and novelty comparison remain outstanding. PR #16914 is our confirmed first merged contribution; no additional upstream merge.
+
+## R222 update
+
+[R222](R222.md) formalizes the adaptive priority oracle, exposure bound and finite minimax arithmetic. The exact single-deletion finite-randomness optimum is floor(N*C/(2*N-L))/C, achieved by balanced cyclic sampling (written proof). Two executed audits total 394,318 checks. The expanded direct policy-to-lower-bound kernel audit is recorded separately in R222.md. Full multi-deletion combinatorics, cyclic attainment formalization, OBDD complexity proof and external novelty review remain outstanding. PR #16914 remains merged; no further official acceptance.
