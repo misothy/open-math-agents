@@ -1,0 +1,10 @@
+{
+  "seed": 25101,
+  "cases": 460,
+  "rows": 2022,
+  "gates": 4028,
+  "usage": 4028,
+  "treeChecks": 6178,
+  "zeroCols": 425,
+  "repeatedCols": 709
+}
