@@ -68,7 +68,7 @@ theorem take_sum_le {A : Type} (xs : List A) (k : Nat) (f : A → Nat) :
     | nil => simp [total]
     | cons x xs =>
       have h := ih xs
-      simp [total,List.take_succ_cons]
+      change f x + total ((xs.take k).map f) ≤ f x + total (xs.map f)
       omega
 
 /-- All adaptive policies can be replaced, for the deletion promise,
