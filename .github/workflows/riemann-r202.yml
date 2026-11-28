@@ -281,3 +281,22 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Five R217Bridge axiom reports passed.")
           PY
+      - name: Check R218 unified rigidity theorem
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean -o .lake/build/lib/lean/R203.olean R203.lean
+          lake env lean -o .lake/build/lib/lean/R217Bridge.olean R217Bridge.lean
+          lake env lean R218.lean | tee axioms-r218.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r218.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"point_valuation","valuation_point","extra_models_iff","original_models_iff","cnf_model_iff","extensions_length","extensions_mem","extensions_nodup","cnf_enumeration","misothy_rigidity_theorem"}
+          reports = re.findall(r"'RiemannR218\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Ten R218 axiom reports passed.")
+          PY
