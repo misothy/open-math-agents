@@ -474,3 +474,21 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Three R227Joint axiom reports passed.")
           PY
+      - name: Check R228 signature rank certificate
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean -o .lake/build/lib/lean/R210.olean R210.lean
+          lake env lean R228.lean | tee axioms-r228.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r228.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"signature_iff","accept_iff","permutation_blocks","representative","row_basis","independent_blocks","protocol_correct"}
+          reports = re.findall(r"'RiemannR228\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Seven R228 axiom reports passed.")
+          PY
