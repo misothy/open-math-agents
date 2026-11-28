@@ -5,7 +5,7 @@ The two-point test is exact in exponent-two groups. The polynomial bound
 uses Mathlib's actual root theorem, not an assumed root-count property. -/
 namespace RiemannR242
 open Finset Polynomial
-open scoped BigOperators
+open scoped BigOperators Classical
 
 noncomputable def agreement {A X K : Type*} [AddCommGroup K]
     (tags : Finset A) (f : X → A → K) (x y : X) (v : K) : Nat := by
@@ -21,7 +21,15 @@ theorem normalized_eq_iff {X K : Type*} [AddCommGroup K] {m : Nat}
     normalized f a x i = normalized f a y i ↔
       f y i - f x i = f y a - f x a := by
   unfold normalized
-  constructor <;> intro h <;> abel_nf at h ⊢ <;> linear_combination h
+  constructor
+  · intro h
+    calc
+      f y i - f x i = (f y i - f y a) - (f x i - f x a) + (f y a - f x a) := by abel
+      _ = f y a - f x a := by rw [← h]; abel
+  · intro h
+    calc
+      f x i - f x a = (f y i - f y a) - (f y i - f x i) + (f y a - f x a) := by abel
+      _ = f y i - f y a := by rw [h]; abel
 
 /-- Singleton-type lower bound. If a length-r relative signature
 has fewer possible values than inputs, there is a translated collision
@@ -38,8 +46,13 @@ theorem relative_collision {X K : Type*} [Fintype X] [Fintype K]
     simpa using hcard
   have hn : ¬ Function.Injective sig := fun hi =>
     (not_lt_of_ge (Fintype.card_le_of_injective sig hi)) hc
-  push_neg at hn
-  obtain ⟨x,y,hxy,hne⟩ := hn
+  have hw : ∃ x y : X, sig x = sig y ∧ x ≠ y := by
+    by_contra hh
+    apply hn
+    intro x y he
+    by_contra hne
+    exact hh ⟨x,y,he,hne⟩
+  obtain ⟨x,y,hxy,hne⟩ := hw
   refine ⟨x,y,hne,?_⟩
   let B : Finset (Fin m) := Finset.univ.image b
   have hB : B.card = r := by
@@ -78,7 +91,15 @@ theorem constant_code_iff {X K : Type*} [AddCommGroup K] [DecidableEq K]
         (fun i : Fin m => f x i + c = f y i + d) := by
       funext i
       apply propext
-      constructor <;> intro h <;> linear_combination -h
+      constructor
+      · intro h
+        calc
+          f x i + c = f x i + (c-d) + d := by abel
+          _ = f y i + d := by rw [← h]; abel
+      · intro h
+        calc
+          f y i - f x i = (f y i + d) - (f x i + c) + (c-d) := by abel
+          _ = c-d := by rw [← h]; abel
     unfold agreement
     rw [he]
     simpa using (Finset.card_filter_add_card_filter_not
@@ -105,7 +126,7 @@ theorem polynomial_agreement {K A : Type*} [Field K]
   have hsub : B.image alpha ⊆ (p-C v).roots.toFinset := by
     intro x hx
     obtain ⟨a,ha,rfl⟩ := Finset.mem_image.mp hx
-    have ha' := (Finset.mem_filter.mp ha).2
+    have ha' := (Finset.mem_filter.mp (show a ∈ tags.filter (fun a => p.eval (alpha a) = v) from ha)).2
     rw [Multiset.mem_toFinset, Polynomial.mem_roots_sub_C']
     exact ⟨hne,ha'⟩
   calc
@@ -183,17 +204,17 @@ theorem global_upper {X A K : Type*} [AddCommGroup X]
             intro i hi
             have hh := (Finset.mem_filter.mp hi).2.2.2
             simp only [add_zero] at hh
-            exact hv (by linear_combination -hh)
+            exact hv (add_left_cancel (show f x i + v = f x i + 0 from by simpa using hh.symm))
           rw [he,Finset.card_empty]
           exact Nat.zero_le _
         · have hxy : x ≠ x+u := by
             intro he
-            exact hu (by linear_combination -he)
+            exact hu (add_left_cancel (show x+u = x+0 from by simpa using he.symm))
           apply le_trans (Finset.card_le_card ?_) (hcode x (x+u) hxy v)
           intro i hi
           obtain ⟨hi,_,_,he⟩ := Finset.mem_filter.mp hi
           simp only [add_zero] at he
-          exact Finset.mem_filter.mpr ⟨hi,by linear_combination he⟩
+          exact Finset.mem_filter.mpr ⟨hi,by rw [he]; abel⟩
       · apply le_trans (Finset.card_le_card ?_) (htag a ha)
         intro i hi
         exact Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hi).1,(Finset.mem_filter.mp hi).2.2.1⟩
