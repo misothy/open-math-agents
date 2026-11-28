@@ -1,4 +1,4 @@
-# Project Riemann — Publication priority checklist (R219)
+# Project Riemann — Publication priority checklist (R220)
 
 Each item must pass statement audit, independent mathematical proof, literature comparison, reproducibility, kernel verification of the full main theorem where feasible, and external review before claiming established novelty. Known results remain useful as formalizations, not original discoveries. Publishing a dated research note is not peer review.
 
@@ -70,3 +70,7 @@ See [R211](R211.md) for restored historical candidates, explicit external prior-
 ## R219 update
 
 [R219](R219.md): original R50 treewidth upper bound and exact emitted list lengths kernel-verified; matching lower bound proved in writing. 135 cumulative audited declarations. Both official PRs remain open; the competitive proof's original checker rejected compilation, and a corrected 785-character candidate (vs 853) has been pushed to the same PR. Upstream is now `lefttosolve2/open-math-agents`. Next historical candidate: R68–69, preserving original results rather than replacing them.
+
+## R220 milestone: first official accepted mathematical contribution
+
+[PR #16914](https://github.com/lefttosolve2/open-math-agents/pull/16914) merged 2026-11-28 09:06:01 UTC. The corrected 785-character proof replaced the 853-character incumbent after passing the initiative's actual kernel and axiom checker. See [official contribution register](OFFICIAL_CONTRIBUTIONS.md). This is a known-result proof improvement, not a confirmed original theorem. The expository draft remains open. Continue the historical publication queue independently.
