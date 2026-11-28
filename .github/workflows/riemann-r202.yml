@@ -633,3 +633,21 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Five R234 axiom reports passed.")
           PY
+      - name: Check R234 exact extremal trees
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean -o .lake/build/lib/lean/R234.olean R234.lean
+          lake env lean R234Sharp.lean | tee axioms-r234sharp.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r234sharp.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"canonical_valid","canonical_reject","first_wrong_valid","first_wrong_exact"}
+          reports = re.findall(r"'RiemannR234Sharp\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Four R234Sharp axiom reports passed.")
+          PY
