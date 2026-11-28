@@ -21,7 +21,7 @@ jobs:
           lint: false
           use-mathlib-cache: false
           use-github-cache: false
-      - name: Check constituent declarations and allowed axioms
+      - name: Check R202 constituent declarations and allowed axioms
         working-directory: research/riemann/library
         run: |
           set -o pipefail
@@ -38,4 +38,21 @@ jobs:
           for name, axioms in reports:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Eight axiom reports passed.")
+          PY
+      - name: Check R203 semantic rigidity and allowed axioms
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean R203.lean | tee axioms-r203.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r203.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"xorVec_zero","zero_xorVec","xorVec_eq_self","toggle_zero","gate_model_iff","extend_x","label_extend","model_extend","extend_label_of_model","extend_injective","satisfiable_iff","translate_of_zero_mask","global_rigidity","stabilizer_dichotomy"}
+          reports = re.findall(r"'RiemannR203\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Fourteen R203 axiom reports passed.")
           PY
