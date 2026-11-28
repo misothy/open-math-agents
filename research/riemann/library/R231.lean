@@ -95,17 +95,22 @@ theorem not_miss {X T : Type} (hit : X → T → Bool) (x : X) (ts : List T) :
   | nil => simp [miss]
   | cons t ts ih =>
     cases h : hit x t
-    · simp [miss,h,ih,List.mem_cons]
-      constructor
+    · constructor
+      · intro hm
+        have ht : miss hit x ts = false := by simpa [miss,h] using hm
+        obtain ⟨v,hv,hh⟩ := ih.mp ht
+        exact ⟨v,List.mem_cons_of_mem _ hv,hh⟩
       · rintro ⟨v,hv,hh⟩
-        exact ⟨v,Or.inr hv,hh⟩
-      · rintro ⟨v,hv,hh⟩
-        rcases hv with hv | hv
+        rcases List.mem_cons.mp hv with he | he
         · subst v
           simp [h] at hh
-        · exact ⟨v,hv,hh⟩
-    · simp [miss,h]
-      exact ⟨t,by simp,h⟩
+        · have hm := ih.mpr ⟨v,he,hh⟩
+          simp [miss,h,hm]
+    · constructor
+      · intro _
+        exact ⟨t,by simp,h⟩
+      · intro _
+        simp [miss,h]
 
 /-- Exact finite union bound yields a list of n trials hitting every
 listed target. No probability measure or independence axiom is assumed. -/
