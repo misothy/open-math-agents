@@ -660,3 +660,20 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Four R234Sharp axiom reports passed.")
           PY
+      - name: Check R235 one-hot suffix collapse
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean R235.lean | tee axioms-r235.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r235.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"cube_single","literals_exact","literal_suffix_collapse","zero_row"}
+          reports = re.findall(r"'RiemannR235\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Four R235 axiom reports passed.")
+          PY
