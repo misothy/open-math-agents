@@ -60,8 +60,9 @@ theorem adaptive_stable {U : Type} (P : Policy U) (W : U → Bool)
     apply congrArg (List.cons a)
     apply ih
     intro b hb
-    exact h b (by simpa [play,a] using Or.inr hb :
-      b ∈ play P (fun _ => true) (n+1) hist)
+    exact h b (by
+      change b ∈ a :: play P (fun _ => true) n (a::hist)
+      exact List.mem_cons_of_mem _ hb)
 
 def size {U : Type} : Answer U → Nat
   | none => 0
@@ -171,17 +172,17 @@ theorem single_deletion_two_thirds (N L C K : Nat)
     (hN : 0 < N) (hL : L ≤ N) (hC : 0 < C)
     (hK : 2*C ≤ 3*K)
     (hbound : (N+(N-L))*K ≤ N*C) : N ≤ 2*L := by
-  by_contra hn
-  have hlt : 2*L < N := by omega
-  have hpos : 0 < K := by omega
-  have hcoeff : 3*N < 2*(N+(N-L)) := by omega
-  have h1 := Nat.mul_lt_mul_of_pos_right hcoeff hpos
-  have h2 := Nat.mul_le_mul_left 2 hbound
-  have h3 := Nat.mul_le_mul_left N hK
-  rw [Nat.mul_assoc] at h1 h2 h3
-  rw [Nat.mul_comm 3 N] at h1
-  rw [Nat.mul_comm 2 N] at h2
-  omega
+  by_cases hn : N ≤ 2*L
+  · exact hn
+  · have hpos : 0 < K := by omega
+    have hcoeff : 3*N < 2*(N+(N-L)) := by omega
+    have hh : N*(3*K) < N*(2*C) := calc
+      N*(3*K) = (3*N)*K := by ac_rfl
+      _ < (2*(N+(N-L)))*K := Nat.mul_lt_mul_of_pos_right hcoeff hpos
+      _ = 2*((N+(N-L))*K) := by ac_rfl
+      _ ≤ 2*(N*C) := Nat.mul_le_mul_left 2 hbound
+      _ = N*(2*C) := by ac_rfl
+    exact False.elim ((Nat.not_lt_of_ge (Nat.mul_le_mul_left N hK)) hh)
 
 end RiemannR222
 
