@@ -545,3 +545,21 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Eight R230 axiom reports passed.")
           PY
+      - name: Check R230 full tensor probability induction
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean -o .lake/build/lib/lean/R230.olean R230.lean
+          lake env lean R230Probability.lean | tee axioms-r230probability.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r230probability.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"eval_line","tables_length","good_step","tensor_bound"}
+          reports = re.findall(r"'RiemannR230Probability\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Four R230Probability axiom reports passed.")
+          PY
