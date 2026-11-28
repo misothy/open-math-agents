@@ -13,3 +13,8 @@ Second R255 run [46200425131/job 141151139235](https://github.com/misothy/open-m
 ## R256 superseding assessment
 
 R255 final audit all nine passed, 480 cumulative. R254 existence priority downgraded: Hrubes 2015 supplies VNP-complete multilinearizations, opposite units wrap them as GP canonical coefficients. [R256 research note](R256.md) strengthens the precise restriction to width two, occurrence three, |K|>2, with occurrence-two VP upper bound and F2 circuit-size hardness/barrier. Release to research branch for review only, no claim of first answer or upstream merger. Full restricted theorem review and formal scope remain explicit. Next regular batch should rotate to other historical/official research targets.
+
+
+## Final R256 kernel verdict
+
+[Corrected run 46202859453/job 141158783353](https://github.com/misothy/open-math-agents/actions/runs/46202859453/job/141158783353) completed success, source 588510619f3da14cab20a2a998e74b173f5c050c. All 26 named axiom reports directly inspected, only permitted propext, Classical.choice, Quot.sound. Includes actual list-CNF first-falsification/unit coefficient, exact paired projection and signed implication cycle equivalence. Cumulative 506 completed reports (480+26), not a count of independent theorems. Full specific signed DS compiler-to-enumerator bridge and occurrence-two graph/transfer theorem, VNP class transfer and F2 barrier remain written and audited, not end-to-end kernel-certified. No novelty or external acceptance claim.

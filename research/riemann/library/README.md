@@ -89,3 +89,8 @@ Second R255 run [46200425131/job 141151139235](https://github.com/misothy/open-m
 R255 corrected [nine-declaration audit](https://github.com/misothy/open-math-agents/actions/runs/46200621136/job/141151753957) passed, 480 cumulative.
 
 [R256](R256.md): important prior-art correction: Hrubes 2015 Theorem 1 already implies GP 7.8 odd-characteristic existence via the opposite-unit wrapper. R254 not a first-answer claim. New restricted note: width-two occurrence-three signed balanced cycles and direct DS projection over |K|>2, F2 circuit-size hardness and conditional p/c-reduction barrier, occurrence-two VP upper bound via path/cycle weighted DP. Three actual compiler audits plus independent transfer-vs-enumeration audit passed. Corrected 26-declaration list-CNF / signed-cycle audit submitted, no new count until success. No official acceptance.
+
+
+## Final R256 kernel verdict
+
+[Corrected run 46202859453/job 141158783353](https://github.com/misothy/open-math-agents/actions/runs/46202859453/job/141158783353) completed success, source 588510619f3da14cab20a2a998e74b173f5c050c. All 26 named axiom reports directly inspected, only permitted propext, Classical.choice, Quot.sound. Includes actual list-CNF first-falsification/unit coefficient, exact paired projection and signed implication cycle equivalence. Cumulative 506 completed reports (480+26), not a count of independent theorems. Full specific signed DS compiler-to-enumerator bridge and occurrence-two graph/transfer theorem, VNP class transfer and F2 barrier remain written and audited, not end-to-end kernel-certified. No novelty or external acceptance claim.
