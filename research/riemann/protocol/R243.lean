@@ -544,7 +544,7 @@ theorem slack_node (K : ℝ) {m : Nat} (μ : F → ℝ)
     simp only [mul_sub,Finset.sum_sub_distrib]
     rw [← Finset.sum_mul,hs,one_mul]
   rw [he]
-  unfold deficit score
+  change 1 - ((m+1:Nat):ℝ)*K/cSize (F:=F) - ((∑ r, μ r * score (child r)) - peak (fun r => μ r * score (child r))) = _
   rw [Nat.cast_succ,add_mul,add_div,one_mul]
   dsimp [U]
   ring
