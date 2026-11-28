@@ -185,10 +185,10 @@ jobs:
           from pathlib import Path
           s = Path("axioms-r213.log").read_text()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          expected = {"misothy_certified_unit_core_iff","cover_conflict","noncover_no_conflict","safe_no_conflict"}
+          expected = {"misothy_certified_unit_core_iff","cover_conflict","noncover_no_conflict","safe_no_conflict","certified_resolution_three","gadget_forces_p","original_unsat_if_union","budget_equivalence"}
           reports = re.findall(r"'RiemannR213\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
           assert {name for name, _ in reports} == expected, reports
           for name, axioms in reports:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
-          print("Four R213 axiom reports passed.")
+          print("Eight R213 axiom reports passed.")
           PY
