@@ -23,7 +23,8 @@ theorem chunks_bound {U : Type} (t q : Nat) (S A : List U)
   | succ q ih =>
     rcases List.mem_cons.mp h with he | hm
     · subst A
-      simp [List.length_take]
+      rw [List.length_take]
+      exact Nat.min_le_left _ _
     · exact ih (S.drop t) hm
 
 theorem chunks_flatten {U : Type} (t q : Nat) (S : List U)
@@ -131,7 +132,7 @@ theorem sample_policy_correct {U : Type} [DecidableEq U] (S D : List U)
       avoids S D := by
   rw [scheduled_play _ _ [] q (by simp [chunks_length])]
   simp only [List.length_nil,List.drop_zero]
-  rw [List.take_of_length_le (by rw [chunks_length]),groups_ok,chunks_flatten t q S h]
+  rw [List.take_of_length_le (by rw [chunks_length]; exact Nat.le_refl _),groups_ok,chunks_flatten t q S h]
   exact valid_avoids S D
 
 theorem sample_full_correct {U : Type} (S : List U) (q t : Nat)
@@ -139,7 +140,7 @@ theorem sample_full_correct {U : Type} (S : List U) (q t : Nat)
     ok (play (schedule (chunks t q S)) (fun _ => true) q []) = true := by
   rw [scheduled_play _ _ [] q (by simp [chunks_length])]
   simp only [List.length_nil,List.drop_zero]
-  rw [List.take_of_length_le (by rw [chunks_length]),groups_ok,chunks_flatten t q S h]
+  rw [List.take_of_length_le (by rw [chunks_length]; exact Nat.le_refl _),groups_ok,chunks_flatten t q S h]
   exact full_valid S
 
 def policy {U : Type} (q t : Nat) : Option (List U) → Policy U
@@ -201,9 +202,15 @@ theorem packing_to_policy {U : Type} [DecidableEq U]
       rw [sample_policy_correct S D q t (hs S hS)]
     have hz : total ((List.replicate (C-K) (none : Option (List U))).map (fun c =>
         if output c (play (policy q t c) (fun v => decide (v ∉ D)) q []) then 1 else 0)) = 0 := by
-      induction (C-K) with
-      | zero => rfl
-      | succ n ih => simp [List.replicate_succ,output,total,ih]
+      calc
+        _ = total ((List.replicate (C-K) (none : Option (List U))).map (fun _ => 0)) := by
+          congr 1
+          apply List.map_congr_left
+          intro c hc
+          have he : c = none := List.eq_of_mem_replicate hc
+          subst c
+          rfl
+        _ = 0 := by rw [sum_const,Nat.mul_zero]
     simp only [coins,List.map_append,total_append,he,hz,Nat.add_zero]
     exact hm D hD
 
