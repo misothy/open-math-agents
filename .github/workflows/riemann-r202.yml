@@ -3,7 +3,16 @@ on:
   push:
     branches:
       - riemann/research-library-r202
+    paths:
+      - 'research/riemann/library/**/*.lean'
+      - 'research/riemann/library/lean-toolchain'
+      - 'research/riemann/library/lakefile.*'
+      - 'research/riemann/library/lake-manifest.json'
+      - '.github/workflows/riemann-r202.yml'
   workflow_dispatch:
+concurrency:
+  group: riemann-kernel-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
