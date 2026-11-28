@@ -1,0 +1,41 @@
+name: Project Riemann R202 kernel audit
+on:
+  push:
+    branches:
+      - riemann/research-library-r202
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: research/riemann/library
+          auto-config: false
+          build: true
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Check constituent declarations and allowed axioms
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lean --version
+          lean R202.lean | tee axioms.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"toggle_assoc","two_state_transition","permutation_suffix","three_fiber_rigidity","unit_gadget_forces_p","binary_resolution_step","branching_survival_bound","rigidity_aggregation"}
+          reports = re.findall(r"'RiemannR202\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Eight axiom reports passed.")
+          PY
