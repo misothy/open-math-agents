@@ -1,0 +1,123 @@
+{
+  "tree_cases": 1568,
+  "reached_nodes": 12035,
+  "hull_vertices": 3386,
+  "antichain_enumeration_checks": 1415,
+  "linear_frontiers": 1354,
+  "maximum_rigidity_cases": 43,
+  "positive_slack_linear_frontiers": 1298,
+  "explicit_indistinguishable_pairs": [
+    {
+      "q": 3,
+      "m": 1,
+      "K": "1",
+      "canonical_false_acceptance": "1/2",
+      "perturbed_false_acceptance": "1"
+    },
+    {
+      "q": 3,
+      "m": 2,
+      "K": "2/3",
+      "canonical_false_acceptance": "2/3",
+      "perturbed_false_acceptance": "1"
+    },
+    {
+      "q": 3,
+      "m": 3,
+      "K": "1/2",
+      "canonical_false_acceptance": "3/4",
+      "perturbed_false_acceptance": "1"
+    },
+    {
+      "q": 3,
+      "m": 4,
+      "K": "2/5",
+      "canonical_false_acceptance": "4/5",
+      "perturbed_false_acceptance": "1"
+    },
+    {
+      "q": 5,
+      "m": 1,
+      "K": "1",
+      "canonical_false_acceptance": "1/4",
+      "perturbed_false_acceptance": "1"
+    },
+    {
+      "q": 5,
+      "m": 2,
+      "K": "4/5",
+      "canonical_false_acceptance": "2/5",
+      "perturbed_false_acceptance": "1"
+    },
+    {
+      "q": 5,
+      "m": 3,
+      "K": "2/3",
+      "canonical_false_acceptance": "1/2",
+      "perturbed_false_acceptance": "1"
+    },
+    {
+      "q": 5,
+      "m": 4,
+      "K": "4/7",
+      "canonical_false_acceptance": "4/7",
+      "perturbed_false_acceptance": "1"
+    },
+    {
+      "q": 7,
+      "m": 1,
+      "K": "1",
+      "canonical_false_acceptance": "1/6",
+      "perturbed_false_acceptance": "1"
+    },
+    {
+      "q": 7,
+      "m": 2,
+      "K": "6/7",
+      "canonical_false_acceptance": "2/7",
+      "perturbed_false_acceptance": "1"
+    },
+    {
+      "q": 7,
+      "m": 3,
+      "K": "3/4",
+      "canonical_false_acceptance": "3/8",
+      "perturbed_false_acceptance": "1"
+    },
+    {
+      "q": 7,
+      "m": 4,
+      "K": "2/3",
+      "canonical_false_acceptance": "4/9",
+      "perturbed_false_acceptance": "1"
+    },
+    {
+      "q": 11,
+      "m": 1,
+      "K": "1",
+      "canonical_false_acceptance": "1/10",
+      "perturbed_false_acceptance": "1"
+    },
+    {
+      "q": 11,
+      "m": 2,
+      "K": "10/11",
+      "canonical_false_acceptance": "2/11",
+      "perturbed_false_acceptance": "1"
+    },
+    {
+      "q": 11,
+      "m": 3,
+      "K": "5/6",
+      "canonical_false_acceptance": "1/4",
+      "perturbed_false_acceptance": "1"
+    },
+    {
+      "q": 11,
+      "m": 4,
+      "K": "10/13",
+      "canonical_false_acceptance": "4/13",
+      "perturbed_false_acceptance": "1"
+    }
+  ]
+}

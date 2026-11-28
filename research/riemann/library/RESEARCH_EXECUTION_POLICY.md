@@ -78,3 +78,7 @@ R246 full audit passed (372 cumulative). Returned to R243 and submitted actual c
 ## R248 stress test
 
 R247 third/fourth audits fourteen permitted individual reports but no full pass; explicit midpoint field correction. Actual multilinear coefficient/suffix and ordinary message plan translation submitted to dedicated checker; exact first-deviation antichain stopping reduction and randomized lower hull/LP/breakpoint theorem written with separate dual certificate checker. Direct actual ordinary message enumeration executed, not merely surrogate tests. Classical constrained stopping and formal sum-check prior art acknowledged. Official Pudlak unchanged, interpreter unsolved, Erdős142 contested/ineligible; permission unchanged. Complete R247/R248 checks, then rotate rather than indefinite extension. R6–10 missing; independent review needed.
+
+## R249 stress test
+
+All 41 previously outstanding reports passed (413 cumulative). New first-hit equality-mass characterization, gap bound and endpoint degeneracy directly connect existing stability and stopping research; exact tests 1,568 cases and 16 explicit pairs. Eleven formal targets pending, no unearned count. Consolidated self-contained review candidate includes classical prior art, written versus kernel proof scope and reproduction commands. Pudlak unchanged/eligible, interpreter unsolved, 403 unresolved. No independent novelty confirmation or new credit; R6–10 missing. Close R249, then rotate to a different historical main theorem or actual eligible target.

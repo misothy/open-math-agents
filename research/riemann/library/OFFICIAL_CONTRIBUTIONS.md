@@ -83,3 +83,7 @@ R247 follow-up: old Erdős142 candidate 681 vs new incumbent 674 by official str
 ## R248 live check
 
 Upstream main 18911dfef6ad4c59af54e5b5195e9dd2e4448956. Pudlak unchanged/no exact open PR, prepared candidate remains eligible. DisjointNPPairs R2.H1 still absent/no exact PR, unsolved interpreter. Erdős142 incumbent unchanged from R247, ten exact competing PRs, our prior candidate no longer eligible. Actual previous 403 unresolved. No new submission or acceptance.
+
+## R249 live check
+
+Upstream main 616d203db2e0af998788902a65d587a00f2a4d5f. Pudlak H2 unchanged/no exact open PR, still eligible. DisjointNPPairs R2.H1 absent/no exact PR, interpreter unsolved. Prior create-PR 403 unresolved. No new submission or acceptance.

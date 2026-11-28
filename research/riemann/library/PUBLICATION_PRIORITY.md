@@ -202,3 +202,7 @@ R247 second audit: 11 of 15 clean individual reports incl actual real schedule a
 ## R248
 
 Actual ordinary coefficient-message versus affine error-plan two-way translation and direct Boolean suffix sums (16 intended reports); separate stopping Lagrangian (6 intended reports). Exact full randomized frontier, fractional antichain LP and breakpoint theorem written. Direct enumeration and exact audits passed 720 strategy comparisons/roundtrips, 89,100 local transition checks, 1,356 whole deterministic frontier maps and 25,821 dual checks. Both kernel verdicts pending; R247 repair pending. No new official acceptance or independent novelty confirmation.
+
+## R249
+
+R247 and both R248 workflows fully passed (41 new reports, 413 cumulative). Consolidated adaptive affine sum-check manuscript with verified Bellman, stability, actual polynomial bridge and stopping support objective; exact coverage and endpoint degeneracy written with 11 formal targets pending. External review candidate, not journal submission or confirmed novelty. 1,568 exact tree tests/16 explicit pairs. No new official acceptance.
