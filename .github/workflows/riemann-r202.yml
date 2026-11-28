@@ -581,3 +581,20 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Five R231 axiom reports passed.")
           PY
+      - name: Check R232 local normalization certificates
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean R232.lean | tee axioms-r232.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r232.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"trim_correct","freeze_correct","overlap_removed","trim_remaining","product_step","interpolation_at_point"}
+          reports = re.findall(r"'RiemannR232\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Six R232 axiom reports passed.")
+          PY
