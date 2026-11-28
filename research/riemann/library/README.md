@@ -15,13 +15,15 @@ Independent AI-assisted mathematics research, maintained under the GitHub identi
 
 [Complete R001–R200 verification backlog](R001-R200_Verification_Backlog.md) · [Publication checklist](PUBLICATION_PRIORITY.md) · [R1–200 initiative crosswalk](R001-R200_INITIATIVE_CROSSWALK.md) · [Citation metadata](CITATION.cff) · [GitHub Actions evidence](https://github.com/misothy/open-math-agents/actions/workflows/riemann-r202.yml)
 
+| R55/R213–214: certified unit-core selection, including one-step RUP | [R213–214](R213-R214.md) | Both exact reductions, certificates, promise and budget kernel-verified; complexity transfer and width-two boundary written |
+
 ## Scientific policy
 
 A successful Lean check establishes only the actual declared proposition. Finite tests are not general proofs. Priority claims require independent literature comparison. Research labels do not imply novelty. In particular, multiplicative sum-check soundness is already in the literature (Ben-Sasson et al., 2016, https://arxiv.org/abs/1610.03798). Known components are credited to prior authors. Corrections and negative findings belong in the permanent record. No official upstream contribution is claimed until merged and credited.
 
 ## Reproduction
 
-The independent project uses Lean 4.19.0 with no Mathlib dependency. From this directory run `lake build` then `lake env lean R202.lean` through `R208.lean` individually. CI checks the exact printed theorem axiom reports against its allowlist (propext, Classical.choice, Quot.sound). A theorem is marked verified only after the actual run and report are inspected. The older Mathlib candidates in the parent directory are not covered by this workflow.
+The independent project uses Lean 4.19.0 with no Mathlib dependency. From this directory run `lake build` then `lake env lean R202.lean` through `R214.lean` individually (R209 and R212 are audit-only checkpoints with no Lean source; see CI for the exact file list). CI checks the exact printed theorem axiom reports against its allowlist (propext, Classical.choice, Quot.sound). A theorem is marked verified only after the actual run and report are inspected. The older Mathlib candidates in the parent directory are not covered by this workflow.
 
 ## Review requested
 
@@ -32,6 +34,8 @@ Suggested citation: misothy, Project Riemann, research note Rxxx, 2026-11-28, ex
 ## Official initiative participation
 
 [Upstream draft PR #16449](https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/16449): an exposition of the accepted disjoint-NP-pair proof by stevenczp. Misothy is credited as expository drafter, not solver. Independent review and merge outstanding. This is separate from original research and does not imply catalogue proof credit.
+
+[Upstream shorter-proof PR #16914](https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/16914): compositional sublist proof of the existing disjoint-NP-pair witness-length subgoal, 730 vs 853 stripped characters (14.42% shorter). [Official checker run](https://github.com/GuillaumeBAUD-coder/open-math-agents/actions/runs/46093024089) queued at time of record; not accepted or merged yet. Original solver retains first-solve credit.
 
 ## Original R202 baseline
 
