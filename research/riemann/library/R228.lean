@@ -84,7 +84,8 @@ theorem col_unique {A B I J : Type} {a : A → I → J → Prop}
 theorem representative {A B I J : Type} (a : A → I → J → Prop)
     (b : B → I → J → Prop) (s : Signature I J) (hs : Feasible a b s) :
     (∃ x, Row a b x s) ∧ (∃ y, Col a b y s) := by
-  obtain ⟨⟨x,hx,he⟩,⟨y,hy,hf⟩⟩ := hs
+  obtain ⟨x,hx,he⟩ := hs.1
+  obtain ⟨y,hy,hf⟩ := hs.2
   exact ⟨⟨x,hx,he,hs⟩,⟨y,hy,hf,hs⟩⟩
 
 def sum {K : Type} (z : K) (add : K → K → K) : List K → K
@@ -163,8 +164,8 @@ theorem row_basis {A B I J K : Type} (a : A → I → J → Prop)
       indicator (accept a b x) z o y = indicator (fun y => Col a b y s) z o y := by
     intro x s hx y
     by_cases h : accept a b x y
-    · rw [indicator_true _ _ _ _ h,indicator_true _ _ _ _ ((he x s hx y).mp h)]
-    · rw [indicator_false _ _ _ _ h,indicator_false _ _ _ _ (fun hc => h ((he x s hx y).mpr hc))]
+    · rw [indicator_true _ _ _ _ h,indicator_true (fun y => Col a b y s) z o y ((he x s hx y).mp h)]
+    · rw [indicator_false _ _ _ _ h,indicator_false (fun y => Col a b y s) z o y (fun hc => h ((he x s hx y).mpr hc))]
   constructor
   · intro x
     by_cases h : ∃ s, Row a b x s
