@@ -74,25 +74,29 @@ theorem misothy_universal_rigidity_iff {I J : Type}
     have hy : xorVec y d = x := pair_swap x y
     have hp : preserves F (fun w => w = x ∨ w = y) d e := by
       intro w z
+      change ((w = x ∨ w = y) ∧ F w z) ↔
+        ((xorVec w d = x ∨ xorVec w d = y) ∧ F (xorVec w d) (xorVec z e))
       constructor
       · rintro ⟨hw,hf⟩
-        rcases hw with rfl | rfl
-        · rw [hx]
+        rcases hw with hw | hw
+        · rw [hw] at hf
+          rw [hw,hx]
           exact ⟨Or.inr rfl,(hxy z).mp hf⟩
-        · rw [hy]
+        · rw [hw] at hf
+          rw [hw,hy]
           exact ⟨Or.inl rfl,(reverse_fiber F x y e hxy z).mp hf⟩
       · rintro ⟨hw,hf⟩
         rcases hw with hw | hw
         · have hh := congrArg (fun v => xorVec v d) hw
+          change xorVec (xorVec w d) d = xorVec x d at hh
           rw [xor_involution,hx] at hh
-          subst w
-          rw [hy] at hf
-          exact ⟨Or.inr rfl,(reverse_fiber F x y e hxy z).mpr hf⟩
+          rw [hw] at hf
+          exact ⟨Or.inr hh,by rw [hh]; exact (reverse_fiber F x y e hxy z).mpr hf⟩
         · have hh := congrArg (fun v => xorVec v d) hw
+          change xorVec (xorVec w d) d = xorVec y d at hh
           rw [xor_involution,hy] at hh
-          subst w
-          rw [hx] at hf
-          exact ⟨Or.inl rfl,(hxy z).mpr hf⟩
+          rw [hw] at hf
+          exact ⟨Or.inl hh,by rw [hh]; exact (hxy z).mpr hf⟩
     obtain ⟨hd,he⟩ := hu (fun w => w = x ∨ w = y) d e
       ⟨x,Or.inl rfl⟩ hp
     have hzero : xorVec x zeroVec = x := by
