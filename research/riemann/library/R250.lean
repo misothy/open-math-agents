@@ -42,7 +42,7 @@ def Known (n : Nat) (I : Nat → Prop) (W : Nat → Nat → Prop)
 theorem known_consistent (n : Nat) (I : Nat → Prop) (W : Nat → Nat → Prop)
     (G : Nat → Nat → Nat → Prop) : Consistent (Known n I W G) := by
   rintro ⟨v,b⟩ h1 h2
-  cases v <;> cases b <;> simp [Known,flip] at h1 h2
+  cases v <;> cases b <;> simp [Known,RiemannR213.flip] at h1 h2
   all_goals first | exact h1 h2 | exact h2 h1
 
 theorem forward {n I W G o z} (h : Reach n I W G z) :
@@ -65,22 +65,22 @@ theorem safe (n : Nat) (I : Nat → Prop) (W : Nat → Nat → Prop)
     by_cases h : I i
     · exact Or.inl ⟨pos (.p i),by simp,hi,h⟩
     · exact Or.inr ⟨pos (.p i),by simp,(.a i,b),by simp,by simp [pos],
-        by simp [Known,flip,pos],by cases b <;> simp [Known,flip]⟩
+        by simp [Known,RiemannR213.flip,pos],by cases b <;> simp [Known,RiemannR213.flip]⟩
   | linkL i hi =>
     by_cases h : I i
     · exact Or.inl ⟨pos (.b i),by simp,hi,h⟩
     · exact Or.inr ⟨neg (.p i),by simp,pos (.b i),by simp,by simp [neg,pos],
-        by simp [Known,flip,neg,h],by simp [Known,flip,pos]⟩
+        by simp [Known,RiemannR213.flip,neg,h],by simp [Known,RiemannR213.flip,pos]⟩
   | linkR i hi =>
     by_cases h : I i
     · exact Or.inl ⟨pos (.t i),by simp,hi,h⟩
     · exact Or.inr ⟨neg (.p i),by simp,pos (.t i),by simp,by simp [neg,pos],
-        by simp [Known,flip,neg,h],by simp [Known,flip,pos]⟩
+        by simp [Known,RiemannR213.flip,neg,h],by simp [Known,RiemannR213.flip,pos]⟩
   | guard i hi =>
     by_cases h : I i
     · exact Or.inl ⟨pos (.x i),by simp,Reach.chosen i hi h⟩
     · exact Or.inr ⟨neg (.b i),by simp,neg (.t i),by simp,by simp [neg],
-        by simp [Known,flip,neg,h],by simp [Known,flip,neg,h]⟩
+        by simp [Known,RiemannR213.flip,neg,h],by simp [Known,RiemannR213.flip,neg,h]⟩
   | wire a b h =>
     by_cases ha : Reach n I W G a
     · exact Or.inl ⟨pos (.x b),by simp,Reach.wire a b h ha⟩
@@ -100,8 +100,9 @@ theorem circuit_conflict_iff (n : Nat) (I : Nat → Prop) (W : Nat → Nat → P
   classical
   constructor
   · intro hc
-    by_contra hn
-    exact safe_no_conflict _ _ (known_consistent n I W G) (safe n I W G o hn) hc
+    by_cases hn : Reach n I W G o
+    · exact hn
+    · exact False.elim (safe_no_conflict _ _ (known_consistent n I W G) (safe n I W G o hn) hc)
   · intro h
     exact ⟨pos (.x o),forward h,up_unit Formula.final⟩
 
