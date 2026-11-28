@@ -77,3 +77,5 @@ Upstream main 4d91cd23cca393a30b07aaff5c3da4f7d1e399ba. Pudlak H2 unchanged/no e
 ## R247 live check
 
 Upstream main 8f02db8c21a61efa5a8b3053077c2cb8d30b5194. Pudlak H2 unchanged/no exact open PR. Erdős142 R1.H2.R3.H2 incumbent replaced (blob 9e4a96e8753816bfa440d3b8f9139c567d4d734c), earlier shorter candidate not presumed eligible; six competing exact PRs. Erdős78 binary-order H2 now proof blob 3609184cb86f8c9042846c2c59ecf6ab21ccbd44, not ours. Summability target nine competing exact PRs. DisjointNPPairs R2.H1 absent/no exact PR but unsolved. Prior 403 unresolved; no new submission or acceptance.
+
+R247 follow-up: old Erdős142 candidate 681 vs new incumbent 674 by official stripped-length rule; no longer eligible. Six competing proposals range 501–619 chars (not verified by us). Pudlak unchanged. No duplicate or credit.

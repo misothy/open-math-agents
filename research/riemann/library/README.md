@@ -52,3 +52,5 @@ R245 first audit eight clean individual reports; corrected two syntax issues and
 R246 first audit twelve permitted individual reports; corrected one subtype-sum elaboration and expanded to sixteen targets (second audit 46169730056 pending). Targeted all-subset sharing family proves own-gate cost drops from (k/2+2)4^k to 3*3^k-2*2^k, complete explicit k=7 DAG 108,952 to 18,929 vertices. Seven further cases, 254 exhaustive assignment checks.
 
 [R247](R247.md): R246 all sixteen passed, 372 cumulative. Actual real canonical schedule/local TV/recursive transcript bound formalization candidate. New stronger written depth-resolved coefficient and sharp maximum-rigidity endpoint theorem, 1764 exact tree-rigidity checks including 36 sharp witnesses. Fifteen intended reports pending.
+
+R247 first audit six clean individual reports; corrected notation collisions and finite sum annotation, second run 46174771747 pending. Exact audit hashes confirmed. Erdős142 R238 candidate now ineligible (681 vs new 674); six competing shorter proposals observed.
