@@ -192,7 +192,7 @@ theorem rigidity (q : Nat) (ds : List Nat) (t : Tree)
 theorem floor_positive (q : Nat) (ds : List Nat)
     (h : ∀ d ∈ ds, d < q) : 0 < floorCount q ds := by
   induction ds with
-  | nil => decide
+  | nil => simp [floorCount]
   | cons d ds ih =>
     exact Nat.mul_pos (Nat.sub_pos_of_lt (h d (by simp)))
       (ih (fun e he => h e (by simp [he])))
@@ -203,10 +203,11 @@ theorem perfect_rigidity (q : Nat) (ds : List Nat) (t : Tree)
   have he := rigidity q ds t h
   rw [hr,Nat.mul_zero] at he
   have hp := floor_positive q ds hd
-  by_contra hn
-  have hh : 0 < floorCount q ds * deviations q ds t :=
-    Nat.mul_pos hp (Nat.pos_of_ne_zero hn)
-  omega
+  by_cases hn : deviations q ds t = 0
+  · exact hn
+  · have hh : 0 < floorCount q ds * deviations q ds t :=
+      Nat.mul_pos hp (Nat.pos_of_ne_zero hn)
+    omega
 
 end RiemannR234
 
