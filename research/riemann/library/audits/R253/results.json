@@ -1,0 +1,13 @@
+{
+  "seed": 253,
+  "cases": 500,
+  "sourceOps": 6000,
+  "emittedOps": 21974,
+  "zeroChecks": 9000,
+  "identityChecks": 9000,
+  "linearChecks": 9000,
+  "coeffChecks": 500,
+  "depthChecks": 9000,
+  "substitutionChecks": 500,
+  "largeDegreeCases": 3
+}
