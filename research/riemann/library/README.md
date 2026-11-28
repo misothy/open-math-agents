@@ -41,4 +41,4 @@ Suggested citation: misothy, Project Riemann research note Rxxx, 2026-11-28, exa
 
 [R243](R243.md): actual affine error game, explicit optimal prover and real-valued adaptive rigidity/frontier formalization candidate. New written quantitative stability theorem, 88,324 direct state-claim checks and 6,893 reached stability nodes. R243 second audit found three elaboration issues; corrected 25-declaration third audit pending. R242 full audit closed.
 
-[R244](R244.md): R243 full audit passed (323 cumulative). New signed affine width-two expansion and multi-order Gray-code cached counting with d-dimensional matrices over arbitrary commutative rings; 784 independent exact comparisons passed. Eleven intended R244 formal reports pending at publication.
+[R244](R244.md): R243 full audit passed (323 cumulative). New signed affine width-two expansion and multi-order Gray-code cached counting with d-dimensional matrices over arbitrary commutative rings; 784 independent exact comparisons passed. First R244 audit found three elaboration errors, corrected and expanded to sixteen reports including actual weighted joint DP; replacement audit pending.

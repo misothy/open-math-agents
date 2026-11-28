@@ -1,0 +1,1 @@
+{'parameter_cases': 48, 'tuples': 72092, 'reverse_traversal': 'passed'}
