@@ -1,4 +1,4 @@
-# Project Riemann — Publication priority checklist (R222)
+# Project Riemann — Publication priority checklist (R223)
 
 Each item must pass statement audit, independent mathematical proof, literature comparison, reproducibility, kernel verification of the full main theorem where feasible, and external review before claiming established novelty. Known results remain useful as formalizations, not original discoveries. Publishing a dated research note is not peer review.
 
@@ -86,3 +86,7 @@ See [R211](R211.md) for restored historical candidates, explicit external prior-
 ## R222 update
 
 [R222](R222.md) formalizes the adaptive priority oracle, exposure bound and finite minimax arithmetic. The exact single-deletion finite-randomness optimum is floor(N*C/(2*N-L))/C, achieved by balanced cyclic sampling (written proof). Two executed audits total 394,318 checks. The expanded direct policy-to-lower-bound kernel audit is recorded separately in R222.md. Full multi-deletion combinatorics, cyclic attainment formalization, OBDD complexity proof and external novelty review remain outstanding. PR #16914 remains merged; no further official acceptance.
+
+## R223 update
+
+[R223](R223.md) establishes the written exact multiset packing characterization of the finite-randomness h-deletion promise game and an infinite family with optimum 1/2 for fixed fair randomness but unrestricted optimum tending to one. The adaptive-policy-to-sample-family necessity direction is kernel-verified in R223.lean; 164 cumulative audited declarations. Exhaustive audit of 193,046 sample multisets finds eight strict gaps to the rounded averaged bound. Converse and combinatorial consequences are written, external novelty unconfirmed. Keep R69 OBDD compilation and official catalogue contributions separate; no further upstream acceptance.
