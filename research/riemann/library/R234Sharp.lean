@@ -20,7 +20,8 @@ theorem sum_repeated {A : Type} (n : Nat) (a : A) (f : A → Nat) :
     total ((List.replicate n a).map f) = n*f a := by
   induction n with
   | zero => simp [total]
-  | succ n ih => simp [List.replicate_succ,total,ih,Nat.succ_mul,Nat.add_comm]
+  | succ n ih =>
+    simp only [List.replicate_succ,List.map_cons,total,ih,Nat.succ_mul,Nat.add_comm]
 
 theorem bad_repeated (q d : Nat) (u v : Tree) :
     badCount (List.replicate (q-d) (false,u) ++ List.replicate d (true,v)) = q-d := by
@@ -62,6 +63,7 @@ theorem canonical_valid (q : Nat) (ds : List Nat) (b : Bool)
           subst x
           exact ih true ht
       · rw [bad_repeated]
+        exact Nat.le_refl _
 
 theorem canonical_reject (q : Nat) (ds : List Nat) (b : Bool) :
     rejects q ds b (canonical q ds b) = if b then 0 else floorCount q ds := by
