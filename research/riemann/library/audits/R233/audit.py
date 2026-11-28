@@ -24,17 +24,20 @@ def evaluate(G,x):
     return vals
 
 def domains(G,d):
-    V=support(G);D=[set() for _ in G];D[-1].add(frozenset());S=T=h=0
+    V=support(G);D=[set() for _ in G];D[-1].add(frozenset());S=T=h=extra=0
     for g in reversed(range(len(G))):
         op,*v=G[g]
         for A in D[g]:
             S+=(d+1)**len(A)
             E=A|(V[v[0]]&V[v[1]]) if op=='mul' else A
             h=max(h,len(E))
-            if op=='mul':T+=(d+1)**len(E)
+            if op=='mul':
+                T+=(d+1)**len(E)
+                extra+=(d+1)**len(E)*(len(E-A)+2)
+            elif op in ('add','sub'):extra+=(d+1)**len(A)
             if op not in ('var','const'):
                 for u in v:D[u].add(frozenset(E&V[u]))
-    return S,T,h
+    return S,T,h,extra
 
 def compile(G,k,d):
     V=support(G);H=[];W=[];cache={};T=0
@@ -87,14 +90,15 @@ def main():
         else:
             depth=(it-299)*5;k=depth+1;d=1;G=nested(depth)
             xs=[tuple(r.randrange(2) for _ in range(k)) for _ in range(100)]
-        H,out,S,T=compile(G,k,d);s,t,h=domains(G,d)
+        H,out,S,T=compile(G,k,d);s,t,h,extra=domains(G,d)
         assert (S,T)==(s,t)
         bound=2*k*d+3+S+(h+2)*T
+        assert len(H)==2*k*d+3+extra
         assert len(H)<=bound
         for x in xs:
             assert evaluate(G,x)[-1]==evaluate(H,x)[out];assignments+=1
         instances+=1;gates+=len(H);products+=sum(op=='mul' for op,*_ in H)
         if it>=300:examples.append(dict(depth=depth,input_gates=len(G),compiled_gates=len(H),states=S,transitions=T,h_live=h,bound=bound))
-    res=dict(instances=instances,assignment_checks=assignments,compiled_gates_checked=gates,disjoint_product_gates=products,resource_bound_checks=instances,nested_examples=examples,status='pass')
+    res=dict(instances=instances,assignment_checks=assignments,compiled_gates_checked=gates,disjoint_product_gates=products,resource_bound_checks=instances,exact_gate_count_checks=instances,nested_examples=examples,status='pass')
     print(json.dumps(res,indent=2));Path(__file__).with_name('audit_results.json').write_text(json.dumps(res,indent=2)+'\n')
 if __name__=='__main__':main()
