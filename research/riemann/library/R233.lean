@@ -6,20 +6,20 @@ open RiemannR228 (sum indicator indicator_true indicator_false sum_one_coordinat
 
 inductive Expr (I D K : Type) where
   | constant : K → Expr I D K
-  | variable : I → (D → K) → Expr I D K
+  | input : I → (D → K) → Expr I D K
   | plus : Expr I D K → Expr I D K → Expr I D K
   | times : Expr I D K → Expr I D K → Expr I D K
 
 def support {I D K : Type} : Expr I D K → List I
   | .constant _ => []
-  | .variable i _ => [i]
+  | .input i _ => [i]
   | .plus u v => support u ++ support v
   | .times u v => support u ++ support v
 
 def value {I D K : Type} (add mul : K → K → K) (x : I → D) :
     Expr I D K → K
   | .constant a => a
-  | .variable i f => f (x i)
+  | .input i f => f (x i)
   | .plus u v => add (value add mul x u) (value add mul x v)
   | .times u v => mul (value add mul x u) (value add mul x v)
 
@@ -27,7 +27,7 @@ theorem value_local {I D K : Type} (add mul : K → K → K) (e : Expr I D K) :
     Local (support e) (fun x => value add mul x e) := by
   induction e with
   | constant a => intro x y h; rfl
-  | variable i f =>
+  | input i f =>
     intro x y h
     change f (x i) = f (y i)
     rw [h i (by simp [support])]
@@ -82,7 +82,7 @@ noncomputable def normal {I D K : Type} [DecidableEq I]
     (keys : List I → List (I → D)) (z : K) (add mul : K → K → K) :
     Expr I D K → Context I D → (I → D) → K
   | .constant a, _, _ => a
-  | .variable i f, c, x => f (restrict c x i)
+  | .input i f, c, x => f (restrict c x i)
   | .plus u v, c, x =>
       add (normal keys z add mul u (trim c (support u)) x)
           (normal keys z add mul v (trim c (support v)) x)
@@ -103,7 +103,7 @@ theorem normal_correct {I D K : Type} [DecidableEq I]
     normal keys z add mul e c x = value add mul (restrict c x) e := by
   induction e generalizing c with
   | constant a => rfl
-  | variable i f => rfl
+  | input i f => rfl
   | plus u v hu hv =>
     simp only [normal,value,hu,hv]
     rw [trim_correct (support u) _ (value_local add mul u),
@@ -127,7 +127,7 @@ theorem normal_correct {I D K : Type} [DecidableEq I]
       exact indicator_false _ _ _ _ (fun h => hne (huq t ht h))
     exact sum_one_coordinate z add hl hr (keys J) hn y hy f _ he hz
 
-def Domain {I : Type} := I → Prop
+def Domain (I : Type) := I → Prop
 
 def live {I : Type} (A : Domain I) (V : List I) : Domain I :=
   fun i => A i ∧ i ∈ V
