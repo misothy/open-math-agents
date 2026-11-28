@@ -101,7 +101,7 @@ theorem sum_le {A : Type} (xs : List A) (f g : A → Nat)
     (h : ∀ x ∈ xs, f x ≤ g x) :
     total (xs.map f) ≤ total (xs.map g) := by
   induction xs with
-  | nil => rfl
+  | nil => exact Nat.le_refl _
   | cons x xs ih =>
     have hx := h x (by simp)
     have ht := ih (fun y hy => h y (by simp [hy]))
@@ -135,7 +135,6 @@ theorem sum_swap {A B : Type} (xs : List A) (ys : List B) (f : A → B → Nat) 
   | cons x xs ih =>
     simp only [List.map_cons,total]
     rw [ih,← sum_add ys]
-    rfl
 
 /-- Finite rational randomization can be represented by a list of coins
 with repetitions. For each coin correct on the full input, at least R
