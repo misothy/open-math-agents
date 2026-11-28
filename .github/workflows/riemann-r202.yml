@@ -192,3 +192,21 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Eight R213 axiom reports passed.")
           PY
+      - name: Check R214 one-step RUP core selection theorem
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake build R213
+          lake env lean R214.lean | tee axioms-r214.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r214.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"misothy_rup_core_iff","candidate_is_rup","one_step_certificate","rup_original_unsat","rup_budget_equivalence","rup_noncover_safe","conflict_unsat"}
+          reports = re.findall(r"'RiemannR214\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Seven R214 axiom reports passed.")
+          PY
