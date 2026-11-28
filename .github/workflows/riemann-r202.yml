@@ -351,3 +351,20 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Six R221 axiom reports passed.")
           PY
+      - name: Check R222 adaptive oracle and minimax frontier
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean R222.lean | tee axioms-r222.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r222.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"choose_stable","adaptive_stable","exposure_bound","sum_swap","minimax_bound","attainment_identity","single_deletion_two_thirds"}
+          reports = re.findall(r"'RiemannR222\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Seven R222 axiom reports passed.")
+          PY
