@@ -1,0 +1,1 @@
+{'tree_checks': 1764, 'reached_nodes': 9136, 'endpoint_checks': 57, 'strict_coefficient_improvements': 779, 'endpoint_sharp_witnesses': 36}
