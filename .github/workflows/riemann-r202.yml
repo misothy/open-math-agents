@@ -563,3 +563,21 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Four R230Probability axiom reports passed.")
           PY
+      - name: Check R231 finite covering list
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean -o .lake/build/lib/lean/R230Probability.olean R230Probability.lean
+          lake env lean R231.lean | tee axioms-r231.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r231.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"trials_length","trials_spec","miss_count","not_miss","covering_list"}
+          reports = re.findall(r"'RiemannR231\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Five R231 axiom reports passed.")
+          PY
