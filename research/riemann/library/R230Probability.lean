@@ -80,7 +80,9 @@ theorem count_flat {A B : Type} (p : B → Bool) (xs : List A) (f : A → List B
     count p (xs.flatMap f) = total (xs.map (fun x => count p (f x))) := by
   induction xs with
   | nil => rfl
-  | cons x xs ih => simp [count,List.flatMap_cons,total,sum_append,ih]
+  | cons x xs ih =>
+    unfold count at ih
+    simp [count,List.flatMap_cons,total,sum_append,ih]
 
 theorem count_map {A B : Type} (p : B → Bool) (xs : List A) (f : A → B) :
     count p (xs.map f) = count (fun x => p (f x)) xs := by
@@ -140,6 +142,8 @@ theorem good_step (extra : (k : Nat) → List (Fin k → Fin 3))
               intro e _
               exact eval_line k ks c e t he
             _ = _ := sum_const _ _
+        change (2*(extra k).length)*(if nonzero c.1 t then 1 else 0) ≤
+          count (nonzero c) ((extra k).flatMap (fun e => values.map (fun v => ((v,e),t))))
         rw [hh]
         simp [nonzero,he,Nat.mul_comm])
   rw [sum_scale] at h
@@ -159,10 +163,8 @@ theorem tensor_bound (extra : (k : Nat) → List (Fin k → Fin 3))
       3^shape.length*good extra shape c := by
   induction shape with
   | nil =>
-    change 1 ≤ count (nonzero c) [()]
-    change 1 ≤ total [if c.val != 0 then 1 else 0]
     change c.val ≠ 0 at h
-    simp [h,total]
+    simp [good,count,nonzero,tables,eval,h,total]
   | cons k ks ih =>
     have hp := ih c.1 h
     have hg := good_step extra k ks c
