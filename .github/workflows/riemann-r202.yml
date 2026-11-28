@@ -438,3 +438,21 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Six R226 axiom reports passed.")
           PY
+      - name: Check R227 weighted product-state recurrence
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean -o .lake/build/lib/lean/R225.olean R225.lean
+          lake env lean R227.lean | tee axioms-r227.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r227.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"rules_perm","neutral_append","scan_exact","aligned_scan","aligned_contribution","dp_eq_bits","path_assignment"}
+          reports = re.findall(r"'RiemannR227\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Seven R227 axiom reports passed.")
+          PY
