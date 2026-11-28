@@ -7,9 +7,10 @@ open Finset RiemannR243
 open scoped BigOperators
 noncomputable section
 set_option maxHeartbeats 1000000
-variable {F : Type*} [Field F]
+universe u
+variable {F : Type u} [Field F]
 
-def Input (F : Type*) : ℕ → Type _
+@[reducible] def Input (F : Type u) : ℕ → Type u
   | 0 => PUnit
   | m+1 => F × Input F m
 
@@ -89,7 +90,8 @@ theorem honest_eval {m : ℕ} (p : Poly F (m+1)) (r : F) :
     total (specialize p r)=ordinary (honestA p) (honestB p) r := by
   cases p with
   | node a b =>
-    unfold total ordinary honestA honestB specialize
+    change cubeSum m (fun x => eval (add a (scale r b)) x) =
+      cubeSum m (eval a)+cubeSum m (eval b)*r
     simp only [eval_add,eval_scale,cube_add,cube_scale]
     ring
 
@@ -97,7 +99,11 @@ theorem total_split {m : ℕ} (p : Poly F (m+1)) :
     total p=total (specialize p 0)+total (specialize p 1) := by
   unfold total
   change cubeSum m (fun x => eval p (0,x))+cubeSum m (fun x => eval p (1,x))=_
-  simp only [specialize_eval]
+  have h0 : (fun x : Input F m => eval p (0,x)) = eval (specialize p 0) :=
+    funext (fun x => (specialize_eval p 0 x).symm)
+  have h1 : (fun x : Input F m => eval p (1,x)) = eval (specialize p 1) :=
+    funext (fun x => (specialize_eval p 1 x).symm)
+  rw [h0,h1]
 
 theorem honest_endpoints {m : ℕ} (p : Poly F (m+1)) :
     ordinary (honestA p) (honestB p) 0 +
@@ -215,13 +221,17 @@ theorem deviation_translation (h2 : (2:F) ≠ 0) {m : ℕ}
     | abort => rfl
     | send a b next =>
       by_cases h : ordinary a b 0+ordinary a b 1=claim
-      · simp only [actualDeviation,decode,if_pos h,true_and,deviation]
-        rw [legal_honesty h2 p claim a b h]
-        split_ifs with hh
-        · apply Finset.sum_congr rfl
+      · by_cases hh : a=honestA p ∧ b=honestB p
+        · have he := (legal_honesty h2 p claim a b h).1 hh
+          simp only [actualDeviation,decode,if_pos h,if_pos (And.intro h hh),deviation,if_pos he]
+          apply Finset.sum_congr rfl
           intro r _
           rw [ih r,legal_transition h2 p claim a b h r]
-        · rfl
+        · have he : ¬ (claim-total p=0 ∧ b-honestB p=0) :=
+            fun hx => hh ((legal_honesty h2 p claim a b h).2 hx)
+          have hh' : ¬ (ordinary a b 0+ordinary a b 1=claim ∧ a=honestA p ∧ b=honestB p) :=
+            fun hx => hh hx.2
+          simp only [actualDeviation,decode,if_pos h,if_neg hh',deviation,if_neg he]
       · simp [actualDeviation,decode,h,deviation]
 
 /-- Every error plan is realized by ordinary messages for every
