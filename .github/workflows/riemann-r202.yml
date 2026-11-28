@@ -175,3 +175,20 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Eight R211 axiom reports passed.")
           PY
+      - name: Check R213 original certified unit core reduction
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean R213.lean | tee axioms-r213.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r213.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"misothy_certified_unit_core_iff","cover_conflict","noncover_no_conflict","safe_no_conflict"}
+          reports = re.findall(r"'RiemannR213\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Four R213 axiom reports passed.")
+          PY
