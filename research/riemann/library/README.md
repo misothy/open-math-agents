@@ -40,3 +40,5 @@ Suggested citation: misothy, Project Riemann research note Rxxx, 2026-11-28, exa
 [R242](R242.md): exact coding equivalence, projective q+1 and long-tag sharp cases, compact binary-selector/Horner CNF compiler. 1,904,640 global shifts checked. all ten Mathlib declarations passed the fourth audit (46165184117). No additional official acceptance.
 
 [R243](R243.md): actual affine error game, explicit optimal prover and real-valued adaptive rigidity/frontier formalization candidate. New written quantitative stability theorem, 88,324 direct state-claim checks and 6,893 reached stability nodes. R243 second audit found three elaboration issues; corrected 25-declaration third audit pending. R242 full audit closed.
+
+[R244](R244.md): R243 full audit passed (323 cumulative). New signed affine width-two expansion and multi-order Gray-code cached counting with d-dimensional matrices over arbitrary commutative rings; 784 independent exact comparisons passed. Eleven intended R244 formal reports pending at publication.

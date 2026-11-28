@@ -174,3 +174,7 @@ Second R242 Mathlib run: nine individual standard-axiom reports, one dependent r
 R242 all ten reports passed, cumulative 298 full-workflow reports. R207/R236–238 actual affine game and real-valued probability linkage targeted; exact Bellman and attaining-plan declarations had clean individual reports in first failed audit, expanded 21-declaration candidate pending. New written slack conservation, sharp local stability and transcript TV bounds, executed exact audits. Existing formal sum-check literature explicitly acknowledged. No new official acceptance or independent novelty confirmation.
 
 R243 third audit 46165825278: corrected three elaborations and added actual feasible-rigidity and slack-conservation certificates; 25 intended reports, no successful full audit yet.
+
+## R244
+
+R243 all 25 declarations passed; cumulative 323 full-workflow reports. New signed affine expansion for independently ordered width-two programs and dynamic Gray sweep with d-dimensional ring matrices, exact operation count and 784 executed comparisons. Formal alignment/enumeration audit pending. Earlier R69/R239 nonnegative algorithm retained for semirings. Classical algebra and dynamic products acknowledged; no independently confirmed priority or official acceptance.

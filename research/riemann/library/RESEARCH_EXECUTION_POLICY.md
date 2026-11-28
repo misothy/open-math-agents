@@ -58,3 +58,7 @@ R241 exact test counts reproduced. Closed written fixed-tag coding equivalence, 
 ## R243 stress test
 
 R242 ten-declaration audit closed, total 298 full-workflow reports. Return to R207 actual field/real-probability game: exact rejection and explicit prover individual axiom reports observed, expanded rigidity/frontier checker pending. Direct uncentered polynomial protocol independently exercised; new stability/slack conservation and sharp local bound written and tested. Prior art includes Isabelle and Lean sum-check formalizations; no confirmed novelty. Upstream Pudlak candidate unchanged and API permission blocker unresolved; other candidates contested. Historical R6–10 not recovered. Finish R243 actual audit and explicit proof scope, then resume R69/R198–200 and exact eligible initiative targets; no endless status checking.
+
+## R244 stress test
+
+R243 all 25 reports passed; 323 cumulative. R69 historical linkage revisited with a signed affine expansion, d-state ring matrix sweep for k width-two programs and explicit Gray update bound. Independent tests executed over integers and composite/prime moduli. R244 candidate targets actual alignment and common enumeration; formal verdict not yet recorded. Distinguish streaming algorithm memory from audit uniqueness set, arithmetic from bit complexity. Official candidate remains prepared, no new upstream credit; R6–10 missing. Next close R244 and rotate to R198–200/R194 rather than only extending this family.

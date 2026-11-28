@@ -61,3 +61,7 @@ Upstream main 01f8fb5bb1e3ad39d9bc767bee65ab2a24151921. Pudlak H2 incumbent unch
 ## R243 live check
 
 Upstream main 54b4ff4473ee3b6997975a4cff3ae34410e5e137. Current join rules reread. Pudlak H2 unchanged, no open matching PR at inspection. Erdős142 H2 exact competing #32292; Erdos78 little_o_sqrt.R1.H3 #1606/#1580; strongly_explicit.R1.H1.R1.H1.R1.H2 #4179. No advantage over pending candidates demonstrated. Inspected genuine open range avoidance and complexity-model obligations, no solved new target. Permission remains blocked by earlier actual 403; no new official contribution or credit.
+
+## R244 live check
+
+Upstream main fb3243e2ac3ddf27b43e3ffc5f8828967df932b3. Pudlak H2 unchanged and no exact open PR; candidate remains eligible by observed status. Erdős142 H2 #32292 contested. DisjointNPPairs R2.H1 still absent/no exact open PR, actual universal interpreter unsolved. Erdős78 li_strongly_explicit.R1.H2 contested #33695. Prior 403 unresolved; no new PR or acceptance.
