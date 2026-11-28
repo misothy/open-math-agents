@@ -1,0 +1,50 @@
+{
+  "seed": 254,
+  "cases": [
+    {
+      "n": 1,
+      "variables": 7,
+      "hidden": 5,
+      "clauses": 15,
+      "permutations": 1,
+      "maxOccurrence": 7,
+      "models": 1
+    },
+    {
+      "n": 2,
+      "variables": 21,
+      "hidden": 16,
+      "clauses": 46,
+      "permutations": 2,
+      "maxOccurrence": 7,
+      "models": 8
+    },
+    {
+      "n": 3,
+      "variables": 43,
+      "hidden": 33,
+      "clauses": 95,
+      "permutations": 6,
+      "maxOccurrence": 7,
+      "models": 384
+    },
+    {
+      "n": 4,
+      "variables": 73,
+      "hidden": 56,
+      "clauses": 162,
+      "permutations": 24,
+      "maxOccurrence": 7,
+      "models": 98304
+    }
+  ],
+  "validity": 360708,
+  "accepted": 98697,
+  "uniqueChecks": 9316,
+  "fullAssignmentChecks": 1048640,
+  "firstViolationChecks": 393,
+  "coefficientChecks": 264264,
+  "polynomialIdentities": 20,
+  "negative": 2000,
+  "maxOcc": 7
+}
