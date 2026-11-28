@@ -141,3 +141,20 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Ten R208 axiom reports passed.")
           PY
+      - name: Check R210 historical signature and modular gadget cores
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean R210.lean | tee axioms-r210.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r210.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"permutation_completion_iff","signature_same_completions","common_completion_same_signature","block_gadget_exact","inactive_gadget_free","common_color_roundtrip","codec_budget"}
+          reports = re.findall(r"'RiemannR210\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Seven R210 axiom reports passed.")
+          PY
