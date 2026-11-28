@@ -9,3 +9,7 @@ Official candidate: pre-existing Pudlak H2 remains eligible at inspected upstrea
 R254 corrected audit passed all ten reports, cumulative 471 including R252 bridge and R253; R255 retry pending, not counted. R254 is the priority review manuscript, not an accepted upstream theorem.
 
 Second R255 run [46200425131/job 141151139235](https://github.com/misothy/open-math-agents/actions/runs/46200425131/job/141151139235): eight of nine clean reports, including affine_projection_iff, plan_le, full_attain and fixed_gap; only terminal_value failed. Third source 63637fc9af2caf018c4b74731759090c3c4413a9 explicitly supplies the inverse cancellation, [run 46200621136](https://github.com/misothy/open-math-agents/actions/runs/46200621136) submitted, in progress. No new full-run count until successful complete audit.
+
+## R256 superseding assessment
+
+R255 final audit all nine passed, 480 cumulative. R254 existence priority downgraded: Hrubes 2015 supplies VNP-complete multilinearizations, opposite units wrap them as GP canonical coefficients. [R256 research note](R256.md) strengthens the precise restriction to width two, occurrence three, |K|>2, with occurrence-two VP upper bound and F2 circuit-size hardness/barrier. Release to research branch for review only, no claim of first answer or upstream merger. Full restricted theorem review and formal scope remain explicit. Next regular batch should rotate to other historical/official research targets.
