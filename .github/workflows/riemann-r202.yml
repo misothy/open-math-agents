@@ -729,3 +729,20 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Six R238 axiom reports passed.")
           PY
+      - name: Check R239 grouped reset and ordered product cache
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean R239.lean | tee axioms-r239.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r239.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"grouped_reset_eval","group_compile_active","group_compile_length","group_weighted","cache_exact","replace_valid","replace_cost"}
+          reports = re.findall(r"'RiemannR239\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Seven R239 axiom reports passed.")
+          PY
