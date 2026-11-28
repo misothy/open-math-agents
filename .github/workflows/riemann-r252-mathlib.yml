@@ -61,7 +61,10 @@ jobs:
           cd "$OMA_FC"
           lake env lean --version
           cp "$GITHUB_WORKSPACE/research/riemann/incidence/R252.lean" ./R252.lean
-          lake env lean R252.lean | tee /tmp/r252.log
+          mkdir -p .lake/build/lib/lean
+          lake env lean -o .lake/build/lib/lean/R252.olean R252.lean | tee /tmp/r252.log
+          cp "$GITHUB_WORKSPACE/research/riemann/incidence/R252Bridge.lean" ./R252Bridge.lean
+          lake env lean R252Bridge.lean | tee /tmp/r252bridge.log
           python3 - <<'PY'
           import re
           from pathlib import Path
@@ -73,4 +76,16 @@ jobs:
           for name, axioms in reports:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Eight R252 incidence axiom reports passed.")
+          PY
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("/tmp/r252bridge.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"row_mem","row_coords","coords_nonempty","coords_disjoint","users_fiber","actual_capacity","deadline_lower","code_deadline_lower"}
+          reports = re.findall(r"'RiemannR252Bridge\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Eight R252 bridge axiom reports passed.")
           PY
