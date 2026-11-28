@@ -1,4 +1,4 @@
-# Project Riemann — Publication priority checklist (R229)
+# Project Riemann — Publication priority checklist (R230)
 
 Each item must pass statement audit, independent mathematical proof, literature comparison, reproducibility, kernel verification of the full main theorem where feasible, and external review before claiming established novelty. Known results remain useful as formalizations, not original discoveries. Publishing a dated research note is not peer review.
 
@@ -114,3 +114,7 @@ See [R211](R211.md) for restored historical candidates, explicit external prior-
 ## R229 update
 
 [R229](R229.md) verifies original R157 separator indicator-sum factorization under unique witnesses, direct permutation-signature injection without uniqueness, and actual local-scope factorization from no cross edges. All eight new audited declarations passed; 207 cumulative. The R159 treewidth theorem and finite cardinality conversion remain written mathematics; strong prior art from Mengel and Wallon (2019) rules out novelty claims for the foundational treewidth bound. No further upstream acceptance. Next priority: recover original R184 modular noncancellation construction and its exact block-weight theorem, retaining outstanding R157–159 proof obligations.
+
+## R230 update
+
+[R230](R230.md) recovers original R184 and verifies the local emitted block clauses, actual independent auxiliary enumeration, exact integer weighted extension count, and complete recursive tensor-grid nonzero induction. All twelve new audited declarations passed; 219 cumulative. Exhaustive audit evaluates 4,789,611 tensor points and 300 actual extended CNF instances. Classical tensor-code product distance and weighted-to-unweighted counting are prior art; the specific compact modular-graph application requires external review. F2's external exact_count_and_sat target statement is recovered, not independently proof-audited; R185 remains conditional. No new upstream submission or acceptance. Next: formalize original R185 nonuniform covering-list argument and check the exact F2 proof scope, then resume R194.
