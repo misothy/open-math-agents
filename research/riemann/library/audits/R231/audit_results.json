@@ -1,0 +1,8 @@
+{
+  "matrices": 5050,
+  "exact_miss_counts": 73750,
+  "union_bound_checks": 25250,
+  "strict_cover_certificates": 7894,
+  "block_budget_checks": 21,
+  "status": "pass"
+}
