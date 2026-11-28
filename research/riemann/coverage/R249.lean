@@ -127,7 +127,7 @@ theorem cover_upper (h2 : (2:F) ≠ 0) {K : ℝ} (hK : 0 ≤ K) (h1 : K ≤ 1)
     deviation t p 0 ≤ cover K t := by
   induction t with
   | leaf => cases p; simp [deviation,cover]
-  | node μ child ih =>
+  | @node j μ child ih =>
     by_cases hc : firstCost μ child=K
     · simpa only [cover,if_pos hc] using (deviation_bounds (.node μ child) ht p 0).2
     · have hlt : K < firstCost μ child := lt_of_le_of_ne hr.1 (Ne.symm hc)
@@ -135,7 +135,7 @@ theorem cover_upper (h2 : (2:F) ≠ 0) {K : ℝ} (hK : 0 ≤ K) (h1 : K ≤ 1)
       | abort =>
         have hk : K=1 := by simpa [risk,deviation,eq_comm] using he
         have hu := first_le_u hK μ child ht hr
-        have hb : u (F:=F) K _ ≤ 1 := by
+        have hb : u (F:=F) K j ≤ 1 := by
           unfold u
           exact sub_le_self _ (div_nonneg (mul_nonneg (Nat.cast_nonneg _) hK) cSize_pos.le)
         linarith
