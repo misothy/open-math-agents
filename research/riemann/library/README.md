@@ -13,7 +13,7 @@ Independent AI-assisted mathematics research, maintained under the GitHub identi
 | R207: exact biased-challenge soundness–rigidity frontier | [R207](R207.md) | Written proof; arithmetic kernel-verified |
 | R208: reset-parameterized weighted OBDD intersection and marginals | [R208](R208.md) | Last-reset partition verified; complete algorithm and bound written |
 
-[Complete R001–R200 verification backlog](R001-R200_Verification_Backlog.md) · [Publication checklist](PUBLICATION_PRIORITY.md) · [Citation metadata](CITATION.cff) · [GitHub Actions evidence](https://github.com/misothy/open-math-agents/actions/workflows/riemann-r202.yml)
+[Complete R001–R200 verification backlog](R001-R200_Verification_Backlog.md) · [Publication checklist](PUBLICATION_PRIORITY.md) · [R1–200 initiative crosswalk](R001-R200_INITIATIVE_CROSSWALK.md) · [Citation metadata](CITATION.cff) · [GitHub Actions evidence](https://github.com/misothy/open-math-agents/actions/workflows/riemann-r202.yml)
 
 ## Scientific policy
 
