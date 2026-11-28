@@ -321,6 +321,8 @@ theorem single_deletion_bound {U C : Type} [DecidableEq U]
         by_cases hv : v ∈ xs
         · simp [hv]
         · have hs := single_delete_stable (P c) q [] v hv
+          change (if v ∈ xs then 0 else 1) ≤
+            (if out c (play (P c) (fun x => decide (x ≠ v)) q []) = true then 1 else 0)
           rw [hs,hc]
           simp [hv])
     omega
