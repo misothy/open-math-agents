@@ -1,4 +1,4 @@
-# Project Riemann — Publication priority checklist (R209)
+# Project Riemann — Publication priority checklist (R210)
 
 Each item must pass statement audit, independent mathematical proof, literature comparison, reproducibility, kernel verification of the full main theorem where feasible, and external review before claiming established novelty. Known results remain useful as formalizations, not original discoveries. Publishing a dated research note is not peer review.
 
@@ -34,3 +34,15 @@ Our R1–200 results are the primary publication assets, not external prior art.
 - [ ] Record real upstream acceptance or peer-review outcome.
 
 Do not confuse repository visibility with readership, citations or scientific acceptance.
+
+## Initiative priority queue (R210)
+
+| ID | Exact target / research area | Current evidence | Next gate |
+|---|---|---|---|
+| I01 | Erdős 78 `strongly_explicit.R1.H1.R2.H2` | Written constructive proof with exact cubic seed budget; finite codec audit | Full pinned Lean proof including `IsPolyTime`; desk brief and assignment |
+| I01b | Erdős 78 `strongly_explicit.R1.H1.R2.H1` | R176–185 audited: no unconditional avoidance algorithm | Uniform polynomial-time avoidance; do not assume P=NP |
+| I02 | Complete disjoint NP pairs | R126 classical canonical-pair result; R129–130 certified-isolation bottleneck | Audit R131–145 for exact novel reductions; conditional NP=coNP proof already upstream |
+| I03 | Optimal propositional proof systems | R51 restriction preservation and R55 restricted lemma-selection hardness are distinct from p-optimality | Formalize original R51/R55; check exact conjecture before claiming relevance |
+| I04 | Log-rank | R158 signature-block structure implies logarithmic communication for permutation predicate family | Complete rank and protocol cost formalization; not general log-rank |
+
+See [R210 audit and exact H2 construction](R210.md). P02 original R68–69 remains outstanding; prioritize the four initiative targets without replacing the original independent publication record.
