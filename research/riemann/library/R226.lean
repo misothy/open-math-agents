@@ -54,7 +54,10 @@ theorem run_clause {I O : Type} (x : Sum I O → Bool) (ls : List (Lit O))
       rw [ih ht]
       cases s with
       | dead => rfl
-      | live b => simp [update,clauseSat,Bool.or_assoc]
+      | live b =>
+        change (if (b || (x (.inr l.1) == l.2)) || clauseSat x (l'::ls') then .live false else .dead) =
+          (if b || ((x (.inr l.1) == l.2) || clauseSat x (l'::ls')) then .live false else .dead)
+        cases b <;> rfl
 
 def formulaCode {I O : Type} (F : List (List (Lit O))) :
     List (Layer (Sum I O)) := F.flatMap clauseCode
@@ -85,9 +88,14 @@ theorem run_formula {I O : Type} (x : Sum I O → Bool) (F : List (List (Lit O))
     | dead => exact ih ht .dead
     | live b =>
       cases b
-      · cases he : clauseSat x c <;> simp [he,formulaSat] <;> rw [ih ht] <;> rfl
-      · simp
-        exact ih ht (.live false)
+      · change run x (formulaCode cs) (if clauseSat x c then .live false else .dead) =
+          (if clauseSat x c && formulaSat x cs then .live false else .dead)
+        cases he : clauseSat x c
+        · simp only [Bool.false_eq_true,if_false,Bool.false_and]
+          exact ih ht .dead
+        · simp only [if_true,Bool.true_and]
+          exact ih ht (.live false)
+      · exact ih ht (.live false)
 
 def ignore {I O : Type} (i : I) : Layer (Sum I O) :=
   (Sum.inl i,fun _ s => s)
@@ -108,7 +116,8 @@ theorem A_correct {I O : Type} (x : Sum I O → Bool) (is : List I)
     acceptA (run x (codeA is F) (.live false)) = formulaSat x F := by
   unfold codeA
   rw [run_append,run_ignore,run_formula x F h]
-  cases he : formulaSat x F <;> decide
+  change acceptA (if formulaSat x F then .live false else .dead) = formulaSat x F
+  cases he : formulaSat x F <;> rfl
 
 def load (v : Bool) : State → State
   | .dead => .dead
@@ -176,8 +185,16 @@ theorem B_correct {I O : Type} [DecidableEq I] (x : Sum I O → Bool)
   | cons i is ih =>
     change acceptB (run x (groupCode i _ ++ codeB is os owner) (.live b)) = _
     rw [run_append,run_group]
-    cases he : groupSat x i (os.filter (fun o => decide (owner o = i))) <;>
-      simp [he,B_dead,acceptB,ih]
+    change acceptB (run x (codeB is os owner)
+      (if groupSat x i (os.filter (fun o => decide (owner o = i))) then .live (x (.inl i)) else .dead)) =
+      (groupSat x i (os.filter (fun o => decide (owner o = i))) &&
+        is.all (fun i => groupSat x i (os.filter (fun o => decide (owner o = i)))))
+    cases he : groupSat x i (os.filter (fun o => decide (owner o = i)))
+    · simp only [Bool.false_eq_true,if_false,Bool.false_and]
+      rw [B_dead]
+      rfl
+    · simp only [if_true,Bool.true_and]
+      exact ih _
 
 def extend {I O : Type} (owner : O → I) (v : I → Bool) : Sum I O → Bool
   | .inl i => v i
