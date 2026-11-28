@@ -1,4 +1,4 @@
-# Project Riemann — Publication priority checklist (R232)
+# Project Riemann — Publication priority checklist (R233)
 
 Each item must pass statement audit, independent mathematical proof, literature comparison, reproducibility, kernel verification of the full main theorem where feasible, and external review before claiming established novelty. Known results remain useful as formalizations, not original discoveries. Publishing a dated research note is not peer review.
 
@@ -126,3 +126,7 @@ See [R211](R211.md) for restored historical candidates, explicit external prior-
 ## R232 update
 
 [R232](R232.md) recovers R194 and refines the shared-DAG compiler by trimming irrelevant context assignments. Six local semantic/interpolation reports passed (230 cumulative). The written live-overlap parameter and exact domain-set resource formulas give a sharper bound with no extra 2^h factor. Independent audit passes 3956 assignments and 520 resource formula pairs; the explicit nested family has exponential versus linear compiler states. Full global circuit formalization and international novelty review outstanding. No new upstream acceptance. Next: global compiler and path-domain count formalization, then R196–197.
+
+## R233 update
+
+[R233](R233.md) verifies the global recursive normalization evaluation on an expression model under explicit finite-key enumeration hypotheses and the live-domain propagation step. Five new audited declarations passed (235 cumulative). An actual shared arithmetic DAG emitter (not sparse expansion) passes 40,095 assignment comparisons, 2,450 syntactically disjoint products and 310 exact emitted-vertex counts. The exact circuit-size formula and global DAG support invariant are written proofs and executable audits, not kernel-certified size theorems. No new upstream acceptance; novelty remains unconfirmed. Next priority: original R196–197 exact sum-check and prover rigidity, with outstanding R194 finite-key/DAG proof obligations tracked.
