@@ -35,14 +35,20 @@ theorem value_local {I D K : Type} (add mul : K → K → K) (e : Expr I D K) :
     intro x y h
     change add (value add mul x u) (value add mul x v) =
       add (value add mul y u) (value add mul y v)
-    rw [hu x y (fun i hi => h i (List.mem_append_left _ hi)),
-        hv x y (fun i hi => h i (List.mem_append_right _ hi))]
+    have h1 : value add mul x u = value add mul y u :=
+      hu x y (fun i hi => h i (List.mem_append_left _ hi))
+    have h2 : value add mul x v = value add mul y v :=
+      hv x y (fun i hi => h i (List.mem_append_right _ hi))
+    rw [h1,h2]
   | times u v hu hv =>
     intro x y h
     change mul (value add mul x u) (value add mul x v) =
       mul (value add mul y u) (value add mul y v)
-    rw [hu x y (fun i hi => h i (List.mem_append_left _ hi)),
-        hv x y (fun i hi => h i (List.mem_append_right _ hi))]
+    have h1 : value add mul x u = value add mul y u :=
+      hu x y (fun i hi => h i (List.mem_append_left _ hi))
+    have h2 : value add mul x v = value add mul y v :=
+      hv x y (fun i hi => h i (List.mem_append_right _ hi))
+    rw [h1,h2]
 
 def Agree {I D : Type} (J : List I) (x y : I → D) : Prop :=
   ∀ i ∈ J, x i = y i
