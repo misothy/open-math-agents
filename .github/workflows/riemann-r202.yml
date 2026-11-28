@@ -368,3 +368,21 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Eleven R222 axiom reports passed.")
           PY
+      - name: Check R223 adaptive packing normal form
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean -o .lake/build/lib/lean/R222.olean R222.lean
+          lake env lean R223.lean | tee axioms-r223.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r223.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"avoids_stable","family_sum","family_length","take_sum_le","policy_to_packing","packing_guarantee"}
+          reports = re.findall(r"'RiemannR223\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Six R223 axiom reports passed.")
+          PY
