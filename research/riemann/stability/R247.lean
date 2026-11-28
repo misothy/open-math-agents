@@ -4,6 +4,7 @@ namespace RiemannR247
 open Finset RiemannR243
 open scoped BigOperators
 noncomputable section
+set_option maxHeartbeats 2000000
 variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
 
 def u (K : ℝ) (m : ℕ) : ℝ := 1-(m:ℝ)*K/cSize (F:=F)
@@ -202,7 +203,7 @@ theorem local_tv {K : ℝ} (hK : 0 ≤ K) {m : ℕ}
     have hdiv : μ (0:F) ≤ (U-K)/U := (le_div_iff₀ hp).2 hh
     have he : (U-K)/U=1-K/U := by rw [sub_div,div_self hp.ne']
     rw [he] at hdiv
-    simpa [star,U] using hdiv
+    simpa only [star,if_pos (show (0:F)=0 from rfl)] using hdiv
   have hpoint : ∀ r : F, r ≠ 0 → U*max (μ r-star K m r) 0 ≤ e+μ r*deficit K (child r) := by
     intro r hne
     have hw := weight_le_peak (fun r => μ r*score (child r)) r hne
