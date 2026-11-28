@@ -94,7 +94,18 @@ theorem not_miss {X T : Type} (hit : X → T → Bool) (x : X) (ts : List T) :
   induction ts with
   | nil => simp [miss]
   | cons t ts ih =>
-    cases h : hit x t <;> simp [miss,h,ih,List.mem_cons] <;> aesop
+    cases h : hit x t
+    · simp [miss,h,ih,List.mem_cons]
+      constructor
+      · rintro ⟨v,hv,hh⟩
+        exact ⟨v,Or.inr hv,hh⟩
+      · rintro ⟨v,hv,hh⟩
+        rcases hv with hv | hv
+        · subst v
+          simp [h] at hh
+        · exact ⟨v,hv,hh⟩
+    · simp [miss,h]
+      exact ⟨t,by simp,h⟩
 
 /-- Exact finite union bound yields a list of n trials hitting every
 listed target. No probability measure or independence axiom is assumed. -/
@@ -114,13 +125,15 @@ theorem covering_list {X T : Type} (hit : X → T → Bool)
       (by
         intro ts ht
         have hbad : ∃ x ∈ targets, miss hit x ts = true := by
-          by_contra hn
-          apply he
-          refine ⟨ts,ht,?_⟩
-          intro x hx
-          cases h : miss hit x ts
-          · rfl
-          · exact False.elim (hn ⟨x,hx,h⟩)
+          by_cases hn : ∃ x ∈ targets, miss hit x ts = true
+          · exact hn
+          · exfalso
+            apply he
+            refine ⟨ts,ht,?_⟩
+            intro x hx
+            cases h : miss hit x ts
+            · rfl
+            · exact False.elim (hn ⟨x,hx,h⟩)
         obtain ⟨x,hx,hp⟩ := hbad
         exact count_pos _ _ x hx hp)
     rw [sum_const,Nat.mul_one,trials_length] at h1
