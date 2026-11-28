@@ -183,6 +183,148 @@ theorem single_deletion_two_thirds (N L C K : Nat)
       _ = N*(2*C) := by ac_rfl
     exact False.elim ((Nat.not_lt_of_ge (Nat.mul_le_mul_left N hK)) hh)
 
+
+-- Concrete single-deletion bridge, with no assumed counting/row bound.
+def seen {U : Type} : List (Answer U) → List U
+  | [] => []
+  | none :: as => seen as
+  | some xs :: as => xs ++ seen as
+
+theorem seen_length {U : Type} (hist : List (Answer U)) :
+    (seen hist).length = exposure hist := by
+  induction hist with
+  | nil => rfl
+  | cons a as ih => cases a <;> simp [seen,exposure,size,ih]
+
+theorem seen_contains {U : Type} (hist : List (Answer U)) (xs : List U)
+    (h : some xs ∈ hist) (v : U) (hv : v ∈ xs) : v ∈ seen hist := by
+  induction hist with
+  | nil => simp at h
+  | cons a as ih =>
+    rcases List.mem_cons.mp h with he | ht
+    · subst a
+      simp [seen,hv]
+    · have hh := ih ht
+      cases a <;> simp [seen,hh]
+
+theorem valid_all {U : Type} (W : U → Bool) (xs : List U)
+    (h : ∀ x ∈ xs, W x = true) : valid W xs = true := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    have hx := h x (by simp)
+    have ht := ih (fun y hy => h y (by simp [hy]))
+    simp [valid,hx,ht]
+
+theorem single_delete_stable {U : Type} [DecidableEq U] (P : Policy U)
+    (n : Nat) (hist : List (Answer U)) (v : U)
+    (h : v ∉ seen (play P (fun _ => true) n hist)) :
+    play P (fun x => decide (x ≠ v)) n hist =
+      play P (fun _ => true) n hist := by
+  apply adaptive_stable
+  intro a ha xs he
+  subst a
+  apply valid_all
+  intro x hx
+  have hn : x ≠ v := by
+    intro he
+    subst x
+    exact h (seen_contains _ xs ha v hx)
+  simp [hn]
+
+theorem match_once {U : Type} [DecidableEq U] (us : List U) (x : U)
+    (hu : us.Nodup) :
+    total (us.map (fun v => if v = x then 1 else 0)) ≤ 1 := by
+  induction us with
+  | nil => decide
+  | cons u us ih =>
+    obtain ⟨hn,ht⟩ := List.nodup_cons.mp hu
+    by_cases he : u = x
+    · subst u
+      have hz := sum_le us (fun v => if v = x then 1 else 0) (fun _ => 0)
+        (by
+          intro v hv
+          have hh : v ≠ x := by intro he; subst v; exact hn hv
+          simp [hh])
+      rw [sum_const,Nat.mul_zero] at hz
+      simp only [List.map_cons,total,if_pos rfl]
+      omega
+    · simpa [he,total] using ih ht
+
+theorem member_count_le {U : Type} [DecidableEq U] (xs : List U) (v : U) :
+    (if v ∈ xs then 1 else 0) ≤ total (xs.map (fun x => if v = x then 1 else 0)) := by
+  induction xs with
+  | nil => decide
+  | cons x xs ih =>
+    by_cases he : v = x
+    · subst x
+      simp [total]
+    · simpa [List.mem_cons,he,total] using ih
+
+theorem covered_count_le {U : Type} [DecidableEq U] (us xs : List U)
+    (hu : us.Nodup) :
+    total (us.map (fun v => if v ∈ xs then 1 else 0)) ≤ xs.length := by
+  have h1 := sum_le us (fun v => if v ∈ xs then 1 else 0)
+    (fun v => total (xs.map (fun x => if v = x then 1 else 0)))
+    (fun v _ => member_count_le xs v)
+  rw [sum_swap us xs (fun v x => if v = x then 1 else 0)] at h1
+  have h2 := sum_le xs (fun x => total (us.map (fun v => if v = x then 1 else 0)))
+    (fun _ => 1) (fun x _ => match_once us x hu)
+  rw [sum_const,Nat.mul_one] at h2
+  exact Nat.le_trans h1 h2
+
+theorem missed_count_ge {U : Type} [DecidableEq U] (us xs : List U)
+    (hu : us.Nodup) :
+    us.length-xs.length ≤ total (us.map (fun v => if v ∈ xs then 0 else 1)) := by
+  have h1 := covered_count_le us xs hu
+  have he : total (us.map (fun v => (if v ∈ xs then 1 else 0) +
+      (if v ∈ xs then 0 else 1))) = us.length := by
+    calc
+      _ = total (us.map (fun _ => 1)) := by
+        congr 1
+        apply List.map_congr_left
+        intro v _
+        by_cases h : v ∈ xs <;> simp [h]
+      _ = us.length := by rw [sum_const,Nat.mul_one]
+  rw [sum_add] at he
+  omega
+
+/-- Entire single-deletion lower bound for finite rational randomized
+adaptive policies. A true output guesses the full universe; a false
+output guesses the deleted universe. No oracle-stability or miss-count
+hypothesis is assumed. The universe list is duplicate-free. -/
+theorem single_deletion_bound {U C : Type} [DecidableEq U]
+    (us : List U) (hu : us.Nodup) (coins : List C)
+    (P : C → Policy U) (out : C → List (Answer U) → Bool) (q t K : Nat)
+    (hquery : ∀ c hist x, x ∈ P c hist → x.length ≤ t)
+    (hfull : K ≤ total (coins.map (fun c =>
+      if out c (play (P c) (fun _ => true) q []) then 1 else 0)))
+    (hdel : ∀ v ∈ us, total (coins.map (fun c =>
+      if out c (play (P c) (fun x => decide (x ≠ v)) q []) then 1 else 0)) + K ≤ coins.length) :
+    (us.length+(us.length-q*t))*K ≤ us.length*coins.length := by
+  apply minimax_bound coins us
+    (fun c => out c (play (P c) (fun _ => true) q []))
+    (fun c v => if out c (play (P c) (fun x => decide (x ≠ v)) q []) then 1 else 0)
+    (us.length-q*t) K ?_ hfull hdel
+  intro c _
+  by_cases hc : out c (play (P c) (fun _ => true) q []) = true
+  · simp only [hc,if_true,Nat.mul_one]
+    let xs := seen (play (P c) (fun _ => true) q [])
+    have hlen : xs.length ≤ q*t := by
+      rw [show xs = seen (play (P c) (fun _ => true) q []) from rfl,seen_length]
+      exact exposure_bound (P c) _ q t [] (hquery c)
+    have hm := missed_count_ge us xs hu
+    have hh := sum_le us (fun v => if v ∈ xs then 0 else 1)
+      (fun v => if out c (play (P c) (fun x => decide (x ≠ v)) q []) then 1 else 0)
+      (by
+        intro v _
+        by_cases hv : v ∈ xs
+        · simp [hv]
+        · have hs := single_delete_stable (P c) q [] v hv
+          simp [hv,hs,hc])
+    omega
+  · simp [hc]
+
 end RiemannR222
 
 #print axioms RiemannR222.choose_stable
@@ -192,3 +334,8 @@ end RiemannR222
 #print axioms RiemannR222.minimax_bound
 #print axioms RiemannR222.attainment_identity
 #print axioms RiemannR222.single_deletion_two_thirds
+
+#print axioms RiemannR222.single_delete_stable
+#print axioms RiemannR222.covered_count_le
+#print axioms RiemannR222.missed_count_ge
+#print axioms RiemannR222.single_deletion_bound
