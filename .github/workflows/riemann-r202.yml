@@ -510,3 +510,21 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Five R229 axiom reports passed.")
           PY
+      - name: Check R229 actual scope splitting
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean -o .lake/build/lib/lean/R229.olean R229.lean
+          lake env lean R229Split.lean | tee axioms-r229split.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r229split.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"scope_split","constraint_split","constrained_accept"}
+          reports = re.findall(r"'RiemannR229Split\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Three R229Split axiom reports passed.")
+          PY
