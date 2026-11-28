@@ -2,7 +2,7 @@
 
 Independent AI-assisted mathematics research under GitHub identity **misothy**. This branch is a public research record, not a proof of P vs NP. Project names are not established eponyms. Original historical work R1–200 is retained separately from later refinements.
 
-**R237 status (2026-11-28):** 195/200 original rounds located; 256 cumulative named Lean audit reports (not independent theorems); one accepted official shorter proof; no independently confirmed original publications. [Latest successful regression](https://github.com/misothy/open-math-agents/actions/runs/46149488540). [Execution policy](RESEARCH_EXECUTION_POLICY.md) · [Publication checklist](PUBLICATION_PRIORITY.md) · [Historical backlog](R001-R200_Verification_Backlog.md) · [Initiative crosswalk](R001-R200_INITIATIVE_CROSSWALK.md) · [Citation metadata](CITATION.cff).
+**R238 status (2026-11-28):** 195/200 original rounds located; 262 cumulative named Lean audit reports (not independent theorems); one accepted official shorter proof; no independently confirmed original publications. [Latest successful regression](https://github.com/misothy/open-math-agents/actions/runs/46150116417). [Execution policy](RESEARCH_EXECUTION_POLICY.md) · [Publication checklist](PUBLICATION_PRIORITY.md) · [Historical backlog](R001-R200_Verification_Backlog.md) · [Initiative crosswalk](R001-R200_INITIATIVE_CROSSWALK.md) · [Citation metadata](CITATION.cff).
 
 ## Main research packages
 
@@ -28,3 +28,5 @@ Lean 4.19.0, Std-only independent library. In this directory run lake build, the
 Suggested citation: misothy, Project Riemann research note Rxxx, 2026-11-28, exact Git commit and manuscript link; AI-assisted research with ChatGPT GPT-6.2. No DOI or peer-review status claimed. Earlier README versions remain in Git history.
 
 [R237 consolidated review manuscript](R237.md): full written adaptive affine frontier and uniqueness with separate verified local message and global weighted-tree certificates. Independent review outstanding.
+
+[R238](R238.md): exact rational optimal-schedule uniqueness verified. Erdős142 H2 candidate passes official pinned checker in fork preflight (681 vs 850); upstream PR creation blocked by 403. No second accepted contribution claimed.

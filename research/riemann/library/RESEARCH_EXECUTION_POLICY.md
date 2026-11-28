@@ -38,3 +38,7 @@ Before a new iteration, reread this policy and the exact prior proof. At complet
 ## R237 operational improvement
 
 For qualifying shorter-proof candidates, use an isolated fork-only preflight with the exact upstream source snapshot, official length/lint/check scripts and pinned formal-conjectures checkout before any upstream PR. This is an ordinary local/CI verification route, not a way to claim official credit or bypass the desk. Do not copy its workflow into upstream submissions; a competition PR changes only the target proof file. R237 first trial on Erdős142 H2 is run 46149693106; do not assume success until the verdict is observed. Recheck live incumbent and competing submissions after preflight. This addresses a recurring pinned-checker blocker but does not resolve first-solve desk/PR permissions.
+
+## R238 operational result
+
+The isolated pinned-checker preflight works and returned an accepted verdict for the 19.88% shorter Erdős142 proof. The remaining bottleneck is upstream PR creation permission (403), not Lean. A verified one-file branch is prepared; do not retry permission errors blindly or create duplicates. Record fork acceptance separately from official upstream acceptance. Preserve the completed R237/R238 package and shift effort to closing other historical main theorems while keeping actual protocol mechanization outstanding.

@@ -1,4 +1,4 @@
-# Project Riemann — Publication priority checklist (R237)
+# Project Riemann — Publication priority checklist (R238)
 
 Each item must pass statement audit, independent mathematical proof, literature comparison, reproducibility, kernel verification of the full main theorem where feasible, and external review before claiming established novelty. Known results remain useful as formalizations, not original discoveries. Publishing a dated research note is not peer review.
 
@@ -146,3 +146,7 @@ See [R211](R211.md) for restored historical candidates, explicit external prior-
 ## R237 update
 
 [R237](R237.md) is a consolidated review-ready written R207/R236 theorem package. Closes the local weighted affine-message optimization under explicit field consequences, four new audited reports (256 cumulative), first attempt passed. 184110 false-message evaluations, 10722 exact minima and 10722 true-deviation checks in five fields passed, plus duplicate-label negative control. Full protocol/field-instance/uniqueness mechanization still outstanding. Exact official Erdős142 H2 replacement candidate is 681 vs 850 counted characters; no matching open PR found; fork-only pinned checker preflight initiated, not yet accepted. Next verify actual preflight outcome, recheck incumbent and exact open PRs, submit only if eligible; complete full protocol linkage and solicit real external review when available.
+
+## R238 update
+
+[R238](R238.md) verifies exact recursive schedule uniqueness for the rational adaptive-tree certificate, six new reports (262 cumulative). Independent equality stress test checks 661 equality cases and 8422 reached nodes. Actual protocol linkage and novelty review remain outstanding. Official Erdős142 shorter proof passed pinned checker in fork, 681/850 chars; one-file submission branch prepared, PR creation rejected 403. No new upstream acceptance. Next prioritize another historical main theorem package, exact official status and independent review rather than redundant uniform sum-check extensions.
