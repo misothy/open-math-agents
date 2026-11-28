@@ -821,3 +821,21 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Seven R250 axiom reports passed.")
           PY
+
+      - name: Check R251 exact weighted tree optimization
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean R251.lean | tee axioms-r251.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r251.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"leaves_pos","table_lower","table_attain","exact_tree_optimum","internal_exact","cherry_bound"}
+          reports = re.findall(r"'RiemannR251\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Six R251 axiom reports passed.")
+          PY
