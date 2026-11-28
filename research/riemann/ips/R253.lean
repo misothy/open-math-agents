@@ -99,7 +99,9 @@ theorem run_linear (x f z z' : Nat → R) (a b : R) (ops : List (Op R))
       | zero =>
         change delta (fun j => a*z j+b*z' j) s.hi s.lo s.diff o =
           a*delta z t.hi t.lo t.diff o+b*delta z' u.hi u.lo u.diff o
-        cases o <;> simp [delta,hAt,hAu,hBt,hBu,hD] <;> ring
+        have hUt : u.hi = t.hi := hAu.symm.trans hAt
+        have hVt : u.lo = t.lo := hBu.symm.trans hBt
+        cases o <;> simp [delta,hAt,hBt,hUt,hVt,hD] <;> ring
       | succ i => exact hD i
 
 theorem run_zero (x f : Nat → R) (ops : List (Op R)) (s : State R)
