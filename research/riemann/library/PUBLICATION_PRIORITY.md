@@ -1,4 +1,4 @@
-# Project Riemann — Publication priority checklist (R224)
+# Project Riemann — Publication priority checklist (R225)
 
 Each item must pass statement audit, independent mathematical proof, literature comparison, reproducibility, kernel verification of the full main theorem where feasible, and external review before claiming established novelty. Known results remain useful as formalizations, not original discoveries. Publishing a dated research note is not peer review.
 
@@ -94,3 +94,7 @@ See [R211](R211.md) for restored historical candidates, explicit external prior-
 ## R224 update
 
 [R224](R224.md) completes the concrete packing-to-policy converse in the original oracle model. Together with R223, both list-sample equivalence directions are kernel-verified; 170 audited declarations. Quantitative randomness lower bound, exact disjoint-sampling regime and classical Johnson–Schönheim transfer are written results; audit covers 501,024 sample multisets and 3,000 schedule checks. Fixed-size set padding and independent originality review remain outstanding. No new upstream acceptance. Return to original R68–69 weighted compilation next.
+
+## R225 update
+
+[R225](R225.md) returns to original R69 mixed-width compilation. The explicit compiler into 2*m+1 unary-mask parity terms, singleton active output, and per-assignment weight preservation are kernel-verified; 176 cumulative audited declarations. The O(m^2*d) product-state arithmetic algorithm is proved in writing and independently tested against exhaustive enumeration. Full semiring circuit linkage and original R68 hardness reduction remain outstanding, as does external novelty review. No additional upstream acceptance.
