@@ -1,0 +1,9 @@
+{
+  "actual_hull_comparisons": 1360,
+  "larger_tree_cases": 56,
+  "dual_checks": 2651,
+  "randomized_hazard_cases": 120,
+  "reached_hazard_nodes": 3746,
+  "segments_summed": 172,
+  "max_segments": 6
+}

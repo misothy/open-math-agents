@@ -58,3 +58,5 @@ R247 first audit six clean individual reports; corrected notation collisions and
 R247 second audit 11 clean individual reports (actual attaining schedule and transcript hybrid included); two midpoint rewrites repaired. Added closed coefficient and endpoint certificates, third audit 46175037870 now 19 intended declarations. Full verdict pending.
 
 [R248](R248.md): actual multilinear suffix sum and two-way ordinary message/error-plan correspondence; exact stopping antichain and randomized rejection/deviation frontier, compact LP and breakpoint bound (written). Executed 720 plan/roundtrip comparisons, 89,100 local transitions, 1,356 entire frontier comparisons and 25,821 dual checks. Two independent Mathlib workflows pending. R247 repair underway; no new official acceptance.
+
+R248 slope-merge convex hull emitter independently tested against 1,360 enumerated hulls plus 56 larger trees; 120 mixture/hazard tests. Initial protocol and frontier audits failed on universe/eta/if and reserved-token issues, corrected and rerunning; R247 remaining midpoint if_true issue corrected. Full verdicts pending.
