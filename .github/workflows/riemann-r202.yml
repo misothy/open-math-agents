@@ -421,3 +421,20 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Six R225 axiom reports passed.")
           PY
+      - name: Check R226 width-three parsimonious encoding
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean R226.lean | tee axioms-r226.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r226.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"run_clause","run_formula","A_correct","run_group","B_consistent","r68_parsimonious"}
+          reports = re.findall(r"'RiemannR226\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Six R226 axiom reports passed.")
+          PY
