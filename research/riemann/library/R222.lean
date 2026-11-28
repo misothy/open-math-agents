@@ -236,7 +236,7 @@ theorem match_once {U : Type} [DecidableEq U] (us : List U) (x : U)
     (hu : us.Nodup) :
     total (us.map (fun v => if v = x then 1 else 0)) ≤ 1 := by
   induction us with
-  | nil => decide
+  | nil => simp [total]
   | cons u us ih =>
     obtain ⟨hn,ht⟩ := List.nodup_cons.mp hu
     by_cases he : u = x
@@ -247,14 +247,14 @@ theorem match_once {U : Type} [DecidableEq U] (us : List U) (x : U)
           have hh : v ≠ x := by intro he; subst v; exact hn hv
           simp [hh])
       rw [sum_const,Nat.mul_zero] at hz
-      simp only [List.map_cons,total,if_pos rfl]
+      simp only [List.map_cons,total,if_pos rfl,if_true]
       omega
     · simpa [he,total] using ih ht
 
 theorem member_count_le {U : Type} [DecidableEq U] (xs : List U) (v : U) :
     (if v ∈ xs then 1 else 0) ≤ total (xs.map (fun x => if v = x then 1 else 0)) := by
   induction xs with
-  | nil => decide
+  | nil => simp [total]
   | cons x xs ih =>
     by_cases he : v = x
     · subst x
@@ -321,7 +321,8 @@ theorem single_deletion_bound {U C : Type} [DecidableEq U]
         by_cases hv : v ∈ xs
         · simp [hv]
         · have hs := single_delete_stable (P c) q [] v hv
-          simp [hv,hs,hc])
+          rw [hs,hc]
+          simp [hv])
     omega
   · simp [hc]
 
