@@ -62,7 +62,7 @@ theorem gate_model_iff {I : Type} (G : (I → Bool) → Prop) (p : Point I) :
     gateModel G p ↔ model G p := by
   cases p with
   | mk x a b z =>
-    cases a <;> cases b <;> simp [gateModel, model, fiber, zeroVec]
+    cases a <;> cases b <;> simp [gateModel, model, fiber, zeroVec] <;> intro _ <;> rfl
 
 theorem extend_x {I : Type} (x : I → Bool) (t : Tag) :
     (extend x t).x = x := by
@@ -79,8 +79,11 @@ theorem model_extend {I : Type} (G : (I → Bool) → Prop)
 theorem extend_label_of_model {I : Type} (G : (I → Bool) → Prop)
     (p : Point I) (hp : model G p) : extend p.x (label p) = p := by
   rcases p with ⟨x, a, b, z⟩
+  change G x ∧ ((a = false ∧ b = false ∧ z = zeroVec) ∨
+    (a = true ∧ b = false ∧ z = zeroVec) ∨
+    (a = false ∧ b = true ∧ z = x)) at hp
   rcases hp.2 with ⟨ha,hb,hz⟩ | ⟨ha,hb,hz⟩ | ⟨ha,hb,hz⟩
-  all_goals subst a; subst b; subst z; rfl
+  all_goals (subst a; subst b; subst z; rfl)
 
 -- The fibre is bijectively parameterized by exactly three distinct tags.
 theorem extend_injective {I : Type} (x y : I → Bool) (t u : Tag)
