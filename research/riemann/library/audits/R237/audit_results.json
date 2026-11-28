@@ -1,0 +1,40 @@
+{
+  "weight_vectors": 1118,
+  "false_message_checks": 184110,
+  "false_optima": 10722,
+  "true_deviation_checks": 10722,
+  "by_field": {
+    "3": {
+      "weight_vectors": 125,
+      "false_message_checks": 750,
+      "false_optima": 250,
+      "true_deviation_checks": 250
+    },
+    "5": {
+      "weight_vectors": 243,
+      "false_message_checks": 4860,
+      "false_optima": 972,
+      "true_deviation_checks": 972
+    },
+    "7": {
+      "weight_vectors": 250,
+      "false_message_checks": 10500,
+      "false_optima": 1500,
+      "true_deviation_checks": 1500
+    },
+    "9": {
+      "weight_vectors": 250,
+      "false_message_checks": 18000,
+      "false_optima": 2000,
+      "true_deviation_checks": 2000
+    },
+    "25": {
+      "weight_vectors": 250,
+      "false_message_checks": 150000,
+      "false_optima": 6000,
+      "true_deviation_checks": 6000
+    }
+  },
+  "duplicate_label_negative_control": "pass",
+  "status": "pass"
+}

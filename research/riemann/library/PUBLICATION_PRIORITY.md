@@ -1,4 +1,4 @@
-# Project Riemann — Publication priority checklist (R236)
+# Project Riemann — Publication priority checklist (R237)
 
 Each item must pass statement audit, independent mathematical proof, literature comparison, reproducibility, kernel verification of the full main theorem where feasible, and external review before claiming established novelty. Known results remain useful as formalizations, not original discoveries. Publishing a dated research note is not peer review.
 
@@ -142,3 +142,7 @@ See [R211](R211.md) for restored historical candidates, explicit external prior-
 ## R236 update
 
 [R236](R236.md) stress-tests R207 against challenge-history adaptive distributions, derives the same exact frontier and uniqueness on reachable histories in writing, and kernel-verifies the two global weighted-tree inequalities under explicit Bellman hypotheses (four new reports, 252 cumulative). 109375 exhaustive schedules, 500 random trees, 394 actual affine-strategy comparisons and 220 attaining schedules passed. Prior work on unambiguous soundness acknowledged. The concrete field/protocol linkage and equality proof remain written; novelty unconfirmed. Current official rules recovered from upstream source; exact H2/H3 candidates contested; no new verified shorter proof or upstream submission. Mandatory checkpoint strategy stress test added to policy. Next close R207/R236 protocol linkage and prepare concise combined manuscript, while maintaining official queue and original historical obligations.
+
+## R237 update
+
+[R237](R237.md) is a consolidated review-ready written R207/R236 theorem package. Closes the local weighted affine-message optimization under explicit field consequences, four new audited reports (256 cumulative), first attempt passed. 184110 false-message evaluations, 10722 exact minima and 10722 true-deviation checks in five fields passed, plus duplicate-label negative control. Full protocol/field-instance/uniqueness mechanization still outstanding. Exact official Erdős142 H2 replacement candidate is 681 vs 850 counted characters; no matching open PR found; fork-only pinned checker preflight initiated, not yet accepted. Next verify actual preflight outcome, recheck incumbent and exact open PRs, submit only if eligible; complete full protocol linkage and solicit real external review when available.
