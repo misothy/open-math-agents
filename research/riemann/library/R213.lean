@@ -222,9 +222,112 @@ theorem misothy_certified_unit_core_iff (s m : Nat)
     exact noncover_no_conflict s m e S I he hm hb hc
   · exact cover_conflict s m S I
 
+-- The given certificates are ordinary binary resolution, not UP.
+def Resolves (v : Var) (c d out : List Lit) : Prop :=
+  pos v ∈ c ∧ neg v ∈ d ∧
+  ∀ l, l ∈ out ↔ (l ∈ c ∧ l ≠ pos v) ∨ (l ∈ d ∧ l ≠ neg v)
+
+theorem certified_resolution_three (i : Nat) :
+    Resolves (.b i) [pos (.p i),pos (.a i),pos (.b i)]
+      [pos (.p i),pos (.a i),neg (.b i)] [pos (.p i),pos (.a i)] ∧
+    Resolves (.b i) [pos (.p i),neg (.a i),pos (.b i)]
+      [pos (.p i),neg (.a i),neg (.b i)] [pos (.p i),neg (.a i)] ∧
+    Resolves (.a i) [pos (.p i),pos (.a i)] [pos (.p i),neg (.a i)] [pos (.p i)] := by
+  constructor
+  · refine ⟨by simp,by simp,?_⟩
+    rintro ⟨v,b⟩
+    cases v <;> cases b <;> simp [pos,neg]
+  · constructor
+    · refine ⟨by simp,by simp,?_⟩
+      rintro ⟨v,b⟩
+      cases v <;> cases b <;> simp [pos,neg]
+    · refine ⟨by simp,by simp,?_⟩
+      rintro ⟨v,b⟩
+      cases v <;> cases b <;> simp [pos,neg]
+
+def Satisfies (F : CNF) (A : Var → Bool) : Prop :=
+  ∀ c, F c → ∃ l ∈ c, A l.1 = l.2
+
+theorem gadget_forces_p (s m : Nat) (S : Nat → Nat → Prop)
+    (I : Nat → Prop) (A : Var → Bool) (hs : Satisfies (Formula s m S I) A)
+    (i : Nat) (hi : i < s) : A (.p i) = true := by
+  have h := hs _ (Formula.gadget i hi (!(A (.a i))) (!(A (.b i))))
+  rcases h with ⟨l,hl,hv⟩
+  simp at hl
+  rcases hl with h | h | h
+  · rw [h] at hv
+    exact hv
+  · rw [h] at hv
+    change A (.a i) = !(A (.a i)) at hv
+    cases A (.a i) <;> contradiction
+  · rw [h] at hv
+    change A (.b i) = !(A (.b i)) at hv
+    cases A (.b i) <;> contradiction
+
+theorem original_unsat_if_union (s m : Nat) (S : Nat → Nat → Prop)
+    (h : ∀ e ≤ m, ∃ i < s, S i e) :
+    ¬ ∃ A, Satisfies (Formula s m S (fun _ => False)) A := by
+  rintro ⟨A,hs⟩
+  have hx : ∀ e ≤ m, A (.x e) = true := by
+    intro e he
+    obtain ⟨i,hi,hm⟩ := h e he
+    have hp := gadget_forces_p s m S _ A hs i hi
+    obtain ⟨l,hl,hlv⟩ := hs _ (Formula.link i e hi he hm)
+    simp at hl
+    rcases hl with hl | hl
+    · rw [hl] at hlv
+      change A (.p i) = false at hlv
+      rw [hp] at hlv
+      contradiction
+    · rw [hl] at hlv
+      exact hlv
+  have ht : ∀ j ≤ m, A (pref j) = true := by
+    intro j
+    induction j with
+    | zero => exact hx 0
+    | succ j ih =>
+      intro hj
+      have hp := ih (by omega)
+      have hq := hx (j+1) hj
+      obtain ⟨l,hl,hlv⟩ := hs _ (Formula.gateForward j (by omega))
+      simp at hl
+      rcases hl with hl | hl | hl
+      · rw [hl] at hlv
+        exact hlv
+      · rw [hl] at hlv
+        change A (pref j) = false at hlv
+        rw [hp] at hlv
+        contradiction
+      · rw [hl] at hlv
+        change A (.x (j+1)) = false at hlv
+        rw [hq] at hlv
+        contradiction
+  obtain ⟨l,hl,hlv⟩ := hs _ Formula.final
+  simp at hl
+  rw [hl] at hlv
+  change A (pref m) = false at hlv
+  rw [ht m (by omega)] at hlv
+  contradiction
+
+/-- Selection budget is preserved exactly, using lists of selected indices.
+Duplicates can be deleted without affecting membership or increasing length. -/
+theorem budget_equivalence (s m k : Nat) (S : Nat → Nat → Prop) :
+    (∃ L : List Nat, L.length ≤ k ∧
+      Conflict (Formula s m S (fun i => i ∈ L))) ↔
+    (∃ L : List Nat, L.length ≤ k ∧
+      ∀ e ≤ m, Covered s S (fun i => i ∈ L) e) := by
+  constructor <;> rintro ⟨L,hL,h⟩
+  · exact ⟨L,hL,(misothy_certified_unit_core_iff s m S _).mp h⟩
+  · exact ⟨L,hL,(misothy_certified_unit_core_iff s m S _).mpr h⟩
+
 end RiemannR213
 
 #print axioms RiemannR213.misothy_certified_unit_core_iff
 #print axioms RiemannR213.cover_conflict
 #print axioms RiemannR213.noncover_no_conflict
 #print axioms RiemannR213.safe_no_conflict
+
+#print axioms RiemannR213.certified_resolution_three
+#print axioms RiemannR213.gadget_forces_p
+#print axioms RiemannR213.original_unsat_if_union
+#print axioms RiemannR213.budget_equivalence
