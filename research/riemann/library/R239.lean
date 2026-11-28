@@ -123,7 +123,7 @@ theorem replace_valid {K : Type} (mul : K → K → K) (v : K)
   | nil => cases t <;> simpa [replace,Valid] using h
   | cons p ps ih =>
     cases t with
-    | leaf x => trivial
+    | leaf x => cases p <;> simp [replace,Valid]
     | node x l r =>
       obtain ⟨_,hl,hr⟩ := h
       cases p
