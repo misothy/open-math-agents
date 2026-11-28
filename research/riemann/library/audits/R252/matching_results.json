@@ -1,0 +1,33 @@
+{
+  "cases": 255,
+  "matchChecks": 6305,
+  "strictCeil": 28,
+  "firstStrict": {
+    "words": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "exact": 7,
+    "lower": 6,
+    "matching": 1
+  },
+  "adaptive": 28
+}
