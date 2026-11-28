@@ -1,4 +1,4 @@
-# Project Riemann — Publication priority checklist (R234)
+# Project Riemann — Publication priority checklist (R235)
 
 Each item must pass statement audit, independent mathematical proof, literature comparison, reproducibility, kernel verification of the full main theorem where feasible, and external review before claiming established novelty. Known results remain useful as formalizations, not original discoveries. Publishing a dated research note is not peer review.
 
@@ -134,3 +134,7 @@ See [R211](R211.md) for restored historical candidates, explicit external prior-
 ## R234 update
 
 [R234](R234.md) recovers original R196–200 and verifies finite adaptive-tree false rejection, first-deviation rigidity, perfect rigidity, and extremal-tree validity and exact counts. Nine new audited reports passed (244 cumulative). The written characteristic-sensitive refinement is sharp: the first true-claim deviation at a linear round in characteristic two has zero repair challenges, rather than one. The field-specific proof and actual protocol linkage are written and independently tested (61,298 nonzero polynomials, 1,174 schedules, 5,000 trees), not kernel-certified field theorems. The classical product soundness bound and prior formal sum-check work are acknowledged; no independent novelty conclusion or new upstream acceptance. Next: recover R198 honest-prover complexity and R200 numerical-versus-symbolic obstruction, then original R201–207 verifier/strategy results.
+
+## R235 strategic realignment
+
+[R235](R235.md): four verified literal-suffix collapse declarations (248 cumulative audit reports), 300 permanent evaluations, 3,800 residual sums and 129,000 suffix terms checked. R234's characteristic-sensitive refinement is earlier R206 work; chronology corrected. No new upstream merge; exact H2 now contested by PR #29084. See [execution policy](RESEARCH_EXECUTION_POLICY.md). Restore simultaneous official-target, main-theorem completion and portfolio-review workstreams. R6–10 remain missing. Next prioritize R207 actual biased-protocol linkage and a fresh exact eligible upstream target, while retaining R198/R200 formal polynomial/complexity obligations.

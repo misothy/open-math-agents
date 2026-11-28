@@ -1,0 +1,32 @@
+# Research execution policy — R235 realignment
+
+Approved objective carried forward from prior user instructions: publish and formalize original R1–200 assets, establish exact external novelty and initiative fit, pursue legitimate better proofs and first-solve contributions without spam or manipulating credit. Research notes, verified proof reports, accepted upstream contributions and confirmed novel theorems are separate metrics.
+
+## Three parallel workstreams (within available interactive work; no unattended-agent promise)
+
+A. Official catalogue: check exact target, current proof/PR/lease status, read current join rules, verify pinned upstream toolchain, submit one file only through the authorized route. Prioritize unclaimed solvable subgoals within the established four areas: Erdős 78 (I01), disjoint NP pairs (I02), optimal proof systems (I03), log-rank (I04). Never duplicate a pending proof without demonstrable advantage. Shorter-proof competition follows the current official threshold and preserves original solver attribution; it is not first-solve credit. If desk or GitHub permission is unavailable, record the blocker and preserve a ready candidate; never invent a lease or bypass permissions.
+
+B. Complete original theorem packages: choose one main theorem with explicit assumptions, full written proof, concrete kernel certificate (ideally the full main proposition), reproducible independent tests, prior-art comparison, and concise manuscript. Do not equate adding supporting declarations with completing a theorem. Prefer closing an outstanding gate to generating an unrelated extension. R207 biased sum-check frontier, R68–69, R50–51, R55, R194/R232 and R198–200 are immediate candidates. R117–118, R121–145, R187–190 and R1–40 remain in the queue. R184/185 and R200 retain conditional assumptions where necessary. Prior art can make a result useful as formalization rather than novel research.
+
+C. Portfolio/quality audit: map exact historical statements to catalogue obligations and external results; recover R6–10; maintain chronology and independent-review requests. Before announcing any refinement, search our own archive and earlier rounds (R206/R234 duplicate is the warning example). Verify exact theorem, not just topic overlap. Independent review means an actual external technical assessment, not an AI model approving its own result.
+
+## Batch workflow
+
+1. Recover exact original text and compare it with existing proof files and publication register.
+2. Select a main theorem or exact official obligation by feasibility, relevance, verification closure and prior-art risk.
+3. Produce an atomic patch with source, test and manifest; do not make a separate proof-run-triggering commit for every file.
+4. Execute independent counterexample tests and kernel checker. Keep explicit hypotheses, allowed axioms, exact source commit and failures.
+5. Update manuscript, README and acceptance register only after observing the actual outcome. Documentation commits do not need a full Lean run.
+6. Recheck exact upstream status before submission. Only report credit on observed acceptance.
+
+CI changes already applied: source/config path filters and cancellation of superseded runs, with complete regression retained and manual full-run dispatch available. Further acceleration: use a local pinned Lean environment for edit/compile loops and batch related changes; use disjoint-file branches for separate agents if such agents are actually available, then a single integration audit. Do not claim parallel agent work that has not occurred. Do not lower proof standards or skip final integration.
+
+## Next checkpoints (priority, not promised completion)
+
+1. Close the R207 full protocol linkage (including biased challenge distributions) instead of repeating R206/R234 uniform arithmetic. This is the current highest-ranked distinct research candidate.
+2. Recheck live I01–I04 catalogue exact leaves; choose an unclaimed, tractable target or a verified shorter proof, record precise blockers; #29084 now contests the prepared H2.
+3. Complete R198 strategy-synthesis/Mod3P transfer and R200 actual formal polynomial linkage; no unconditional hardness claim.
+4. Close remaining R69 alignment/gate and R194 actual DAG formalization, and finish the missing original rounds and exact catalogue crosswalk.
+5. Prepare a small number of full, externally reviewable manuscripts with a transparent conditional/unconditional classification and provenance. Do not promise external review or acceptance.
+
+Track complete theorem packages, exact eligible targets, checker-accepted/merged PRs, independently reviewed novelty, and unresolved blockers. Count Lean reports for reproducibility only, not as the primary research-success metric.
