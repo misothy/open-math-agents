@@ -94,7 +94,8 @@ theorem distinct_collision (code : A → B → Bool) (f : A → A)
     (hf : ¬ Function.Injective f) :
     distinctFactor (fun i k => bit (R:=R) (code (f i) k)) = 0 := by
   classical
-  push_neg [Function.Injective] at hf
+  unfold Function.Injective at hf
+  push_neg at hf
   obtain ⟨i,j,he,hn⟩ := hf
   rcases lt_or_gt_of_ne hn with h | h
   · apply Finset.prod_eq_zero (i := (i,j))
@@ -189,7 +190,7 @@ theorem sparse_witness (code : A → B → Bool) (f : A → A) (c : A → R)
       distinctFactor y * ∏ i, c i * indicator (code (f i)) (y i) := by
   simp [witness,sparse_selection]
 
-/-- Arbitrary fixed prefix coordinates (not necessarily Boolean), and
+/-! Arbitrary fixed prefix coordinates (not necessarily Boolean), and
 Boolean remaining coordinates. No injectivity of chosen row labels needed. -/
 variable {P Q : Type*} [Fintype Q] [DecidableEq Q]
 
@@ -229,6 +230,92 @@ theorem sparse_suffix (e : A × B ≃ P ⊕ Q) (r : P → R)
   classical
   exact Finset.sum_eq_single _ (fun t _ ht => sparse_tail_zero e r code f c t ht) (by simp)
 
+/-- Row-linearity expands the actual polynomial evaluation into weighted
+one-hot terms, without requiring the chosen row labels to be distinct. -/
+theorem witness_expand (code : A → B → Bool) (X : Matrix A A R)
+    (y : A → B → R) :
+    witness code X y =
+      ∑ f : A → A, witness code (sparseRow f (fun i => X i (f i))) y := by
+  classical
+  unfold witness rowSel
+  rw [Fintype.prod_sum,Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro f _
+  congr 1
+  apply Finset.prod_congr rfl
+  intro i _
+  rw [Finset.sum_eq_single (f i)]
+  · simp [sparseRow]
+  · intro j _ hj
+    simp [sparseRow,hj]
+  · simp
+
+/-- Exact general suffix decomposition into numerical row choices, valid
+for ANY fixed witness subset. No permutation restriction at this stage:
+non-Boolean prefixes can give a nonzero collision factor. -/
+theorem general_suffix (e : A × B ≃ P ⊕ Q) (r : P → R)
+    (code : A → B → Bool) (X : Matrix A A R) :
+    (∑ t : Q → Bool, witness code X (mixed e r t)) =
+      ∑ f : A → A, witness code (sparseRow f (fun i => X i (f i)))
+        (mixed e r (chosenTail e code f)) := by
+  classical
+  simp_rw [witness_expand code X]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro f _
+  exact sparse_suffix e r code f _
+
+/-- On a row-choice evaluation, one formal row-homogeneous monomial
+is selected. All other such monomials vanish. -/
+def rowMonomial (f : A → A) : MvPolynomial (A × A) R :=
+  ∏ i, MvPolynomial.X (i,f i)
+
+def rowForm (c : (A → A) → R) : MvPolynomial (A × A) R :=
+  ∑ f, MvPolynomial.C (c f) * rowMonomial f
+
+def oneHotEval (g : A → A) (p : MvPolynomial (A × A) R) : R :=
+  MvPolynomial.eval (fun ij => if ij.2=g ij.1 then 1 else 0) p
+
+theorem row_monomial_eval (f g : A → A) :
+    oneHotEval (R:=R) g (rowMonomial f) = if f=g then 1 else 0 := by
+  classical
+  unfold oneHotEval rowMonomial
+  rw [map_prod]
+  simp only [MvPolynomial.eval_X]
+  by_cases h : f=g
+  · subst f
+    simp
+  · rw [if_neg h]
+    obtain ⟨i,hi⟩ : ∃ i, f i ≠ g i := by
+      by_contra! hh
+      exact h (funext hh)
+    exact Finset.prod_eq_zero (Finset.mem_univ i) (if_neg hi)
+
+theorem row_form_recovery (c : (A → A) → R) (g : A → A) :
+    oneHotEval g (rowForm c) = c g := by
+  classical
+  unfold rowForm
+  change MvPolynomial.eval _ (∑ f, MvPolynomial.C (c f) * rowMonomial f) = _
+  rw [map_sum,Finset.sum_eq_single g]
+  · rw [map_mul,MvPolynomial.eval_C]
+    change c g * oneHotEval g (rowMonomial g) = _
+    simp [row_monomial_eval]
+  · intro f _ hf
+    rw [map_mul,MvPolynomial.eval_C]
+    change c f * oneHotEval g (rowMonomial f) = 0
+    simp [row_monomial_eval,hf]
+  · simp
+
+/-- Equality of row-homogeneous formal representations is forced by
+agreement on one-hot numerical matrices, even over a finite ring. -/
+theorem row_form_unique (c d : (A → A) → R)
+    (h : ∀ g, oneHotEval g (rowForm c) = oneHotEval g (rowForm d)) :
+    c=d ∧ rowForm c=rowForm d := by
+  have he : c=d := by
+    funext g
+    simpa only [row_form_recovery] using h g
+  exact ⟨he,congrArg rowForm he⟩
+
 end
 end RiemannR245
 
@@ -244,3 +331,9 @@ end RiemannR245
 #print axioms RiemannR245.sparse_selection
 #print axioms RiemannR245.sparse_tail_zero
 #print axioms RiemannR245.sparse_suffix
+
+#print axioms RiemannR245.witness_expand
+#print axioms RiemannR245.general_suffix
+#print axioms RiemannR245.row_monomial_eval
+#print axioms RiemannR245.row_form_recovery
+#print axioms RiemannR245.row_form_unique

@@ -66,10 +66,10 @@ jobs:
           from pathlib import Path
           s = Path("/tmp/r245.log").read_text()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          expected = {"indicator_bool","eqWord_bool","row_sel_valid","distinct_injective","distinct_collision","witness_perm","witness_zero_off_image","witness_permanent","formal_permanent","sparse_selection","sparse_tail_zero","sparse_suffix"}
+          expected = {"indicator_bool","eqWord_bool","row_sel_valid","distinct_injective","distinct_collision","witness_perm","witness_zero_off_image","witness_permanent","formal_permanent","sparse_selection","sparse_tail_zero","sparse_suffix","witness_expand","general_suffix","row_monomial_eval","row_form_recovery","row_form_unique"}
           reports = re.findall(r"'RiemannR245\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
           assert {name for name, _ in reports} == expected, reports
           for name, axioms in reports:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
-          print("Twelve R245 permanent witness axiom reports passed.")
+          print("Seventeen R245 permanent witness axiom reports passed.")
           PY
