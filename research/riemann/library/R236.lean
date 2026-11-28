@@ -19,7 +19,7 @@ theorem mem_le_max (xs : List Nat) (x : Nat) (h : x ∈ xs) :
     rcases List.mem_cons.mp h with he | hm
     · subst y
       exact Nat.le_max_left _ _
-    · exact (ih hm).trans (Nat.le_max_right _ _)
+    · exact Nat.le_trans (ih hm) (Nat.le_max_right _ _)
 
 theorem sum_le_length_max (xs : List Nat) :
     total xs ≤ xs.length * maxList xs := by
@@ -28,7 +28,7 @@ theorem sum_le_length_max (xs : List Nat) :
   | cons x xs ih =>
     change x + total xs ≤ (xs.length+1) * max x (maxList xs)
     rw [Nat.add_mul]
-    have hh := Nat.add_le_add (Nat.le_max_left x (maxList xs)) (ih.trans
+    have hh := Nat.add_le_add (Nat.le_max_left x (maxList xs)) (Nat.le_trans ih
       (Nat.mul_le_mul_left xs.length (Nat.le_max_right x (maxList xs))))
     simpa [Nat.add_comm] using hh
 
@@ -116,7 +116,7 @@ theorem adaptive_frontier (n c D K m : Nat) (hn : 0 < n)
       have hm := sum_le_length_max (terms D others)
       have hlen : (terms D others).length = c := by simp [terms,hl]
       rw [hlen] at hm
-      have hk' := hk.trans hm
+      have hk' := Nat.le_trans hk hm
       change c*b + (m+1)*K ≤ c*D
       apply mul_cancel_le n _ _ hn
       calc
@@ -148,7 +148,7 @@ theorem max_rigidity (n c D K m : Nat) (hn : 0 < n)
     have hs : total (terms D others) ≤ total (terms D (mid::others)) := by
       change total (terms D others) ≤ mid.1 * score D mid.2 + total (terms D others)
       omega
-    have hk' := Nat.mul_le_mul_left c (hk.trans hs)
+    have hk' := Nat.mul_le_mul_left c (Nat.le_trans hk hs)
     apply mul_cancel_le n _ _ hn
     calc
       n*((c+m)*K) = c*(n*K)+(m*K)*n := by
