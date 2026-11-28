@@ -1,4 +1,4 @@
-# Project Riemann — Publication priority checklist (R225)
+# Project Riemann — Publication priority checklist (R226)
 
 Each item must pass statement audit, independent mathematical proof, literature comparison, reproducibility, kernel verification of the full main theorem where feasible, and external review before claiming established novelty. Known results remain useful as formalizations, not original discoveries. Publishing a dated research note is not peer review.
 
@@ -98,3 +98,7 @@ See [R211](R211.md) for restored historical candidates, explicit external prior-
 ## R225 update
 
 [R225](R225.md) returns to original R69 mixed-width compilation. The explicit compiler into 2*m+1 unary-mask parity terms, singleton active output, and per-assignment weight preservation are kernel-verified; 176 cumulative audited declarations. The O(m^2*d) product-state arithmetic algorithm is proved in writing and independently tested against exhaustive enumeration. Full semiring circuit linkage and original R68 hardness reduction remain outstanding, as does external novelty review. No additional upstream acceptance.
+
+## R226 update
+
+[R226](R226.md) recovers and kernel-verifies the semantic core of original R68's width-three parsimonious encoding, with actual clause and occurrence-consistency automata. 182 cumulative audited declarations. The occurrence-copy hardness technique has strong documented prior art (Ordyniak et al., KR 2024); no novelty claim for that mechanism. The finite read-once order certification, complexity transfer, and full R69 weighted product-state circuit linkage remain outstanding. PR #16914 remains merged; #16449 remains open. No new upstream submission.
