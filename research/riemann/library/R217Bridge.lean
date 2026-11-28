@@ -40,10 +40,9 @@ theorem clausePoly_satisfied {V : Type} (rho : V → Option Bool)
   classical
   funext x
   have hs : Sat c (setVal rho x) := by
-    by_contra hn
-    apply h
-    intro l hl he
-    exact hn ⟨l,hl,by simp [setVal,he]⟩
+    by_cases hn : Sat c (setVal rho x)
+    · exact hn
+    · exact False.elim (h (fun l hl he => hn ⟨l,hl,by simp [setVal,he]⟩))
   change (if Sat c (setVal rho x) then false else true) = false
   rw [if_pos hs]
 
