@@ -187,7 +187,6 @@ lemma foldl_delimit {Γ : Type} (e : Bool → Γ) (s t : List Bool) :
   | nil => rfl
   | cons b s ih => simp [List.foldl_append, BitstringEncoding.delimit, ih]
 
-/- The pairing machine. Stacks: inl false is the input stack, inl true a scratch stack,
 namespace Cm
 
 /- The composed machine. Stacks: the stacks of M, the stacks of N and one helper stack. -/
