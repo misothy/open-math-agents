@@ -133,7 +133,7 @@ theorem cross_length (ss ts : List (Term I R)) :
   | nil => simp [cross]
   | cons s ss ih =>
     change (ts.map (join s) ++ cross ss ts).length = _
-    simp [ih,Nat.succ_mul,Nat.add_comm]
+    simp [ih,Nat.add_mul,Nat.add_comm]
 
 abbrev Program (I : Type*) := List (Layer I) × Bool
 def multi : List (Program I) → List (Term I R)
@@ -186,7 +186,13 @@ theorem single_factor [DecidableEq I] (vs : List I) (hn : vs.Nodup)
     obtain ⟨hnot,hn'⟩ := List.nodup_cons.mp hn
     by_cases h : f.1=v
     · have he : orderProd vs (fun i => if f.1=i then f.2 (x i) else 1) = 1 :=
-        order_ones _ _ (fun i hi => if_neg (fun e => hnot (h ▸ e ▸ hi)))
+        by
+          apply order_ones
+          intro i hi
+          apply if_neg
+          intro e
+          have hv : i=v := e.symm.trans h
+          exact hnot (hv ▸ hi)
       change (if f.1=v then f.2 (x v) else 1) *
         orderProd vs (fun i => if f.1=i then f.2 (x i) else 1) = _
       rw [if_pos h,he,mul_one]
@@ -226,7 +232,10 @@ theorem put_bits [DecidableEq I] (vs : List I) (i : I) (hi : i ∉ vs)
     vs.map (put x i b) = vs.map x := by
   apply List.map_congr_left
   intro j hj
-  exact if_neg (fun e => hi (e ▸ hj))
+  unfold put
+  apply if_neg
+  intro e
+  exact hi (e ▸ hj)
 
 theorem assignment_bits [DecidableEq I] (vs : List I) (hn : vs.Nodup) :
     (assignments vs).map (fun x => vs.map x) = bitLists vs.length := by
@@ -278,6 +287,188 @@ theorem weighted_multi (xs : List (I → Bool)) (ps : List (Program I))
   intro x _
   rw [multi_exact]
 
+/-- All factors of a compiled term belong to the supplied variable set. -/
+def Covered (vs : List I) (t : Term I R) : Prop :=
+  ∀ f ∈ t.fs, f.1 ∈ vs
+
+theorem compile_covered (vs : List I) (ls : List (Layer I))
+    (ts : List (Term I R)) (hl : ∀ l ∈ ls, l.1 ∈ vs)
+    (ht : ∀ t ∈ ts, Covered vs t) :
+    ∀ t ∈ compile ls ts, Covered vs t := by
+  induction ls generalizing ts with
+  | nil => exact ht
+  | cons l ls ih =>
+    apply ih (next l ts) (fun a ha => hl a (by simp [ha]))
+    intro t h
+    rcases List.mem_append.mp h with h | h
+    · obtain ⟨u,hu,rfl⟩ := List.mem_map.mp h
+      intro f hf
+      rcases List.mem_cons.mp hf with rfl | hf
+      · exact hl l (by simp)
+      · exact ht u hu f hf
+    · have he : t=newTerm l := by simpa using h
+      subst t
+      intro f hf
+      have he : f=intercept (R:=R) l := by simpa [newTerm] using hf
+      subst f
+      exact hl l (by simp)
+
+theorem expand_covered (vs : List I) (ls : List (Layer I)) (z : Bool)
+    (hl : ∀ l ∈ ls, l.1 ∈ vs) :
+    ∀ t ∈ expand (R:=R) ls z, Covered vs t := by
+  apply compile_covered vs ls _ hl
+  intro t ht f hf
+  have he : t = (⟨bit z,[]⟩ : Term I R) := by simpa using ht
+  subst t
+  simp at hf
+
+theorem cross_covered (vs : List I) (ss ts : List (Term I R))
+    (hs : ∀ t ∈ ss, Covered vs t) (ht : ∀ t ∈ ts, Covered vs t) :
+    ∀ t ∈ cross ss ts, Covered vs t := by
+  intro t h
+  obtain ⟨s,hs',hm⟩ := List.mem_flatMap.mp h
+  obtain ⟨u,hu,rfl⟩ := List.mem_map.mp hm
+  intro f hf
+  rcases List.mem_append.mp hf with h | h
+  · exact hs s hs' f h
+  · exact ht u hu f h
+
+theorem multi_covered (vs : List I) (ps : List (Program I))
+    (h : ∀ p ∈ ps, ∀ l ∈ p.1, l.1 ∈ vs) :
+    ∀ t ∈ multi (R:=R) ps, Covered vs t := by
+  induction ps with
+  | nil =>
+    intro t ht f hf
+    have he : t = (⟨1,[]⟩ : Term I R) := by simpa [multi] using ht
+    subst t
+    simp at hf
+  | cons p ps ih =>
+    exact cross_covered vs _ _ (expand_covered vs p.1 p.2 (h p (by simp)))
+      (ih (fun q hq => h q (by simp [hq])))
+
+/-- Actual weighted width-d B layers. Each bit transition is deterministic. -/
+structure BLayer (I S R : Type*) where
+  var : I
+  next : Bool → S → S
+  weight : Bool → R
+
+def runB {S : Type*} (x : I → Bool) : List (BLayer I S R) → S → S
+  | [],s => s
+  | l::ls,s => runB x ls (l.next (x l.var) s)
+
+def weightB {S : Type*} (x : I → Bool) (ls : List (BLayer I S R)) : R :=
+  (ls.map (fun l => l.weight (x l.var))).prod
+
+def dp {S : Type*} (L : I → Bool → R) (accept : S → Bool) :
+    List (BLayer I S R) → S → R
+  | [],s => bit (accept s)
+  | l::ls,s =>
+    (l.weight false * L l.var false) * dp L accept ls (l.next false s) +
+    (l.weight true * L l.var true) * dp L accept ls (l.next true s)
+
+def pathValue {S : Type*} (L : I → Bool → R) (accept : S → Bool) :
+    List (BLayer I S R) → S → List Bool → R
+  | [],s,[] => bit (accept s)
+  | l::ls,s,b::bs => (l.weight b * L l.var b) * pathValue L accept ls (l.next b s) bs
+  | _,_,_ => 0
+
+theorem sum_scale {A : Type*} (xs : List A) (f : A → R) (c : R) :
+    (xs.map (fun a => c*f a)).sum = c*(xs.map f).sum := by
+  induction xs with
+  | nil => simp
+  | cons a xs ih => simp only [List.map_cons,List.sum_cons,ih]; ring
+
+theorem dp_paths {S : Type*} (L : I → Bool → R) (accept : S → Bool)
+    (ls : List (BLayer I S R)) (s : S) :
+    dp L accept ls s = ((bitLists ls.length).map (pathValue L accept ls s)).sum := by
+  induction ls generalizing s with
+  | nil => simp [dp,bitLists,pathValue]
+  | cons l ls ih =>
+    simp only [dp,List.length_cons,bitLists,List.map_append,List.sum_append,List.map_map]
+    change _ = ((bitLists ls.length).map (fun bs =>
+      (l.weight false*L l.var false)*pathValue L accept ls (l.next false s) bs)).sum +
+      ((bitLists ls.length).map (fun bs =>
+      (l.weight true*L l.var true)*pathValue L accept ls (l.next true s) bs)).sum
+    rw [sum_scale,sum_scale,← ih,← ih]
+
+theorem path_assignment {S : Type*} (L : I → Bool → R) (accept : S → Bool)
+    (x : I → Bool) (ls : List (BLayer I S R)) (s : S) :
+    pathValue L accept ls s (ls.map (fun l => x l.var)) =
+      orderProd (ls.map BLayer.var) (fun i => L i (x i)) *
+        (weightB x ls * bit (accept (runB x ls s))) := by
+  induction ls generalizing s with
+  | nil => simp [pathValue,orderProd,weightB,runB]
+  | cons l ls ih =>
+    simp only [List.map_cons,pathValue,ih,orderProd,weightB,runB,List.prod_cons]
+    ring
+
+/-- Each compiled term is counted over the actual B order and all of
+its assignments, with alignment and enumeration constructed rather
+than assumed. -/
+theorem term_dp_exact [DecidableEq I] {S : Type*}
+    (ls : List (BLayer I S R)) (hn : (ls.map BLayer.var).Nodup)
+    (t : Term I R) (hc : Covered (ls.map BLayer.var) t)
+    (s : S) (accept : S → Bool) :
+    t.c * dp (localFactor t.fs) accept ls s =
+      ((assignments (ls.map BLayer.var)).map (fun x =>
+        weightB x ls * bit (accept (runB x ls s)) * termValue x t)).sum := by
+  have he := assignment_bits (ls.map BLayer.var) hn
+  simp only [List.length_map] at he
+  rw [dp_paths,← he,List.map_map,← sum_scale]
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro x _
+  change t.c * pathValue (localFactor t.fs) accept ls s
+    ((ls.map BLayer.var).map x) = _
+  rw [List.map_map]
+  change t.c * pathValue (localFactor t.fs) accept ls s
+    (ls.map (fun l => x l.var)) = _
+  rw [path_assignment,arbitrary_alignment _ hn _ hc x]
+  unfold termValue
+  ring
+
+theorem sum_add {A : Type*} (xs : List A) (f g : A → R) :
+    (xs.map (fun x => f x+g x)).sum = (xs.map f).sum+(xs.map g).sum := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih => simp only [List.map_cons,List.sum_cons,ih]; ring
+
+theorem sum_swap {A B : Type*} (xs : List A) (ys : List B) (f : A → B → R) :
+    (xs.map (fun x => (ys.map (f x)).sum)).sum =
+      (ys.map (fun y => (xs.map (fun x => f x y)).sum)).sum := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    simp only [List.map_cons,List.sum_cons,ih]
+    rw [sum_add]
+
+/-- End-to-end ring-valued weighted joint count by independent term DPs.
+No parity state, no external assignment alignment or enumeration premise. -/
+theorem joint_dp_exact [DecidableEq I] {S : Type*}
+    (ls : List (BLayer I S R)) (hn : (ls.map BLayer.var).Nodup)
+    (ps : List (Program I))
+    (hc : ∀ p ∈ ps, ∀ l ∈ p.1, l.1 ∈ ls.map BLayer.var)
+    (s : S) (accept : S → Bool) :
+    ((multi (R:=R) ps).map (fun t => t.c * dp (localFactor t.fs) accept ls s)).sum =
+      ((assignments (ls.map BLayer.var)).map (fun x =>
+        weightB x ls * bit (accept (runB x ls s)) *
+          (ps.map (fun p => bit (run x p.1 p.2))).prod)).sum := by
+  let xs := assignments (ls.map BLayer.var)
+  have he : ((multi (R:=R) ps).map (fun t => t.c * dp (localFactor t.fs) accept ls s)).sum =
+      ((multi (R:=R) ps).map (fun t => (xs.map (fun x =>
+        weightB x ls * bit (accept (runB x ls s)) * termValue x t)).sum)).sum := by
+    apply congrArg List.sum
+    apply List.map_congr_left
+    intro t ht
+    exact term_dp_exact ls hn t (multi_covered _ _ hc t ht) s accept
+  rw [he,sum_swap]
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro x _
+  rw [sum_scale]
+  change _ * total x (multi (R:=R) ps) = _
+  rw [multi_exact]
+
 end RiemannR244
 
 #print axioms RiemannR244.affine
@@ -291,3 +482,9 @@ end RiemannR244
 #print axioms RiemannR244.assignment_bits
 #print axioms RiemannR244.assignments_complete
 #print axioms RiemannR244.weighted_multi
+
+#print axioms RiemannR244.multi_covered
+#print axioms RiemannR244.dp_paths
+#print axioms RiemannR244.path_assignment
+#print axioms RiemannR244.term_dp_exact
+#print axioms RiemannR244.joint_dp_exact

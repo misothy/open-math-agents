@@ -66,10 +66,10 @@ jobs:
           from pathlib import Path
           s = Path("/tmp/r244.log").read_text()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          expected = {"affine","compile_exact","expand_exact","expand_length","cross_exact","multi_exact","multi_length","arbitrary_alignment","assignment_bits","assignments_complete","weighted_multi"}
+          expected = {"affine","compile_exact","expand_exact","expand_length","cross_exact","multi_exact","multi_length","arbitrary_alignment","assignment_bits","assignments_complete","weighted_multi","multi_covered","dp_paths","path_assignment","term_dp_exact","joint_dp_exact"}
           reports = re.findall(r"'RiemannR244\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
           assert {name for name, _ in reports} == expected, reports
           for name, axioms in reports:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
-          print("Eleven R244 signed affine OBDD axiom reports passed.")
+          print("Sixteen R244 signed affine OBDD axiom reports passed.")
           PY
