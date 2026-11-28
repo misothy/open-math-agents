@@ -1,4 +1,4 @@
-# Project Riemann — Publication priority checklist (R220)
+# Project Riemann — Publication priority checklist (R221)
 
 Each item must pass statement audit, independent mathematical proof, literature comparison, reproducibility, kernel verification of the full main theorem where feasible, and external review before claiming established novelty. Known results remain useful as formalizations, not original discoveries. Publishing a dated research note is not peer review.
 
@@ -78,3 +78,7 @@ See [R211](R211.md) for restored historical candidates, explicit external prior-
 ## R220 research update
 
 [R220](R220.md) restores the original R69 manuscript and verifies segment reversal, interleaving equivalence and boundary uniqueness. The crossing-edge frontier refinement uses O(m*d^(c+1)) semiring operations, c<=2k-1, and is written rather than fully formalized. Both implementations pass 1,320 weighted comparisons in total. 141 audited declarations. First official shorter proof merged; do not conflate upstream acceptance with independent originality review.
+
+## R221 update
+
+[R221](R221.md) verifies finite natural-weight path sums and exact reversal of deterministic histories; 147 cumulative audited declarations. The original R69 oracle barrier is sharpened in writing to the exact two-cardinality promise-game success frontier, implying qt>=N/2 at 2/3 success for single deletion. Full OBDD compilation/runtime and novelty comparison remain outstanding. PR #16914 is our confirmed first merged contribution; no additional upstream merge.
