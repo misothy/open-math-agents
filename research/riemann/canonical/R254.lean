@@ -20,7 +20,7 @@ variable {I J : Type} [Fintype I] [DecidableEq I]
 theorem partition_unity (x : I → R) :
     (∑ a : I → Bool, ∏ i : I, weight (a i) (x i))=1 := by
   rw [← Fintype.prod_sum (fun i a => weight a (x i))]
-  simp [weight_sum]
+  simp only [weight_sum, Finset.prod_const_one]
 
 theorem free_visible_sum (b : I → Bool) (x : I → R) :
     (∑ a : I → Bool, ∏ i : I, gated (b i) (a i) (x i)) =
