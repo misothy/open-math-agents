@@ -90,3 +90,20 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Seven R205 axiom reports passed.")
           PY
+      - name: Check R206 sharp first-deviation count optimization
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean R206.lean | tee axioms-r206.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r206.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"misothy_costs_ge_false_survival","misothy_first_cost_minimal","misothy_first_cost_attained","char_two_affine_slope_zero"}
+          reports = re.findall(r"'RiemannR206\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Four R206 axiom reports passed.")
+          PY
