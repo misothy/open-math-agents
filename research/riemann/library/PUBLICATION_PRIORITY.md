@@ -172,3 +172,5 @@ Second R242 Mathlib run: nine individual standard-axiom reports, one dependent r
 ## R243
 
 R242 all ten reports passed, cumulative 298 full-workflow reports. R207/R236–238 actual affine game and real-valued probability linkage targeted; exact Bellman and attaining-plan declarations had clean individual reports in first failed audit, expanded 21-declaration candidate pending. New written slack conservation, sharp local stability and transcript TV bounds, executed exact audits. Existing formal sum-check literature explicitly acknowledged. No new official acceptance or independent novelty confirmation.
+
+R243 third audit 46165825278: corrected three elaborations and added actual feasible-rigidity and slack-conservation certificates; 25 intended reports, no successful full audit yet.
