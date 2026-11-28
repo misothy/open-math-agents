@@ -1,4 +1,4 @@
-# Project Riemann — Publication priority checklist (R227)
+# Project Riemann — Publication priority checklist (R228)
 
 Each item must pass statement audit, independent mathematical proof, literature comparison, reproducibility, kernel verification of the full main theorem where feasible, and external review before claiming established novelty. Known results remain useful as formalizations, not original discoveries. Publishing a dated research note is not peer review.
 
@@ -106,3 +106,7 @@ See [R211](R211.md) for restored historical candidates, explicit external prior-
 ## R227 update
 
 [R227](R227.md) links the original R225 compiler to the aligned product-state recurrence and exact joint natural-weight count, with both alignment and assignment enumeration explicitly hypothesized. All ten new reports and 182 prior reports passed; 192 cumulative audited declarations. The O(m^2*d) gate bound, construction of valid alignments from arbitrary read-once orders, semiring generalization, and finite circuit implementation are written arguments, not fully kernel-certified. R68 prior-art overlap is documented; no independent novelty conclusion. No new upstream acceptance. Next priority: recover original R158 communication-rank theorem and complete its exact rank and protocol formalization.
+
+## R228 update
+
+[R228](R228.md) recovers original R158 from the archived [R156–160 manuscript](archive/R156-R160-original.md) and verifies the actual permutation block decomposition, representative row basis, finite coefficient independence and signature protocol. 199 cumulative audited declarations. Exact rank over every field, the one-way bit count and balanced-partition exponential rank bounds are written consequences; standard matrix-rank library and probability formalization remain outstanding. Prior PERMUT_n work by Briquel, Koiran and Meer is explicitly acknowledged. No new upstream submission or acceptance. Next: formalize original R157 separator factorization and connect R159's interaction-treewidth lower bound to R158.
