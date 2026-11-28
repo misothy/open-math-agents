@@ -237,10 +237,10 @@ jobs:
           from pathlib import Path
           s = Path("axioms-r216.log").read_text()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          expected = {"local_projection","simulate_resolution","project_trace","restriction_refutation","misothy_retractable_resolution_iff"}
+          expected = {"local_projection","simulate_resolution","project_trace","restriction_refutation","misothy_retractable_resolution_iff","r50_extra_satisfied","misothy_r50_resolution_iff"}
           reports = re.findall(r"'RiemannR216\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
           assert {name for name, _ in reports} == expected, reports
           for name, axioms in reports:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
-          print("Five R216 axiom reports passed.")
+          print("Seven R216 axiom reports passed.")
           PY
