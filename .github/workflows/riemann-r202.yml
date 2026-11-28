@@ -694,3 +694,21 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Four R236 axiom reports passed.")
           PY
+      - name: Check R237 weighted affine-message optimization
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean -o .lake/build/lib/lean/R236.olean R236.lean
+          lake env lean R237.lean | tee axioms-r237.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r237.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"false_unique","true_root","false_bellman","true_bellman"}
+          reports = re.findall(r"'RiemannR237\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Four R237 axiom reports passed.")
+          PY
