@@ -83,7 +83,7 @@ theorem flat_const_length {A B : Type} (xs : List A) (f : A → List B)
     (n : Nat) (h : ∀ x ∈ xs, (f x).length = n) :
     (xs.flatMap f).length = xs.length*n := by
   induction xs with
-  | nil => rfl
+  | nil => simp
   | cons x xs ih =>
     have hx := h x (by simp)
     have ht := ih (fun y hy => h y (by simp [hy]))
@@ -156,8 +156,8 @@ theorem probability_step (B N H F G : Nat)
     2^(B+1)*(N*3*F) ≤ 3^(B+1)*G := by
   rw [Nat.pow_succ,Nat.pow_succ]
   calc
-    (2^B*2)*(N*3*F) = (2^B*N)*(6*F) := by ac_rfl
-    _ ≤ (3^B*H)*(6*F) := Nat.mul_le_mul_right _ hp
+    (2^B*2)*(N*3*F) = (2^B*N)*((2*3)*F) := by ac_rfl
+    _ ≤ (3^B*H)*((2*3)*F) := Nat.mul_le_mul_right _ hp
     _ = (3^B*3)*(2*H*F) := by ac_rfl
     _ ≤ (3^B*3)*G := Nat.mul_le_mul_left _ hg
 
