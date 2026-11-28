@@ -196,3 +196,5 @@ R246 targeted all-subset sharing family: exponential separation between the two 
 ## R247
 
 R246 16 passed, 372 cumulative. R243 actual real schedule, local and recursive global TV formal targets; new sharper depth-resolved transcript bound and maximum-rigidity endpoint classification with sharp coefficient written, exact rational audit 1764 checks incl 36 sharp witnesses. No independent novelty confirmation or new official acceptance. R247 audit pending.
+
+R247 second audit: 11 of 15 clean individual reports incl actual real schedule and transcript hybrid. Third audit 19 targets includes closed coefficient and sharp endpoint upper bound; pending. Sharpness witness and multilinear encoding remain written.

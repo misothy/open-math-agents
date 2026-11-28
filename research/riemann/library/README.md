@@ -54,3 +54,5 @@ R246 first audit twelve permitted individual reports; corrected one subtype-sum 
 [R247](R247.md): R246 all sixteen passed, 372 cumulative. Actual real canonical schedule/local TV/recursive transcript bound formalization candidate. New stronger written depth-resolved coefficient and sharp maximum-rigidity endpoint theorem, 1764 exact tree-rigidity checks including 36 sharp witnesses. Fifteen intended reports pending.
 
 R247 first audit six clean individual reports; corrected notation collisions and finite sum annotation, second run 46174771747 pending. Exact audit hashes confirmed. Erdős142 R238 candidate now ineligible (681 vs new 674); six competing shorter proposals observed.
+
+R247 second audit 11 clean individual reports (actual attaining schedule and transcript hybrid included); two midpoint rewrites repaired. Added closed coefficient and endpoint certificates, third audit 46175037870 now 19 intended declarations. Full verdict pending.
