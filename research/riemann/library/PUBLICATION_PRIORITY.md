@@ -1,4 +1,4 @@
-# Project Riemann — Publication priority checklist (R231)
+# Project Riemann — Publication priority checklist (R232)
 
 Each item must pass statement audit, independent mathematical proof, literature comparison, reproducibility, kernel verification of the full main theorem where feasible, and external review before claiming established novelty. Known results remain useful as formalizations, not original discoveries. Publishing a dated research note is not peer review.
 
@@ -122,3 +122,7 @@ See [R211](R211.md) for restored historical candidates, explicit external prior-
 ## R231 update
 
 [R231](R231.md) verifies the finite exact covering-list argument with five audited declarations (224 cumulative), reconstructs original R185's conditional modular-graph obstruction, and records the exact universal tensor-list dimension barrier. The actual external F2 proof source is recovered at a pinned commit, not independently rebuilt or axiom-audited. The finite-to-asymptotic transfer and external originality review remain outstanding. Executed audit covers 5,050 small hit matrices and 73,750 exact miss counts. No further upstream acceptance. Next priority: original R194 shared-DAG normalization.
+
+## R232 update
+
+[R232](R232.md) recovers R194 and refines the shared-DAG compiler by trimming irrelevant context assignments. Six local semantic/interpolation reports passed (230 cumulative). The written live-overlap parameter and exact domain-set resource formulas give a sharper bound with no extra 2^h factor. Independent audit passes 3956 assignments and 520 resource formula pairs; the explicit nested family has exponential versus linear compiler states. Full global circuit formalization and international novelty review outstanding. No new upstream acceptance. Next: global compiler and path-domain count formalization, then R196–197.
