@@ -1,0 +1,62 @@
+{
+  "cases": 7,
+  "assignment_checks": 254,
+  "examples": [
+    {
+      "k": 1,
+      "input_vertices": 6,
+      "old_product_vertices": 10,
+      "new_product_vertices": 5,
+      "old_total": 24,
+      "new_total": 17
+    },
+    {
+      "k": 2,
+      "input_vertices": 13,
+      "old_product_vertices": 48,
+      "new_product_vertices": 19,
+      "old_total": 96,
+      "new_total": 61
+    },
+    {
+      "k": 3,
+      "input_vertices": 27,
+      "old_product_vertices": 224,
+      "new_product_vertices": 65,
+      "old_total": 384,
+      "new_total": 201
+    },
+    {
+      "k": 4,
+      "input_vertices": 57,
+      "old_product_vertices": 1024,
+      "new_product_vertices": 211,
+      "old_total": 1556,
+      "new_total": 641
+    },
+    {
+      "k": 5,
+      "input_vertices": 123,
+      "old_product_vertices": 4608,
+      "new_product_vertices": 665,
+      "old_total": 6368,
+      "new_total": 2005
+    },
+    {
+      "k": 6,
+      "input_vertices": 269,
+      "old_product_vertices": 20480,
+      "new_product_vertices": 2059,
+      "old_total": 26260,
+      "new_total": 6189
+    },
+    {
+      "k": 7,
+      "input_vertices": 591,
+      "old_product_vertices": 90112,
+      "new_product_vertices": 6305,
+      "old_total": 108952,
+      "new_total": 18929
+    }
+  ]
+}

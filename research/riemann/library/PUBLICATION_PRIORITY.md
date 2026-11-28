@@ -190,3 +190,5 @@ R245 expanded arbitrary-prefix decomposition and row-homogeneous formal recovery
 ## R246
 
 R245 17 passed, 356 cumulative. Factored live-context normalization improves R194/R232/R233 actual gate overhead, exact domain closure count, no-regression and factor-four bound. Executed gate-level comparison with 50,481 checks, 826 exact context-set checks, 287 strictly smaller circuits of 413. Formal finite reachability and interpolation/tree-cost audit pending. No new official acceptance or independent novelty confirmation.
+
+R246 targeted all-subset sharing family: exponential separation between the two eager emitters in overlap parameter, not minimum circuit size or input-size hardness. Seven further exact cases passed. First audit 12 clean individual reports, state_count corrected, expanded 16-target audit pending.

@@ -48,3 +48,5 @@ Suggested citation: misothy, Project Riemann research note Rxxx, 2026-11-28, exa
 R245 first audit eight clean individual reports; corrected two syntax issues and added arbitrary-prefix label expansion and formal one-hot coefficient recovery (17 intended targets, second audit 46168731201 pending). Additional 400 arbitrary-prefix and 1,440 coefficient-recovery checks executed.
 
 [R246](R246.md): R245 all 17 passed, 356 cumulative. New factored shared arithmetic DAG normalization reduces R233 product overhead to at most 4T, with exact domain-closure vertex formula and actual gate-level audit over prime/composite rings (413 cases, 50,481 assignment checks). Thirteen intended Mathlib reports pending.
+
+R246 first audit twelve permitted individual reports; corrected one subtype-sum elaboration and expanded to sixteen targets (second audit 46169730056 pending). Targeted all-subset sharing family proves own-gate cost drops from (k/2+2)4^k to 3*3^k-2*2^k, complete explicit k=7 DAG 108,952 to 18,929 vertices. Seven further cases, 254 exhaustive assignment checks.
