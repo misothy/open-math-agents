@@ -1,0 +1,155 @@
+{
+  "instances": 413,
+  "assignment_checks": 50481,
+  "exact_domain_set_checks": 826,
+  "old_vertices": 25696,
+  "new_vertices": 18241,
+  "disjoint_products": 5690,
+  "strict_improvements": 287,
+  "regressions": 0,
+  "examples": [
+    {
+      "kind": "wide",
+      "k": 1,
+      "old": 11,
+      "new": 10,
+      "S": 3,
+      "T": 2,
+      "terminal": 2,
+      "partial": 1,
+      "h": 1
+    },
+    {
+      "kind": "wide",
+      "k": 2,
+      "old": 27,
+      "new": 24,
+      "S": 9,
+      "T": 4,
+      "terminal": 4,
+      "partial": 3,
+      "h": 2
+    },
+    {
+      "kind": "wide",
+      "k": 3,
+      "old": 61,
+      "new": 50,
+      "S": 19,
+      "T": 8,
+      "terminal": 8,
+      "partial": 7,
+      "h": 3
+    },
+    {
+      "kind": "wide",
+      "k": 4,
+      "old": 135,
+      "new": 100,
+      "S": 37,
+      "T": 16,
+      "terminal": 16,
+      "partial": 15,
+      "h": 4
+    },
+    {
+      "kind": "wide",
+      "k": 5,
+      "old": 297,
+      "new": 198,
+      "S": 71,
+      "T": 32,
+      "terminal": 32,
+      "partial": 31,
+      "h": 5
+    },
+    {
+      "kind": "wide",
+      "k": 6,
+      "old": 651,
+      "new": 392,
+      "S": 137,
+      "T": 64,
+      "terminal": 64,
+      "partial": 63,
+      "h": 6
+    },
+    {
+      "kind": "wide",
+      "k": 7,
+      "old": 1421,
+      "new": 778,
+      "S": 267,
+      "T": 128,
+      "terminal": 128,
+      "partial": 127,
+      "h": 7
+    },
+    {
+      "kind": "wide",
+      "k": 8,
+      "old": 3087,
+      "new": 1548,
+      "S": 525,
+      "T": 256,
+      "terminal": 256,
+      "partial": 255,
+      "h": 8
+    },
+    {
+      "kind": "wide",
+      "k": 9,
+      "old": 6673,
+      "new": 3086,
+      "S": 1039,
+      "T": 512,
+      "terminal": 512,
+      "partial": 511,
+      "h": 9
+    },
+    {
+      "kind": "nested",
+      "k": 6,
+      "old": 55,
+      "new": 50,
+      "S": 26,
+      "T": 10,
+      "terminal": 10,
+      "partial": 5,
+      "h": 1
+    },
+    {
+      "kind": "nested",
+      "k": 11,
+      "old": 105,
+      "new": 95,
+      "S": 51,
+      "T": 20,
+      "terminal": 20,
+      "partial": 10,
+      "h": 1
+    },
+    {
+      "kind": "nested",
+      "k": 21,
+      "old": 205,
+      "new": 185,
+      "S": 101,
+      "T": 40,
+      "terminal": 40,
+      "partial": 20,
+      "h": 1
+    },
+    {
+      "kind": "nested",
+      "k": 41,
+      "old": 405,
+      "new": 365,
+      "S": 201,
+      "T": 80,
+      "terminal": 80,
+      "partial": 40,
+      "h": 1
+    }
+  ]
+}

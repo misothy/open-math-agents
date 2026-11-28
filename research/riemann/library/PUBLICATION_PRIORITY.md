@@ -186,3 +186,7 @@ R244 first audit eight clean individual reports, three elaboration errors correc
 R244 sixteen passed, 339 cumulative full-workflow reports. R200 actual formal permanent and weighted one-hot collapse candidate, two-sparse all-prefix theorem and bounded-treewidth corollary (written; primary evaluator tested), R198 bounded-error conditional strengthening (written; fair-bit sampling tested). Original F1 remains unverified; no unconditional hardness or official acceptance. R245 audit pending.
 
 R245 expanded arbitrary-prefix decomposition and row-homogeneous formal recovery. First checker failed on two syntax issues; 8 clean individual reports, 17-target corrected run pending. Further 400 arbitrary-prefix/28,800 term/1,440 coefficient checks passed.
+
+## R246
+
+R245 17 passed, 356 cumulative. Factored live-context normalization improves R194/R232/R233 actual gate overhead, exact domain closure count, no-regression and factor-four bound. Executed gate-level comparison with 50,481 checks, 826 exact context-set checks, 287 strictly smaller circuits of 413. Formal finite reachability and interpolation/tree-cost audit pending. No new official acceptance or independent novelty confirmation.

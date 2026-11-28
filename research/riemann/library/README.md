@@ -46,3 +46,5 @@ Suggested citation: misothy, Project Riemann research note Rxxx, 2026-11-28, exa
 [R245](R245.md): R244 all sixteen reports passed (339 cumulative). R200 actual MvPolynomial witness identity and weighted one-hot collapse submitted to pinned Mathlib; written two-sparse all-prefix honest-prover evaluator, bounded-treewidth extension and conditional R198 bounded-error strategy compression. Executed 3,648 matching and 1,901 prefix/initial comparisons, plus exact sampling tests. No new upstream acceptance.
 
 R245 first audit eight clean individual reports; corrected two syntax issues and added arbitrary-prefix label expansion and formal one-hot coefficient recovery (17 intended targets, second audit 46168731201 pending). Additional 400 arbitrary-prefix and 1,440 coefficient-recovery checks executed.
+
+[R246](R246.md): R245 all 17 passed, 356 cumulative. New factored shared arithmetic DAG normalization reduces R233 product overhead to at most 4T, with exact domain-closure vertex formula and actual gate-level audit over prime/composite rings (413 cases, 50,481 assignment checks). Thirteen intended Mathlib reports pending.
