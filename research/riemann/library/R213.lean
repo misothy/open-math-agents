@@ -217,9 +217,10 @@ theorem misothy_certified_unit_core_iff (s m : Nat)
   classical
   constructor
   · intro hc
-    by_contra hn
-    obtain ⟨e,he,hm,hb⟩ := first_missing (Covered s S I) m hn
-    exact noncover_no_conflict s m e S I he hm hb hc
+    by_cases h : ∀ e ≤ m, Covered s S I e
+    · exact h
+    · obtain ⟨e,he,hm,hb⟩ := first_missing (Covered s S I) m h
+      exact False.elim (noncover_no_conflict s m e S I he hm hb hc)
   · exact cover_conflict s m S I
 
 -- The given certificates are ordinary binary resolution, not UP.
