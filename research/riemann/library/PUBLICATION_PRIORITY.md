@@ -1,4 +1,4 @@
-# Project Riemann — Publication priority checklist (R223)
+# Project Riemann — Publication priority checklist (R224)
 
 Each item must pass statement audit, independent mathematical proof, literature comparison, reproducibility, kernel verification of the full main theorem where feasible, and external review before claiming established novelty. Known results remain useful as formalizations, not original discoveries. Publishing a dated research note is not peer review.
 
@@ -90,3 +90,7 @@ See [R211](R211.md) for restored historical candidates, explicit external prior-
 ## R223 update
 
 [R223](R223.md) establishes the written exact multiset packing characterization of the finite-randomness h-deletion promise game and an infinite family with optimum 1/2 for fixed fair randomness but unrestricted optimum tending to one. The adaptive-policy-to-sample-family necessity direction is kernel-verified in R223.lean; 164 cumulative audited declarations. Exhaustive audit of 193,046 sample multisets finds eight strict gaps to the rounded averaged bound. Converse and combinatorial consequences are written, external novelty unconfirmed. Keep R69 OBDD compilation and official catalogue contributions separate; no further upstream acceptance.
+
+## R224 update
+
+[R224](R224.md) completes the concrete packing-to-policy converse in the original oracle model. Together with R223, both list-sample equivalence directions are kernel-verified; 170 audited declarations. Quantitative randomness lower bound, exact disjoint-sampling regime and classical Johnson–Schönheim transfer are written results; audit covers 501,024 sample multisets and 3,000 schedule checks. Fixed-size set padding and independent originality review remain outstanding. No new upstream acceptance. Return to original R68–69 weighted compilation next.
