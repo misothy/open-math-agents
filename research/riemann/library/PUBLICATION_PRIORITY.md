@@ -1,4 +1,4 @@
-# Project Riemann — Publication priority checklist (R233)
+# Project Riemann — Publication priority checklist (R234)
 
 Each item must pass statement audit, independent mathematical proof, literature comparison, reproducibility, kernel verification of the full main theorem where feasible, and external review before claiming established novelty. Known results remain useful as formalizations, not original discoveries. Publishing a dated research note is not peer review.
 
@@ -130,3 +130,7 @@ See [R211](R211.md) for restored historical candidates, explicit external prior-
 ## R233 update
 
 [R233](R233.md) verifies the global recursive normalization evaluation on an expression model under explicit finite-key enumeration hypotheses and the live-domain propagation step. Five new audited declarations passed (235 cumulative). An actual shared arithmetic DAG emitter (not sparse expansion) passes 40,095 assignment comparisons, 2,450 syntactically disjoint products and 310 exact emitted-vertex counts. The exact circuit-size formula and global DAG support invariant are written proofs and executable audits, not kernel-certified size theorems. No new upstream acceptance; novelty remains unconfirmed. Next priority: original R196–197 exact sum-check and prover rigidity, with outstanding R194 finite-key/DAG proof obligations tracked.
+
+## R234 update
+
+[R234](R234.md) recovers original R196–200 and verifies finite adaptive-tree false rejection, first-deviation rigidity, perfect rigidity, and extremal-tree validity and exact counts. Nine new audited reports passed (244 cumulative). The written characteristic-sensitive refinement is sharp: the first true-claim deviation at a linear round in characteristic two has zero repair challenges, rather than one. The field-specific proof and actual protocol linkage are written and independently tested (61,298 nonzero polynomials, 1,174 schedules, 5,000 trees), not kernel-certified field theorems. The classical product soundness bound and prior formal sum-check work are acknowledged; no independent novelty conclusion or new upstream acceptance. Next: recover R198 honest-prover complexity and R200 numerical-versus-symbolic obstruction, then original R201–207 verifier/strategy results.
