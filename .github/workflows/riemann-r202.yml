@@ -158,3 +158,20 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Seven R210 axiom reports passed.")
           PY
+      - name: Check R211 compression coverage and fallback equivalence
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean R211.lean | tee axioms-r211.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r211.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"restore_map","homogeneous_seed_roundtrip","bad_seed_range_coverage","outside_range_good","ramsey_saving_budget","fallback_unique_iff","fallback_exists","blocked_fallback_restriction"}
+          reports = re.findall(r"'RiemannR211\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Eight R211 axiom reports passed.")
+          PY
