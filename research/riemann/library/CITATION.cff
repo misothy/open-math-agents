@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this research, cite the specific research note and immutable commit. These are AI-assisted, unreviewed research notes."
+title: "Project Riemann: Misothy Research Library"
+type: software
+authors:
+  - name: "Project Riemann (misothy)"
+repository-code: "https://github.com/misothy/open-math-agents/tree/riemann/research-library-r202/research/riemann/library"
+version: "R207"
+date-released: 2026-11-28
+keywords:
+  - computational complexity
+  - sum-check
+  - interactive proofs
+  - Boolean symmetry
+  - Lean theorem proving
