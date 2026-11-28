@@ -66,10 +66,10 @@ jobs:
           from pathlib import Path
           s = Path("/tmp/r243.log").read_text()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          expected = {"endpoint_normalization","centered_evaluation","root_iff","local_false_optimum","local_true_deviation","score_bounds","continuation_cost","risk_lower","risk_attain","exact_rejection"}
+          expected = {"endpoint_normalization","centered_evaluation","root_iff","local_false_optimum","local_true_deviation","score_bounds","continuation_cost","risk_lower","risk_attain","exact_rejection","honest_zero","first_deviation_lower","first_deviation_attain","rigidity_sufficient","isolate_child","rigidity_necessary","rigidity_iff","cSize_pos","first_le_peak","real_frontier_score","real_frontier_actual"}
           reports = re.findall(r"'RiemannR243\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
           assert {name for name, _ in reports} == expected, reports
           for name, axioms in reports:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
-          print("Ten R243 affine sum-check axiom reports passed.")
+          print("Twenty-one R243 affine sum-check axiom reports passed.")
           PY

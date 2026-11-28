@@ -23,7 +23,7 @@ theorem endpoint_normalization (h2 : (2:F) ≠ 0) (a b δ : F) :
     have hh : a + b/2 = δ/2 := by
       apply (eq_div_iff h2).2
       have hh' : b/2*2=b := div_mul_cancel₀ _ h2
-      linear_combination h - hh'
+      linear_combination h + hh'
     linear_combination hh
   · intro h
     rw [h]
@@ -139,11 +139,18 @@ theorem local_false_optimum (h2 : (2:F) ≠ 0) (w : F → ℝ)
 theorem local_true_deviation (w : F → ℝ) (b : F) (hb : b ≠ 0) :
     cost w 0 b = ∑ r ∈ Finset.univ.erase 0, w r := by
   classical
-  unfold cost
-  rw [← Finset.sum_filter]
-  apply Finset.sum_congr ?_ (fun _ _ => rfl)
-  ext r
-  simp [true_root b r hb]
+  calc
+    cost w 0 b = ∑ r, if r ≠ 0 then w r else 0 := by
+      unfold cost
+      apply Finset.sum_congr rfl
+      intro r _
+      by_cases hr : r=0 <;> simp [true_root b r hb,hr]
+    _ = ∑ r ∈ (Finset.univ.filter (fun r : F => r ≠ 0)), w r :=
+      (Finset.sum_filter (s := (Finset.univ : Finset F)) (fun r => r ≠ 0) w).symm
+    _ = ∑ r ∈ Finset.univ.erase 0, w r := by
+      congr 1
+      ext r
+      simp
 
 /-- Every public challenge history has its own distribution. The depth
 index fixes the number of rounds independently of the prover. -/
@@ -276,6 +283,203 @@ theorem exact_rejection (h2 : (2:F) ≠ 0) {m : Nat} (t : Tree F m)
   exact ⟨fun p => by simpa [target,hδ] using risk_lower h2 t ht p δ,
     ⟨optPlan t δ,by simpa [target,hδ] using risk_attain h2 t ht δ⟩⟩
 
+/-- Event mass of ever sending a dishonest message, or aborting.
+An affine message is honest iff both entering error and slope error vanish. -/
+def deviation : {m : Nat} → Tree F m → Plan F m → F → ℝ
+  | _, .leaf, .leaf, _ => 0
+  | _, .node _ _, .abort, _ => 1
+  | _, .node μ child, .send b ps, δ =>
+    if δ=0 ∧ b=0 then ∑ r, μ r * deviation (child r) (ps r) (step δ b r) else 1
+
+def honest : (m : Nat) → Plan F m
+  | 0 => .leaf
+  | m+1 => .send 0 (fun _ => honest m)
+
+theorem honest_zero {m : Nat} (t : Tree F m) :
+    risk t (honest m) 0 = 0 ∧ deviation t (honest m) 0 = 0 := by
+  induction t with
+  | leaf => simp [honest,risk,deviation]
+  | node μ child ih =>
+    constructor
+    · simp [honest,risk,step,fun r => (ih r).1]
+    · simp [honest,deviation,step,fun r => (ih r).2]
+
+def firstCost {m : Nat} (μ : F → ℝ) (child : F → Tree F m) : ℝ :=
+  ∑ r ∈ Finset.univ.erase 0, μ r * score (child r)
+
+theorem first_deviation_lower (h2 : (2:F) ≠ 0) {m : Nat} (μ : F → ℝ)
+    (child : F → Tree F m) (ht : Valid (.node μ child)) (b : F) (hb : b ≠ 0)
+    (ps : F → Plan F m) :
+    firstCost μ child ≤ risk (.node μ child) (.send b ps) 0 := by
+  obtain ⟨hμ,_,hc⟩ := ht
+  calc
+    firstCost μ child = cost (fun r => μ r * score (child r)) 0 b :=
+      (local_true_deviation _ b hb).symm
+    _ = ∑ r, μ r * target (child r) (step 0 b r) :=
+      (continuation_cost μ child 0 b).symm
+    _ ≤ _ := Finset.sum_le_sum (fun r _ => mul_le_mul_of_nonneg_left
+      (risk_lower h2 (child r) (hc r) (ps r) (step 0 b r)) (hμ r))
+
+theorem first_deviation_attain (h2 : (2:F) ≠ 0) {m : Nat} (μ : F → ℝ)
+    (child : F → Tree F m) (ht : Valid (.node μ child)) :
+    ∃ p : Plan F (m+1), risk (.node μ child) p 0 = firstCost μ child ∧
+      deviation (.node μ child) p 0 = 1 := by
+  obtain ⟨_,_,hc⟩ := ht
+  let ps := fun r => optPlan (child r) (step 0 1 r)
+  refine ⟨.send 1 ps,?_,?_⟩
+  · change (∑ r, μ r * risk (child r) (ps r) (step 0 1 r)) = firstCost μ child
+    calc
+      _ = ∑ r, μ r * target (child r) (step 0 1 r) := by
+        apply Finset.sum_congr rfl
+        intro r _
+        exact congrArg (μ r * ·) (risk_attain h2 (child r) (hc r) (step 0 1 r))
+      _ = cost (fun r => μ r * score (child r)) 0 1 := continuation_cost μ child 0 1
+      _ = _ := local_true_deviation _ 1 one_ne_zero
+  · simp [deviation]
+
+/-- Every reachable nonterminal history has first-deviation cost at least K. -/
+def RigidAt (K : ℝ) : {m : Nat} → Tree F m → Prop
+  | _, .leaf => True
+  | _, .node μ child => K ≤ firstCost μ child ∧ ∀ r, 0 < μ r → RigidAt K (child r)
+
+theorem rigidity_sufficient (h2 : (2:F) ≠ 0) {K : ℝ} (hK : K ≤ 1)
+    {m : Nat} (t : Tree F m) (ht : Valid t) (hr : RigidAt K t)
+    (p : Plan F m) : K * deviation t p 0 ≤ risk t p 0 := by
+  induction t with
+  | leaf => cases p; simp [deviation,risk]
+  | node μ child ih =>
+    have hv := ht
+    obtain ⟨hμ,_,hc⟩ := ht
+    obtain ⟨hC,hR⟩ := hr
+    cases p with
+    | abort => simpa [deviation,risk] using hK
+    | send b ps =>
+      by_cases hb : b=0
+      · subst b
+        simp only [deviation,risk,step,zero_div,zero_mul,add_zero, true_and,if_pos rfl]
+        rw [Finset.mul_sum]
+        apply Finset.sum_le_sum
+        intro r _
+        by_cases hp : 0 < μ r
+        · rw [mul_left_comm]
+          exact mul_le_mul_of_nonneg_left (ih r (hc r) (hR r hp) (ps r)) (hμ r)
+        · have hz : μ r = 0 := le_antisymm (le_of_not_gt hp) (hμ r)
+          simp [hz]
+      · simp only [deviation,hb,and_false,if_false,mul_one]
+        exact hC.trans (first_deviation_lower h2 μ child hv b hb ps)
+
+/-- Isolate one reached child while following the honest prover elsewhere. -/
+theorem isolate_child {m : Nat} (μ : F → ℝ) (child : F → Tree F m)
+    (r₀ : F) (p : Plan F m) :
+    let ps := fun r => if r=r₀ then p else honest m
+    risk (.node μ child) (.send 0 ps) 0 = μ r₀ * risk (child r₀) p 0 ∧
+    deviation (.node μ child) (.send 0 ps) 0 = μ r₀ * deviation (child r₀) p 0 := by
+  classical
+  dsimp only
+  constructor
+  · simp only [risk,step,zero_div,zero_mul,add_zero]
+    calc
+      _ = ∑ r, if r=r₀ then μ r * risk (child r) p 0 else 0 := by
+        apply Finset.sum_congr rfl
+        intro r _
+        by_cases h : r=r₀
+        · simp [h]
+        · simp [h,(honest_zero (child r)).1]
+      _ = _ := by simp
+  · simp only [deviation,step,zero_div,zero_mul,add_zero, true_and,if_pos rfl]
+    calc
+      _ = ∑ r, if r=r₀ then μ r * deviation (child r) p 0 else 0 := by
+        apply Finset.sum_congr rfl
+        intro r _
+        by_cases h : r=r₀
+        · simp [h]
+        · simp [h,(honest_zero (child r)).2]
+      _ = _ := by simp
+
+theorem rigidity_necessary (h2 : (2:F) ≠ 0) {K : ℝ}
+    {m : Nat} (t : Tree F m) (ht : Valid t)
+    (h : ∀ p : Plan F m, K * deviation t p 0 ≤ risk t p 0) :
+    RigidAt K t := by
+  induction t with
+  | leaf => trivial
+  | node μ child ih =>
+    have hv := ht
+    obtain ⟨_,_,hc⟩ := ht
+    constructor
+    · obtain ⟨p,hp,hd⟩ := first_deviation_attain h2 μ child hv
+      simpa [hp,hd] using h p
+    · intro r hr
+      apply ih r (hc r)
+      intro p
+      let ps := fun s => if s=r then p else honest _
+      have hh := h (.send 0 ps)
+      obtain ⟨he,hd⟩ := isolate_child μ child r p
+      change K * deviation (.node μ child) (.send 0 (fun s => if s=r then p else honest _)) 0 ≤
+        risk (.node μ child) (.send 0 (fun s => if s=r then p else honest _)) 0 at hh
+      rw [he,hd,mul_left_comm] at hh
+      exact le_of_mul_le_mul_left hh hr
+
+/-- Rigidity is exactly the first-deviation condition at every reached
+history; this proof does not assume a common denominator for probabilities. -/
+theorem rigidity_iff (h2 : (2:F) ≠ 0) {K : ℝ} (hK : K ≤ 1)
+    {m : Nat} (t : Tree F m) (ht : Valid t) :
+    (∀ p : Plan F m, K * deviation t p 0 ≤ risk t p 0) ↔ RigidAt K t :=
+  ⟨rigidity_necessary h2 t ht,fun h p => rigidity_sufficient h2 hK t ht h p⟩
+
+def cSize : ℝ := ((Finset.univ.erase (0:F)).card : ℝ)
+
+theorem cSize_pos : 0 < cSize (F:=F) := by
+  unfold cSize
+  exact_mod_cast Finset.card_pos.mpr ⟨1,by simp [one_ne_zero]⟩
+
+theorem first_le_peak {m : Nat} (μ : F → ℝ) (child : F → Tree F m) :
+    firstCost μ child ≤ cSize (F:=F) * peak (fun r => μ r * score (child r)) := by
+  unfold firstCost cSize
+  calc
+    _ ≤ ∑ _r ∈ Finset.univ.erase (0:F), peak (fun r => μ r * score (child r)) :=
+      Finset.sum_le_sum (fun r hr => weight_le_peak _ r (Finset.mem_erase.mp hr).1)
+    _ = _ := by simp
+
+theorem real_frontier_score {K : ℝ} (hK : 0 ≤ K) {m : Nat}
+    (t : Tree F m) (ht : Valid t) (hr : RigidAt K t) :
+    score t ≤ 1 - (m:ℝ)*K/cSize (F:=F) := by
+  induction t with
+  | leaf => simp [score]
+  | @node m μ child ih =>
+    obtain ⟨hμ,hs,hc⟩ := ht
+    obtain ⟨hC,hR⟩ := hr
+    let w := fun r => μ r * score (child r)
+    let U := 1 - (m:ℝ)*K/cSize (F:=F)
+    have hsum : (∑ r,w r) ≤ U := by
+      calc
+        _ ≤ ∑ r, μ r * U := by
+          apply Finset.sum_le_sum
+          intro r _
+          by_cases hp : 0 < μ r
+          · exact mul_le_mul_of_nonneg_left (ih r (hc r) (hR r hp)) (hμ r)
+          · have hz : μ r=0 := le_antisymm (le_of_not_gt hp) (hμ r)
+            simp [w,hz]
+        _ = U := by rw [← Finset.sum_mul,hs,one_mul]
+    have hpeak : K / cSize (F:=F) ≤ peak w := by
+      apply (div_le_iff₀ cSize_pos).2
+      have hh := hC.trans (first_le_peak μ child)
+      simpa [w,mul_comm] using hh
+    change (∑ r,w r)-peak w ≤ 1 - ((m+1:Nat):ℝ)*K/cSize (F:=F)
+    rw [Nat.cast_succ,add_mul,add_div,one_mul]
+    change (∑ r,w r)-peak w ≤ U - K/cSize (F:=F)
+    linarith
+
+theorem real_frontier_actual (h2 : (2:F) ≠ 0) {K : ℝ} (hK : 0 ≤ K)
+    {m : Nat} (t : Tree F m) (ht : Valid t)
+    (h : ∀ p : Plan F m, K * deviation t p 0 ≤ risk t p 0)
+    (δ : F) (hδ : δ ≠ 0) :
+    ∃ p : Plan F m, (m:ℝ)*K/cSize (F:=F) ≤ 1-risk t p δ := by
+  obtain ⟨_,p,hp⟩ := exact_rejection h2 t ht δ hδ
+  refine ⟨p,?_⟩
+  rw [hp]
+  have hb := real_frontier_score hK t ht (rigidity_necessary h2 t ht h)
+  linarith
+
 end
 end RiemannR243
 
@@ -289,3 +493,15 @@ end RiemannR243
 #print axioms RiemannR243.risk_lower
 #print axioms RiemannR243.risk_attain
 #print axioms RiemannR243.exact_rejection
+
+#print axioms RiemannR243.honest_zero
+#print axioms RiemannR243.first_deviation_lower
+#print axioms RiemannR243.first_deviation_attain
+#print axioms RiemannR243.rigidity_sufficient
+#print axioms RiemannR243.isolate_child
+#print axioms RiemannR243.rigidity_necessary
+#print axioms RiemannR243.rigidity_iff
+#print axioms RiemannR243.cSize_pos
+#print axioms RiemannR243.first_le_peak
+#print axioms RiemannR243.real_frontier_score
+#print axioms RiemannR243.real_frontier_actual
