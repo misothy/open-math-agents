@@ -1,4 +1,4 @@
-# Project Riemann — Publication priority checklist (R228)
+# Project Riemann — Publication priority checklist (R229)
 
 Each item must pass statement audit, independent mathematical proof, literature comparison, reproducibility, kernel verification of the full main theorem where feasible, and external review before claiming established novelty. Known results remain useful as formalizations, not original discoveries. Publishing a dated research note is not peer review.
 
@@ -110,3 +110,7 @@ See [R211](R211.md) for restored historical candidates, explicit external prior-
 ## R228 update
 
 [R228](R228.md) recovers original R158 from the archived [R156–160 manuscript](archive/R156-R160-original.md) and verifies the actual permutation block decomposition, representative row basis, finite coefficient independence and signature protocol. 199 cumulative audited declarations. Exact rank over every field, the one-way bit count and balanced-partition exponential rank bounds are written consequences; standard matrix-rank library and probability formalization remain outstanding. Prior PERMUT_n work by Briquel, Koiran and Meer is explicitly acknowledged. No new upstream submission or acceptance. Next: formalize original R157 separator factorization and connect R159's interaction-treewidth lower bound to R158.
+
+## R229 update
+
+[R229](R229.md) verifies original R157 separator indicator-sum factorization under unique witnesses, direct permutation-signature injection without uniqueness, and actual local-scope factorization from no cross edges. All eight new audited declarations passed; 207 cumulative. The R159 treewidth theorem and finite cardinality conversion remain written mathematics; strong prior art from Mengel and Wallon (2019) rules out novelty claims for the foundational treewidth bound. No further upstream acceptance. Next priority: recover original R184 modular noncancellation construction and its exact block-weight theorem, retaining outstanding R157–159 proof obligations.
