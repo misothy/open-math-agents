@@ -1,0 +1,10 @@
+{
+  "rectangle_families": 4096,
+  "rectangle_cells": 16384,
+  "disjoint_families": 2386,
+  "overlapping_families": 1710,
+  "fooling_pair_checks": 864,
+  "split_witness_comparisons": 6066,
+  "multiple_witness_cases": 4019,
+  "status": "pass"
+}
