@@ -260,10 +260,10 @@ theorem gadget_forces_p (s m : Nat) (S : Nat → Nat → Prop)
     exact hv
   · rw [h] at hv
     change A (.a i) = !(A (.a i)) at hv
-    cases A (.a i) <;> contradiction
+    cases ha : A (.a i) <;> simp [ha] at hv
   · rw [h] at hv
     change A (.b i) = !(A (.b i)) at hv
-    cases A (.b i) <;> contradiction
+    cases hb : A (.b i) <;> simp [hb] at hv
 
 theorem original_unsat_if_union (s m : Nat) (S : Nat → Nat → Prop)
     (h : ∀ e ≤ m, ∃ i < s, S i e) :
