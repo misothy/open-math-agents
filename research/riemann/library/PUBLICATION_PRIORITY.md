@@ -1,4 +1,4 @@
-# Project Riemann — Publication priority checklist (R214)
+# Project Riemann — Publication priority checklist (R216)
 
 Each item must pass statement audit, independent mathematical proof, literature comparison, reproducibility, kernel verification of the full main theorem where feasible, and external review before claiming established novelty. Known results remain useful as formalizations, not original discoveries. Publishing a dated research note is not peer review.
 
@@ -6,10 +6,10 @@ Each item must pass statement audit, independent mathematical proof, literature 
 |---|---|---|---|---|
 | P01 | Exact soundness–rigidity frontier for biased degree-one sum-check | R196–200, R206–207 | Written frontier proof and finite audit; arithmetic formalization underway | Full finite-field/transcript proof; independent prior-work review |
 | P02 | Original R68–69 mixed-width counting, monotone segment compilation and tuple oracle bound; R208 extension separate | R45–46, R68–69, R208 | Last-reset partition kernel-verified; original full algorithm/complexity proof outstanding | Formalize original R68–69 statements and check exact literature first; extension optional |
-| P03 | Original SAT rigidification plus exact proof-complexity preservation; compact transform and orbit capacity separate | R50–51, R203–205 | Central criterion and compact construction verified; capacity formula written | Formalize R51 length/width/degree preservation and R50–51 combination first; then capacity |
+| P03 | Original SAT rigidification plus exact proof-complexity preservation; compact transform and orbit capacity separate | R50–51, R203–205 | Semantic criterion, compact construction and original R51/R50 joint resolution length-width theorem verified | Complete PC degree preservation and semantic-clause linkage; then capacity |
 | P04 | Explicit linear-circuit separations and label completion | R117–119 | Historical derivations | Recheck upper/lower bounds and known cancellation-free constructions |
 | P05 | Faithful algebra embedding and shared-DAG normalization | R193–194 | Partial candidate | Restore exact statements and verify dimension versus representation claims |
-| P06 | Certified unit-core selection, including one-step RUP; XOR cores separate | R41–55, R213–214 | Original and strengthened exact reductions, certificates, UNSAT promise and budget kernel-verified | Formalize complexity transfer and width-two boundary; independent novelty review |
+| P06 | Certified unit-core selection, including one-step RUP; XOR cores separate | R41–55, R213–214 | Original and strengthened exact reductions, certificates, UNSAT promise, budget and width-two boundary kernel-verified | Formalize complexity transfer; independent novelty review |
 | P07 | Gap-MCSP and meta-complexity | R187–190 | Historical derivations | Audit promise and representation assumptions |
 | P08 | Succinct hitting sets and modular counting | R176–185 | Conditional claims | Audit padding and quantifiers; no unconditional hardness claim |
 | P09 | Algebraic proof complexity and IPS | R121–145 | Historical derivations | Check transfer assumptions and known literature |
@@ -54,3 +54,7 @@ See [R211](R211.md) for restored historical candidates, explicit external prior-
 ## R213–214 publication and official competition
 
 [Original R55 and new RUP-core theorem](R213-R214.md): both reductions are kernel-verified; 94 cumulative audited declarations, with no forbidden axioms. The full complexity-class transfer and width-two proof are written, not yet kernel-formalized. The historical R55 text is preserved in archive/R055-original.md. [Upstream shortest-proof PR #16914](https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/16914) is submitted under the official shorter-proof rule; one modified file, 14.42% reduction, [checker run](https://github.com/GuillaumeBAUD-coder/open-math-agents/actions/runs/46093024089) pending. This is separate from original novelty. H2 Ramsey and H3 already have upstream submissions; H2 passed the official checker pending human review; no duplicate submitted. Log-rank statement also pending upstream. Continue exact target checks, no promotional or unrelated PRs.
+
+## R215–216 update
+
+[R215](R215.lean) completes the width-two RUP boundary in the original UP model. [R216](R216.md) verifies the general joint resolution inference-count/width budget equivalence and concrete R50 specialization, with the original R51 archived. 108 cumulative audited declarations; no forbidden axioms. Full Polynomial Calculus degree, exact semantic linkage and independent novelty review are outstanding. PR #16914 official checker still queued at last check; no merge credit.
