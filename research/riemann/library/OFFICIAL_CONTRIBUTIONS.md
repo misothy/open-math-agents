@@ -65,3 +65,7 @@ Upstream main 54b4ff4473ee3b6997975a4cff3ae34410e5e137. Current join rules rerea
 ## R244 live check
 
 Upstream main fb3243e2ac3ddf27b43e3ffc5f8828967df932b3. Pudlak H2 unchanged and no exact open PR; candidate remains eligible by observed status. Erdős142 H2 #32292 contested. DisjointNPPairs R2.H1 still absent/no exact open PR, actual universal interpreter unsolved. Erdős78 li_strongly_explicit.R1.H2 contested #33695. Prior 403 unresolved; no new PR or acceptance.
+
+## R245 live check
+
+Upstream main ab13a98a9a56a0c28ffab659aca138de2b48f82a. Join announces Erdős142 event starting 17:00 UTC Nov 28. Pudlak H2 incumbent unchanged/no exact open PR, prepared candidate remains eligible. Erdős142 H2 contested #32292; Erdős78 binary-order guard #33695; DisjointNPPairs R2.H1 absent/no exact open PR, no universal interpreter proof. No new submission, eligibility for different new target, or credit; previous API 403 remains unresolved.

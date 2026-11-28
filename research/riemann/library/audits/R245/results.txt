@@ -1,0 +1,1 @@
+{'symbolic_sizes': 5, 'matching_comparisons': 3648, 'suffix_comparisons': 1901, 'component_checks': {'forced': 1152, 'tree': 180, 'unicyclic': 31, 'overfull': 11}, 'negative_control': 'passed'}

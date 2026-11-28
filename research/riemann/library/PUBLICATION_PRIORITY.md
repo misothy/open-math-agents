@@ -180,3 +180,7 @@ R243 third audit 46165825278: corrected three elaborations and added actual feas
 R243 all 25 declarations passed; cumulative 323 full-workflow reports. New signed affine expansion for independently ordered width-two programs and dynamic Gray sweep with d-dimensional ring matrices, exact operation count and 784 executed comparisons. Formal alignment/enumeration audit pending. Earlier R69/R239 nonnegative algorithm retained for semirings. Classical algebra and dynamic products acknowledged; no independently confirmed priority or official acceptance.
 
 R244 first audit eight clean individual reports, three elaboration errors corrected; expanded sixteen-declaration actual ring-DP audit 46166878059 pending. Additional executed Gray enumeration audit 48 parameter combinations, 72,092 tuples.
+
+## R245
+
+R244 sixteen passed, 339 cumulative full-workflow reports. R200 actual formal permanent and weighted one-hot collapse candidate, two-sparse all-prefix theorem and bounded-treewidth corollary (written; primary evaluator tested), R198 bounded-error conditional strengthening (written; fair-bit sampling tested). Original F1 remains unverified; no unconditional hardness or official acceptance. R245 audit pending.

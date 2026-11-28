@@ -62,3 +62,7 @@ R242 ten-declaration audit closed, total 298 full-workflow reports. Return to R2
 ## R244 stress test
 
 R243 all 25 reports passed; 323 cumulative. R69 historical linkage revisited with a signed affine expansion, d-state ring matrix sweep for k width-two programs and explicit Gray update bound. Independent tests executed over integers and composite/prime moduli. R244 candidate targets actual alignment and common enumeration; formal verdict not yet recorded. Distinguish streaming algorithm memory from audit uniqueness set, arithmetic from bit complexity. Official candidate remains prepared, no new upstream credit; R6–10 missing. Next close R244 and rotate to R198–200/R194 rather than only extending this family.
+
+## R245 stress test
+
+R244 full audit passed (339 cumulative). Recovered exact R198–200 archive and returned to actual MvPolynomial permanent identity, weighted one-hot arbitrary suffix collapse, two-sparse and bounded-treewidth all-prefix written reductions, and R198 conditional bounded-error strategy compression. Executed exact matching, prefix and fair-bit sampling tests. Direct prior art for degree-two sparse permanent computation acknowledged, conditional complexity claims explicitly separated. R245 checker pending. Pudlak candidate unchanged, other exact targets contested or genuine unsolved complexity obligations, previous 403 unchanged. R6–10 and independent originality review remain. Close R245 and rotate to R194/R232 DAG obligation or tractable actual official candidate.
