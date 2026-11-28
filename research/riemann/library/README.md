@@ -2,7 +2,7 @@
 
 Independent AI-assisted mathematics research under GitHub identity **misothy**. This branch is a public research record, not a proof of P vs NP. Project names are not established eponyms. Original historical work R1–200 is retained separately from later refinements.
 
-**R242 status (2026-11-28):** 195/200 original rounds located; 288 cumulative named Lean audit reports (not independent theorems); one accepted official shorter proof; no independently confirmed original publications. [Latest successful regression](https://github.com/misothy/open-math-agents/actions/runs/46162895804). [Execution policy](RESEARCH_EXECUTION_POLICY.md) · [Publication checklist](PUBLICATION_PRIORITY.md) · [Historical backlog](R001-R200_Verification_Backlog.md) · [Initiative crosswalk](R001-R200_INITIATIVE_CROSSWALK.md) · [Citation metadata](CITATION.cff).
+**R243 status (2026-11-28):** 195/200 original rounds located; 298 cumulative named Lean audit reports (not independent theorems); one accepted official shorter proof; no independently confirmed original publications. [Latest successful regression](https://github.com/misothy/open-math-agents/actions/runs/46162895804). [Execution policy](RESEARCH_EXECUTION_POLICY.md) · [Publication checklist](PUBLICATION_PRIORITY.md) · [Historical backlog](R001-R200_Verification_Backlog.md) · [Initiative crosswalk](R001-R200_INITIATIVE_CROSSWALK.md) · [Citation metadata](CITATION.cff).
 
 ## Main research packages
 
@@ -37,4 +37,6 @@ Suggested citation: misothy, Project Riemann research note Rxxx, 2026-11-28, exa
 
 [R241](R241.md): compact rigidity and exact proof-budget preservation kernel-certified; written treewidth sandwich, sharp fixed-tag minimax retention and proof-preserving CNF compiler; three independent test scripts. Pudlak shorter proof passed official fork checker; one-file submission branch prepared, no new upstream acceptance.
 
-[R242](R242.md): exact coding equivalence, projective q+1 and long-tag sharp cases, compact binary-selector/Horner CNF compiler. 1,904,640 global shifts checked. Mathlib finite-field audit initially failed on two elaboration errors; second run produced nine permitted-axiom reports but failed on one dependent rewrite; third corrected run queued, no increment to cumulative full-workflow count. No additional official acceptance.
+[R242](R242.md): exact coding equivalence, projective q+1 and long-tag sharp cases, compact binary-selector/Horner CNF compiler. 1,904,640 global shifts checked. all ten Mathlib declarations passed the fourth audit (46165184117). No additional official acceptance.
+
+[R243](R243.md): actual affine error game, explicit optimal prover and real-valued adaptive rigidity/frontier formalization candidate. New written quantitative stability theorem, 88,324 direct state-claim checks and 6,893 reached stability nodes. Expanded R243 checker pending at initial publication; R242 full audit closed.

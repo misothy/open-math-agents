@@ -57,3 +57,7 @@ Pudlak H2 candidate 376/402 counted characters (6.47%, 26 fewer) passed the pinn
 ## R242 live check
 
 Upstream main 01f8fb5bb1e3ad39d9bc767bee65ab2a24151921. Pudlak H2 incumbent unchanged (088862a605d9bca0c18d557ae585a072e3f3543a), no matching open PR observed; checker log reconfirmed accepted in fork. Prepared branch remains unchanged and prior API 403 unresolved. Erdos78 range avoidance H1 absent, H2/H3 present. DisjointNPPairs.no_complete_disjoint_NP_pair.variants.exists_of_NP_eq_coNP.R2.H1 proof absent, no matching open PR; exact target requires a bounded universal interpreter, no proof produced. R2.H2 merged. No new first-solve or shorter proof submission or acceptance.
+
+## R243 live check
+
+Upstream main 54b4ff4473ee3b6997975a4cff3ae34410e5e137. Current join rules reread. Pudlak H2 unchanged, no open matching PR at inspection. Erdős142 H2 exact competing #32292; Erdos78 little_o_sqrt.R1.H3 #1606/#1580; strongly_explicit.R1.H1.R1.H1.R1.H2 #4179. No advantage over pending candidates demonstrated. Inspected genuine open range avoidance and complexity-model obligations, no solved new target. Permission remains blocked by earlier actual 403; no new official contribution or credit.

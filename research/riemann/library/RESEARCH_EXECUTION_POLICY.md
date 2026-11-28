@@ -54,3 +54,7 @@ Closed actual natural-weight matrix/cache semantic linkage and exact balanced in
 ## R242 stress-test result
 
 R241 exact test counts reproduced. Closed written fixed-tag coding equivalence, extended sharp range and implemented smaller binary-selector/Horner compiler. The coding core is classical; priority claim limited to exact proof-preserving SAT interpretation, not MDS codes. Dedicated pinned Mathlib audit running; do not count pending declarations. Live Pudlak candidate unchanged, exact R2.H1 universal interpreter unproved and no matching open PR observed, not solved by this research. No PR permission change. Recover R6–10 and alternate back to original R207/R69 obligations once R242 audit verdict is recorded; do not substitute unlimited local extensions for main historical closures.
+
+## R243 stress test
+
+R242 ten-declaration audit closed, total 298 full-workflow reports. Return to R207 actual field/real-probability game: exact rejection and explicit prover individual axiom reports observed, expanded rigidity/frontier checker pending. Direct uncentered polynomial protocol independently exercised; new stability/slack conservation and sharp local bound written and tested. Prior art includes Isabelle and Lean sum-check formalizations; no confirmed novelty. Upstream Pudlak candidate unchanged and API permission blocker unresolved; other candidates contested. Historical R6–10 not recovered. Finish R243 actual audit and explicit proof scope, then resume R69/R198–200 and exact eligible initiative targets; no endless status checking.

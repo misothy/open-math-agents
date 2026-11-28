@@ -1,0 +1,4 @@
+exhaustive trees, state-claim comparisons, distinct outcome pairs, frontier equalities: 1296 50544 6186 36
+random actual polynomial trees, state-claim comparisons: 36 15825
+attaining schedules, state-claim comparisons: 45 21955
+claim-dependent negative control passed
