@@ -62,3 +62,7 @@ R50: 278 truth sets. R55: 441 cover instances, 3,354 subset checks, 8 gadget ass
 ## Consolidated R50–51 theorem (R218)
 
 [Misothy Rigidity Transform — unified manuscript](R218.md) · [Lean source](R218.lean) · [successful kernel audit](https://github.com/misothy/open-math-agents/actions/runs/46095010849). The actual CNF now has one theorem covering satisfiability, three-tag bijection, stabilizer dichotomy, resolution length/width and Boolean-ring PC degree, plus a separate exact enumeration theorem. Treewidth and novelty review remain outstanding.
+
+## R219 structural completion
+
+[Exact primal treewidth and verified finite decomposition](R219.md) · [Lean source](R219.lean) · [successful kernel audit](https://github.com/misothy/open-math-agents/actions/runs/46128403668). The upper bound and emitted counts are kernel-verified; equality's lower bound is written. Official PRs are now at [#16914](https://github.com/lefttosolve2/open-math-agents/pull/16914) and [#16449](https://github.com/lefttosolve2/open-math-agents/pull/16449). The initial shorter-proof check failed compilation; a corrected shorter proof has been pushed, not yet accepted.
