@@ -1,0 +1,100 @@
+{
+  "instances": 310,
+  "assignment_checks": 40095,
+  "compiled_gates_checked": 10593,
+  "disjoint_product_gates": 2450,
+  "resource_bound_checks": 310,
+  "nested_examples": [
+    {
+      "depth": 5,
+      "input_gates": 16,
+      "compiled_gates": 55,
+      "states": 26,
+      "transitions": 10,
+      "h_live": 1,
+      "bound": 71
+    },
+    {
+      "depth": 10,
+      "input_gates": 31,
+      "compiled_gates": 105,
+      "states": 51,
+      "transitions": 20,
+      "h_live": 1,
+      "bound": 136
+    },
+    {
+      "depth": 15,
+      "input_gates": 46,
+      "compiled_gates": 155,
+      "states": 76,
+      "transitions": 30,
+      "h_live": 1,
+      "bound": 201
+    },
+    {
+      "depth": 20,
+      "input_gates": 61,
+      "compiled_gates": 205,
+      "states": 101,
+      "transitions": 40,
+      "h_live": 1,
+      "bound": 266
+    },
+    {
+      "depth": 25,
+      "input_gates": 76,
+      "compiled_gates": 255,
+      "states": 126,
+      "transitions": 50,
+      "h_live": 1,
+      "bound": 331
+    },
+    {
+      "depth": 30,
+      "input_gates": 91,
+      "compiled_gates": 305,
+      "states": 151,
+      "transitions": 60,
+      "h_live": 1,
+      "bound": 396
+    },
+    {
+      "depth": 35,
+      "input_gates": 106,
+      "compiled_gates": 355,
+      "states": 176,
+      "transitions": 70,
+      "h_live": 1,
+      "bound": 461
+    },
+    {
+      "depth": 40,
+      "input_gates": 121,
+      "compiled_gates": 405,
+      "states": 201,
+      "transitions": 80,
+      "h_live": 1,
+      "bound": 526
+    },
+    {
+      "depth": 45,
+      "input_gates": 136,
+      "compiled_gates": 455,
+      "states": 226,
+      "transitions": 90,
+      "h_live": 1,
+      "bound": 591
+    },
+    {
+      "depth": 50,
+      "input_gates": 151,
+      "compiled_gates": 505,
+      "states": 251,
+      "transitions": 100,
+      "h_live": 1,
+      "bound": 656
+    }
+  ],
+  "status": "pass"
+}
