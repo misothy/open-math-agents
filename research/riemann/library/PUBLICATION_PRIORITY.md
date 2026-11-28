@@ -1,4 +1,4 @@
-# Project Riemann — Publication priority checklist (R226)
+# Project Riemann — Publication priority checklist (R227)
 
 Each item must pass statement audit, independent mathematical proof, literature comparison, reproducibility, kernel verification of the full main theorem where feasible, and external review before claiming established novelty. Known results remain useful as formalizations, not original discoveries. Publishing a dated research note is not peer review.
 
@@ -102,3 +102,7 @@ See [R211](R211.md) for restored historical candidates, explicit external prior-
 ## R226 update
 
 [R226](R226.md) recovers and kernel-verifies the semantic core of original R68's width-three parsimonious encoding, with actual clause and occurrence-consistency automata. 182 cumulative audited declarations. The occurrence-copy hardness technique has strong documented prior art (Ordyniak et al., KR 2024); no novelty claim for that mechanism. The finite read-once order certification, complexity transfer, and full R69 weighted product-state circuit linkage remain outstanding. PR #16914 remains merged; #16449 remains open. No new upstream submission.
+
+## R227 update
+
+[R227](R227.md) links the original R225 compiler to the aligned product-state recurrence and exact joint natural-weight count, with both alignment and assignment enumeration explicitly hypothesized. All ten new reports and 182 prior reports passed; 192 cumulative audited declarations. The O(m^2*d) gate bound, construction of valid alignments from arbitrary read-once orders, semiring generalization, and finite circuit implementation are written arguments, not fully kernel-certified. R68 prior-art overlap is documented; no independent novelty conclusion. No new upstream acceptance. Next priority: recover original R158 communication-rank theorem and complete its exact rank and protocol formalization.
