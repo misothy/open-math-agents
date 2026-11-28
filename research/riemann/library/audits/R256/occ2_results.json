@@ -1,0 +1,11 @@
+{
+  "initialSeed": 2562,
+  "formulas": 408,
+  "coeffChecks": 15730,
+  "assignmentChecks": 2818000,
+  "paths": 10915,
+  "cycles": 1495,
+  "parallel": 860,
+  "isolated": 36300,
+  "contradictions": 1135
+}
