@@ -198,3 +198,7 @@ R246 targeted all-subset sharing family: exponential separation between the two 
 R246 16 passed, 372 cumulative. R243 actual real schedule, local and recursive global TV formal targets; new sharper depth-resolved transcript bound and maximum-rigidity endpoint classification with sharp coefficient written, exact rational audit 1764 checks incl 36 sharp witnesses. No independent novelty confirmation or new official acceptance. R247 audit pending.
 
 R247 second audit: 11 of 15 clean individual reports incl actual real schedule and transcript hybrid. Third audit 19 targets includes closed coefficient and sharp endpoint upper bound; pending. Sharpness witness and multilinear encoding remain written.
+
+## R248
+
+Actual ordinary coefficient-message versus affine error-plan two-way translation and direct Boolean suffix sums (16 intended reports); separate stopping Lagrangian (6 intended reports). Exact full randomized frontier, fractional antichain LP and breakpoint theorem written. Direct enumeration and exact audits passed 720 strategy comparisons/roundtrips, 89,100 local transition checks, 1,356 whole deterministic frontier maps and 25,821 dual checks. Both kernel verdicts pending; R247 repair pending. No new official acceptance or independent novelty confirmation.

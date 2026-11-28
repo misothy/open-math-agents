@@ -56,3 +56,5 @@ R246 first audit twelve permitted individual reports; corrected one subtype-sum 
 R247 first audit six clean individual reports; corrected notation collisions and finite sum annotation, second run 46174771747 pending. Exact audit hashes confirmed. Erdős142 R238 candidate now ineligible (681 vs new 674); six competing shorter proposals observed.
 
 R247 second audit 11 clean individual reports (actual attaining schedule and transcript hybrid included); two midpoint rewrites repaired. Added closed coefficient and endpoint certificates, third audit 46175037870 now 19 intended declarations. Full verdict pending.
+
+[R248](R248.md): actual multilinear suffix sum and two-way ordinary message/error-plan correspondence; exact stopping antichain and randomized rejection/deviation frontier, compact LP and breakpoint bound (written). Executed 720 plan/roundtrip comparisons, 89,100 local transitions, 1,356 entire frontier comparisons and 25,821 dual checks. Two independent Mathlib workflows pending. R247 repair underway; no new official acceptance.
