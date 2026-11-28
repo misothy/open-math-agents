@@ -765,3 +765,21 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Seven R240 axiom reports passed.")
           PY
+      - name: Check R240 exact balanced leaf replacement
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean -o .lake/build/lib/lean/R240.olean R240.lean
+          lake env lean R240Index.lean | tee axioms-r240index.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r240index.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"located_replace","located_cost","perfect_count","perfect_located","perfect_update"}
+          reports = re.findall(r"'RiemannR240Index\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Five R240Index axiom reports passed.")
+          PY
