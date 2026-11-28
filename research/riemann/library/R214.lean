@@ -50,7 +50,7 @@ def K (s : Nat) (S : Nat → Nat → Prop) (I : Nat → Prop) : Lit → Prop
 theorem k_consistent (s : Nat) (S : Nat → Nat → Prop) (I : Nat → Prop) :
     Consistent (K s S I) := by
   rintro ⟨v,b⟩ h1 h2
-  cases v <;> cases b <;> simp [K,flip] at h1 h2
+  cases v <;> cases b <;> simp [K,RiemannR213.flip] at h1 h2
   all_goals first | exact h1 h2 | exact h2 h1
 
 theorem pref_true_iff (s : Nat) (S : Nat → Nat → Prop) (I : Nat → Prop) (j : Nat) :
@@ -106,21 +106,21 @@ theorem rup_noncover_safe (s m : Nat) (S : Nat → Nat → Prop) (I : Nat → Pr
     · exact Or.inl ⟨pos (.p i),by simp,hi,h⟩
     · right
       refine ⟨pos (.p i),by simp,(.a i,b),by simp,by simp [pos],?_,?_⟩
-      · simp [K,flip,pos]
+      · simp [K,RiemannR213.flip,pos]
       · cases b
         · change ¬ ∃ e, i=s+e ∧ Covered s S I e
           rintro ⟨e,he,_⟩; omega
-        · simp [K,flip]
+        · simp [K,RiemannR213.flip]
   | linkL i e hi he h =>
     by_cases hcov : Covered s S I e
     · exact Or.inl ⟨pos (.b e),by simp,hcov⟩
     · have hnot : ¬ (i<s ∧ I i) := fun hs => hcov ⟨i,hs.1,hs.2,h⟩
-      exact Or.inr ⟨neg (.p i),by simp,pos (.b e),by simp,by simp [neg,pos],hnot,by simp [K,flip,pos]⟩
+      exact Or.inr ⟨neg (.p i),by simp,pos (.b e),by simp,by simp [neg,pos],hnot,by simp [K,RiemannR213.flip,pos]⟩
   | linkR i e hi he h =>
     by_cases hcov : Covered s S I e
     · exact Or.inl ⟨pos (.a (s+e)),by simp,e,rfl,hcov⟩
     · have hnot : ¬ (i<s ∧ I i) := fun hs => hcov ⟨i,hs.1,hs.2,h⟩
-      exact Or.inr ⟨neg (.p i),by simp,pos (.a (s+e)),by simp,by simp [neg,pos],hnot,by simp [K,flip,pos]⟩
+      exact Or.inr ⟨neg (.p i),by simp,pos (.a (s+e)),by simp,by simp [neg,pos],hnot,by simp [K,RiemannR213.flip,pos]⟩
   | copyL e he =>
     by_cases h : Covered s S I e
     · exact Or.inl ⟨pos (.b e),by simp,h⟩
