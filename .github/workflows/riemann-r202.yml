@@ -677,3 +677,20 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Four R235 axiom reports passed.")
           PY
+      - name: Check R236 adaptive biased-challenge frontier
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean R236.lean | tee axioms-r236.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r236.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"sum_le_length_max","weighted_bound","adaptive_frontier","max_rigidity"}
+          reports = re.findall(r"'RiemannR236\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Four R236 axiom reports passed.")
+          PY
