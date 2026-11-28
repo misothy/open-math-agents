@@ -1,0 +1,6 @@
+name = "riemann_r202"
+version = "0.1.0"
+defaultTargets = ["R202"]
+
+[[lean_lib]]
+name = "R202"
