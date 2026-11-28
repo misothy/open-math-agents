@@ -250,9 +250,9 @@ theorem decode_encode (h2 : (2:F) ≠ 0) {m : ℕ}
       apply (legal_slope h2 p claim a' b').2
       rw [he]
     change (if ordinary a' b' 0+ordinary a' b' 1=claim then
-      .send (b'-honestB p) (fun r => decode (specialize p (r+1/2))
+      Plan.send (b'-honestB p) (fun r => decode (specialize p (r+1/2))
         (encode (specialize p (r+1/2)) (next r) (ordinary a' b' (r+1/2)))
-        (ordinary a' b' (r+1/2))) else .abort)=_
+        (ordinary a' b' (r+1/2))) else Plan.abort)=_
     rw [if_pos h,he]
     congr 1
     funext r

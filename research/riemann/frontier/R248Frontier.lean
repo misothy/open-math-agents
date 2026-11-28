@@ -39,7 +39,7 @@ theorem stop_lower (h2 : (2:F)  ≠  0) (lam : ℝ) {m : ℕ}
     | send b ps =>
       by_cases hb : b=0
       · subst b
-        simp only [risk,deviation,step,zero_div,zero_mul,add_zero,true_and,if_pos rfl]
+        simp only [risk,deviation,step,zero_div,zero_mul,add_zero,true_and,if_pos rfl,if_true]
         change min (firstCost μ child-lam) (∑ r, μ r*stopValue lam (child r))  ≤  _
         apply (min_le_right _ _).trans
         rw [Finset.mul_sum,← Finset.sum_sub_distrib]
@@ -70,7 +70,7 @@ theorem stop_attain (h2 : (2:F)  ≠  0) (lam : ℝ) {m : ℕ}
       refine ⟨.send 0 ps,?_⟩
       change _=min a b
       rw [min_eq_right (le_of_not_ge h)]
-      simp only [risk,deviation,step,zero_div,zero_mul,add_zero,true_and,if_pos rfl]
+      simp only [risk,deviation,step,zero_div,zero_mul,add_zero,true_and,if_pos rfl,if_true]
       unfold b
       rw [Finset.mul_sum,← Finset.sum_sub_distrib]
       apply Finset.sum_congr rfl
