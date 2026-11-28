@@ -56,3 +56,20 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Fourteen R203 axiom reports passed.")
           PY
+      - name: Check R204 compact rigidification and allowed axioms
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean R204.lean | tee axioms-r204.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r204.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"local_clauses_correct","split_fiber_rigidity","xorVec_zero","zero_xorVec","xorVec_eq_self","toggle_zero","gate_model_iff","extend_x","label_extend","model_extend","extend_label_of_model","extend_injective","satisfiable_iff","translate_of_zero_mask","global_rigidity","stabilizer_dichotomy","sum_split_injective"}
+          reports = re.findall(r"'RiemannR204\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Seventeen R204 axiom reports passed.")
+          PY
