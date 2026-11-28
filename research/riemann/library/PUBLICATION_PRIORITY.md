@@ -1,4 +1,4 @@
-# Project Riemann — Publication priority checklist (R238)
+# Project Riemann — Publication priority checklist (R239)
 
 Each item must pass statement audit, independent mathematical proof, literature comparison, reproducibility, kernel verification of the full main theorem where feasible, and external review before claiming established novelty. Known results remain useful as formalizations, not original discoveries. Publishing a dated research note is not peer review.
 
@@ -150,3 +150,7 @@ See [R211](R211.md) for restored historical candidates, explicit external prior-
 ## R238 update
 
 [R238](R238.md) verifies exact recursive schedule uniqueness for the rational adaptive-tree certificate, six new reports (262 cumulative). Independent equality stress test checks 661 equality cases and 8422 reached nodes. Actual protocol linkage and novelty review remain outstanding. Official Erdős142 shorter proof passed pinned checker in fork, 681/850 chars; one-file submission branch prepared, PR creation rejected 403. No new upstream acceptance. Next prioritize another historical main theorem package, exact official status and independent review rather than redundant uniform sum-check extensions.
+
+## R239 update
+
+[R239](R239.md) consolidates the R68–69 boundary and proves a dynamic transition-matrix sweep improvement to O(m d^3 log(m+1)), with m+1 grouped cases and exact P-1+2m log2(P) eager product count. Seven audited grouped-partition/cache declarations passed (269 cumulative). 900 weighted comparisons, 4662 individual case counts, 19243 enumerated assignments passed. Standard dynamic monoid products and width-three hardness prior art acknowledged; specific mixed-order bound originality unconfirmed. Full matrix-semiring path-product, leaf indexing and arbitrary-order alignment/complexity linkage remain outstanding. Official candidate remains submission-ready but 403-blocked; two fresh inspected targets contested, no new upstream acceptance. Next: close actual matrix-product-to-partition linkage and finite indexing, then consolidate R50–51 rigidity with explicit scope.

@@ -2,7 +2,7 @@
 
 Independent AI-assisted mathematics research under GitHub identity **misothy**. This branch is a public research record, not a proof of P vs NP. Project names are not established eponyms. Original historical work R1–200 is retained separately from later refinements.
 
-**R238 status (2026-11-28):** 195/200 original rounds located; 262 cumulative named Lean audit reports (not independent theorems); one accepted official shorter proof; no independently confirmed original publications. [Latest successful regression](https://github.com/misothy/open-math-agents/actions/runs/46150116417). [Execution policy](RESEARCH_EXECUTION_POLICY.md) · [Publication checklist](PUBLICATION_PRIORITY.md) · [Historical backlog](R001-R200_Verification_Backlog.md) · [Initiative crosswalk](R001-R200_INITIATIVE_CROSSWALK.md) · [Citation metadata](CITATION.cff).
+**R239 status (2026-11-28):** 195/200 original rounds located; 269 cumulative named Lean audit reports (not independent theorems); one accepted official shorter proof; no independently confirmed original publications. [Latest successful regression](https://github.com/misothy/open-math-agents/actions/runs/46152738648). [Execution policy](RESEARCH_EXECUTION_POLICY.md) · [Publication checklist](PUBLICATION_PRIORITY.md) · [Historical backlog](R001-R200_Verification_Backlog.md) · [Initiative crosswalk](R001-R200_INITIATIVE_CROSSWALK.md) · [Citation metadata](CITATION.cff).
 
 ## Main research packages
 
@@ -30,3 +30,5 @@ Suggested citation: misothy, Project Riemann research note Rxxx, 2026-11-28, exa
 [R237 consolidated review manuscript](R237.md): full written adaptive affine frontier and uniqueness with separate verified local message and global weighted-tree certificates. Independent review outstanding.
 
 [R238](R238.md): exact rational optimal-schedule uniqueness verified. Erdős142 H2 candidate passes official pinned checker in fork preflight (681 vs 850); upstream PR creation blocked by 403. No second accepted contribution claimed.
+
+[R239 consolidated R68–69 manuscript](R239.md): grouped last-reset partition and cached ordered-product certificates verified; a written and independently tested dynamic matrix sweep improves the fixed-width O(m^2 d) arithmetic bound to O(m d^3 log(m+1)). No new upstream acceptance; prepared Erdős142 candidate still blocked by PR permission.

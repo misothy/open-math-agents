@@ -41,3 +41,7 @@ Exact merged target `Erdos142.erdos_142.variants.lower.R1.H2.R3.H2` (stretched-e
 ## R238 — competition candidate kernel-accepted in preflight, submission blocked
 
 Official length checker 681/850 and unchanged pinned checker verdict `accepted`, [run 46149693106](https://github.com/misothy/open-math-agents/actions/runs/46149693106). Rechecked incumbent unchanged and zero matching open PRs. Prepared [one-file submission branch](https://github.com/misothy/open-math-agents/tree/riemann/erdos142-shorter-r238), commit c40195c58f6356263b007f668afd52de849e1b98 based on upstream 682c16d0ee9345bbff0a1a70fbd5370b048d8cae, exactly one modified target proof. PR creation attempted; API 403 Resource not accessible by integration. No PR exists. Recheck live eligibility before a manual submission. Original solver attribution retained. Official merged count remains one.
+
+## R239 competition check
+
+Prepared Erdős142 H2 incumbent unchanged (blob d11a7ce8807e7eb662f382092c0b5ccabb3da816); exact title search found only merged original PR #18783, no matching open submission. [Prepared comparison](https://github.com/lefttosolve2/open-math-agents/compare/main...misothy:riemann/erdos142-shorter-r238?expand=1) still requires upstream PR creation (previous 403). Other inspected targets lower.R2.H2 and lower.R1.H2.R2.H2 have exact open PRs #3636/#3645 and #4245 respectively. No qualifying advantage demonstrated over pending work; no duplicate or speculative submission and no new acceptance.

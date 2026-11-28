@@ -42,3 +42,7 @@ For qualifying shorter-proof candidates, use an isolated fork-only preflight wit
 ## R238 operational result
 
 The isolated pinned-checker preflight works and returned an accepted verdict for the 19.88% shorter Erdős142 proof. The remaining bottleneck is upstream PR creation permission (403), not Lean. A verified one-file branch is prepared; do not retry permission errors blindly or create duplicates. Record fork acceptance separately from official upstream acceptance. Preserve the completed R237/R238 package and shift effort to closing other historical main theorems while keeping actual protocol mechanization outstanding.
+
+## R239 stress-test result
+
+The competition access blocker is unchanged; two other targets are contested. R68–69 consolidation uncovered a concrete algorithmic improvement rather than only adding reports: grouped reset cases and a dynamic ordered product tree. Prior work on dynamic monoid products is acknowledged. Distinguish the seven verified component certificates from the full written/tested arithmetic bound. Retain the main theorem completion and official submission priorities, and do not invent credit for the verified fork-only candidate.
