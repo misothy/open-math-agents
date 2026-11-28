@@ -29,7 +29,7 @@ theorem affine_projection_iff (M : P →ₗ[K] Q) (c : Q) (v : I → Q) :
     exact ⟨p0,ps,h0,hps⟩
   · rintro ⟨p0,ps,h0,hps⟩ x
     refine ⟨p0 + ∑ i, (if x i then (1:K) else 0) • ps i, ?_⟩
-    simp [map_add,map_sum,map_smul,h0,hps]
+    simp only [map_add,map_sum,map_smul,h0,hps]
 end Projection
 
 inductive Plan where
@@ -64,8 +64,9 @@ theorem V_monotone (a b d : Nat → ℚ) (ha : ∀ r, 0 ≤ a r)
   induction h generalizing r with
   | zero => exact V_nonneg a b d ha hb hd 1 r
   | succ h ih =>
-    simp only [V]
-    exact add_le_add (add_le_add_left (mul_le_mul_of_nonneg_left (ih (r+1)) (ha r)) (d r))
+    change d r + a r * V a b d h (r+1) + b r * V a b d h r ≤
+      d r + a r * V a b d (h+1) (r+1) + b r * V a b d (h+1) r
+    exact add_le_add (add_le_add_right (mul_le_mul_of_nonneg_left (ih (r+1)) (ha r)) (d r))
       (mul_le_mul_of_nonneg_left (ih r) (hb r))
 
 theorem plan_le (a b d : Nat → ℚ) (ha : ∀ r, 0 ≤ a r)
@@ -81,7 +82,7 @@ theorem plan_le (a b d : Nat → ℚ) (ha : ∀ r, 0 ≤ a r)
       have hp : height p ≤ h := by simp only [height] at hh; omega
       have hq : height q ≤ h := by simp only [height] at hh; omega
       simp only [pay,V]
-      exact add_le_add (add_le_add_left (mul_le_mul_of_nonneg_left (ihp h (r+1) hp) (ha r)) (d r))
+      exact add_le_add (add_le_add_right (mul_le_mul_of_nonneg_left (ihp h (r+1) hp) (ha r)) (d r))
         (mul_le_mul_of_nonneg_left (ihq h r hq) (hb r))
 
 theorem full_height (h : Nat) : height (fullPlan h) = h := by
@@ -136,8 +137,9 @@ theorem terminal_value (p c : ℚ) (hp : p ≠ 0) (hc : c ≠ 0)
     (c-1)/(2*c-1) =
       hit p c p + inc p c p * ((c-1)/(2*c-1)) +
       stay p c p * ((c-1)/(2*c-1)) := by
+  have h3 : -1+c*2 ≠ 0 := by intro h; apply h2; linarith
   unfold hit inc stay
-  field_simp
+  field_simp [hp,hc,h2,h3]
   <;> ring
 
 end RiemannR255
