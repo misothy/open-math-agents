@@ -165,4 +165,4 @@ See [R211](R211.md) for restored historical candidates, explicit external prior-
 
 ## R242
 
-Exact common-tag coding equivalence; sharp projective q+1, k=1 all lengths, and multiples of q^k regimes; compact retractable CNF compiler. All independent audits passed; six candidate Mathlib declarations pending checker verdict. Classical code techniques clearly identified, no confirmed priority. Official candidate remains prepared, no new acceptance. Finish verification then resume R207/R69 original packages and R6–10 recovery.
+Exact common-tag coding equivalence; sharp projective q+1, k=1 all lengths, and multiples of q^k regimes; compact retractable CNF compiler. All independent audits passed; initial six-declaration Mathlib run failed on two elaboration errors; corrected, expanded ten-declaration audit pending verdict. Classical code techniques clearly identified, no confirmed priority. Official candidate remains prepared, no new acceptance. Finish verification then resume R207/R69 original packages and R6–10 recovery.
