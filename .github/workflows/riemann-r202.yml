@@ -456,3 +456,21 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Seven R227 axiom reports passed.")
           PY
+      - name: Check R227 joint weighted count
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean -o .lake/build/lib/lean/R227.olean R227.lean
+          lake env lean R227Joint.lean | tee axioms-r227joint.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r227joint.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"sum_swap","term_sum","r69_joint_weighted"}
+          reports = re.findall(r"'RiemannR227Joint\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Three R227Joint axiom reports passed.")
+          PY
