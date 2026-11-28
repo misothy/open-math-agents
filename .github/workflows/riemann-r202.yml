@@ -783,3 +783,23 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Five R240Index axiom reports passed.")
           PY
+
+      - name: Check R241 actual compact CNF and proof-budget preservation
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean -o .lake/build/lib/lean/R204.olean R204.lean
+          lake env lean -o .lake/build/lib/lean/R218.olean R218.lean
+          lake env lean R241.lean | tee axioms-r241.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r241.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"extra_retract","local_iff","actual_extra","original_free","actual_model","coverage_injective","compact_rigidity_and_proof_budgets"}
+          reports = re.findall(r"'RiemannR241\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Seven R241 axiom reports passed.")
+          PY
