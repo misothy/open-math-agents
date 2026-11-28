@@ -1,0 +1,80 @@
+name: R240 competition preflight (fork only)
+on:
+  push:
+    branches: [riemann/competition-r240]
+    paths: ['riemann-competition/**', '.github/workflows/riemann-competition-r240.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: riemann-competition-r240
+  cancel-in-progress: true
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      OMA_FC: /mnt/oma/fc
+      ELAN_HOME: /mnt/oma/elan
+      UPSTREAM_SHA: 815d5bae5e084fe72bb90e38ad116153c4d03f3f
+      FILE: proofs/PudlakFiniteDomain.sat_no_p_optimal_proof_system.variants.exists_of_P_eq_NP.R1.H2.lean
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: riemann-competition
+          persist-credentials: false
+      - name: Recover pinned official source and verify actual length and lint
+        id: pin
+        run: |
+          set -euo pipefail
+          git init -q upstream
+          git -C upstream remote add origin https://github.com/lefttosolve2/open-math-agents.git
+          git -C upstream sparse-checkout set tools data reductions statements
+          git -C upstream fetch --depth 1 --filter=blob:none origin "$UPSTREAM_SHA"
+          git -C upstream checkout -q --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = "$UPSTREAM_SHA"
+          git -C upstream show "HEAD:$FILE" > /tmp/old.lean
+          mkdir -p upstream/proofs
+          cp riemann-competition/candidate.lean "upstream/$FILE"
+          cd upstream
+          read -r verdict new old < <(python3 -I tools/prooflen.py /tmp/old.lean "$FILE")
+          echo "$verdict $new $old"
+          test "$verdict" = shorter
+          python3 -I tools/lint.py "$FILE" data/catalog.json
+          C=$(python3 -I -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          sudo mkdir -p /mnt/oma
+          sudo chown "$(id -u):$(id -g)" /mnt/oma
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures.git
+          git -C "$OMA_FC" fetch --depth 1 origin "$C"
+          git -C "$OMA_FC" checkout -q --detach FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-mnt-v1-${{ steps.pin.outputs.commit }}
+      - name: Pinned Lean and Mathlib
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          export PATH="$ELAN_HOME/bin:$PATH"
+          if [ "$HIT" != true ]; then
+            if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+              curl -sSfL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+              sh /tmp/elan-init.sh -y --default-toolchain none
+            fi
+            cd "$OMA_FC"
+            lake exe cache get
+          fi
+      - name: Official checker (no upstream PR or verdict credit)
+        run: |
+          set -euo pipefail
+          cd upstream
+          bash tools/check.sh "$FILE" "$GITHUB_WORKSPACE/preflight-verdict.json" || true
+          cat "$GITHUB_WORKSPACE/preflight-verdict.json"
+          python3 -I -c 'import json,sys;sys.exit(0 if json.load(open("../preflight-verdict.json"))["verdict"]=="accepted" else 1)'
