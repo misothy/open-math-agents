@@ -110,15 +110,15 @@ theorem common_completion_same_signature {I J : Type} (a a' b : I → J → Prop
 
 -- R184: at a selected block pattern, the three allowed multiplicities
 -- are represented by two, one or zero clauses on one auxiliary bit.
-def gadget (w : Fin 3) (matches t : Bool) : Bool :=
-  if matches then
+def gadget (w : Fin 3) (selected t : Bool) : Bool :=
+  if selected then
     if w.val = 0 then t && !t
     else if w.val = 1 then !t else true
   else true
 
-def extCount (w : Fin 3) (matches : Bool) : Nat :=
-  (if gadget w matches false then 1 else 0) +
-  (if gadget w matches true then 1 else 0)
+def extCount (w : Fin 3) (selected : Bool) : Nat :=
+  (if gadget w selected false then 1 else 0) +
+  (if gadget w selected true then 1 else 0)
 
 theorem block_gadget_exact (w : Fin 3) :
     extCount w true = w.val := by
@@ -147,8 +147,9 @@ theorem common_color_roundtrip {A : Type} (b : Bool) (xs : List (Bool × A))
     rcases x with ⟨c,a⟩
     change c = b at hx
     subst c
-    simp [restoreColor] at ih ⊢
-    exact ih ht
+    have hh := ih ht
+    simp only [List.map_cons,Prod.snd,restoreColor] at hh ⊢
+    rw [hh]
 
 theorem codec_budget (s L W P A : Nat) (hs : 1 ≤ s)
     (h : W + 1 + A ≤ L) :
