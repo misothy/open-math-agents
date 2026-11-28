@@ -97,3 +97,8 @@ Upstream main 46e1b80f146b98befd9403bc06deb8445bc603aa; Pudlak H2 incumbent 0888
 ## R252 live check
 
 Upstream main bf07cfaa2a0fd8cc3a44798b3db9998388456e70, Pudlak H2 blob 088862a605d9bca0c18d557ae585a072e3f3543a unchanged, exact open PR title search returned none. Prepared candidate still eligible on observed facts. Prior create-PR 403 unresolved, no submission, duplicate or new acceptance. R252 restricted XOR theorems are not an exact initiative leaf.
+
+
+## R253–R255 batch live check
+
+Upstream main e0deb8458db1356b4404d4411bc864c771c69196 at inspection. Pudlak H2 incumbent 088862a605d9bca0c18d557ae585a072e3f3543a unchanged, no exact matching open PR; existing 376/402 stripped-character candidate (6.47% shorter), fork preflight 46154328750, still eligible on inspected facts. Previous API 403 unresolved. Nontruncated upstream tree 30,460 entries: no exact GP Question 7.8 / IPS canonical-certificate statement located by path search. VP-vs-VNP and permanent conjecture are different statements, do not claim them solved. R254 is independent publication candidate; R253 and R255 not exact initiative solutions. No new submission, first-solve points, or acceptance.
