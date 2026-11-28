@@ -317,3 +317,20 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Seven R219 axiom reports passed.")
           PY
+      - name: Check R220 segment compilation semantics
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean R220.lean | tee axioms-r220.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r220.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"exec_append","exec_reverse","exec_forward","reversed_segment_exact","interleaving_iff","boundary_unique"}
+          reports = re.findall(r"'RiemannR220\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Six R220 axiom reports passed.")
+          PY
