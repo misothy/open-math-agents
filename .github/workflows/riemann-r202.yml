@@ -73,3 +73,20 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Seventeen R204 axiom reports passed.")
           PY
+      - name: Check R205 universal rigidity criterion and allowed axioms
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean R205.lean | tee axioms-r205.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r205.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"xor_involution","xor_swap","xor_self","xor_fixed","pair_swap","reverse_fiber","misothy_universal_rigidity_iff"}
+          reports = re.findall(r"'RiemannR205\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Seven R205 axiom reports passed.")
+          PY
