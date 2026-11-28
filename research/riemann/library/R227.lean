@@ -157,7 +157,6 @@ theorem dp_eq_bits {I S : Type} (a : Bool → Bool) (b : S → Bool)
       | none => simp [pathWeight,he,total_zero]
       | some z => simp [pathWeight,he,total_scale,ih]
     rw [h false,h true]
-    rfl
 
 def inputBits {I S : Type} (x : I → Bool) (ls : List (Layer I S)) :=
   ls.map (fun l => x l.rule.var)
@@ -185,7 +184,9 @@ theorem path_assignment {I S : Type} (a : Bool → Bool) (b : S → Bool)
 d original states, 2*d entries each with two branch contributions.
 This counts the update slots, not the runtime of the recursive dp. -/
 theorem update_slots (m d : Nat) : (m*(2*d))*2 = 4*m*d := by
-  omega
+  calc
+    _ = (2*2)*m*d := by ac_rfl
+    _ = _ := rfl
 
 end RiemannR227
 
