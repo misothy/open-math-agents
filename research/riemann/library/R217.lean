@@ -100,7 +100,7 @@ theorem degree_restrict {V : Type} (rho : V → Option Bool) (d : Nat)
 
 inductive PC {V : Type} (F : Formula V) (d : Nat) : Poly V → Prop where
   | zero : PC F d zero
-  | axiom {p : Poly V} : F p → Degree d p → PC F d p
+  | initial {p : Poly V} : F p → Degree d p → PC F d p
   | add {p q : Poly V} : PC F d p → PC F d q → PC F d (add p q)
   | mul {p : Poly V} (v : V) :
       PC F d p → Degree d (mulVar v p) → PC F d (mulVar v p)
@@ -109,7 +109,7 @@ theorem pc_degree {V : Type} {F : Formula V} {d : Nat} {p : Poly V}
     (h : PC F d p) : Degree d p := by
   induction h with
   | zero => exact Degree.zero
-  | axiom _ hd => exact hd
+  | initial _ hd => exact hd
   | add _ _ hp hq => exact Degree.add hp hq
   | mul _ _ hd _ => exact hd
 
@@ -117,7 +117,7 @@ theorem pc_mono {V : Type} {F G : Formula V} {d : Nat}
     (hFG : ∀ p, F p → G p) {p : Poly V} (h : PC F d p) : PC G d p := by
   induction h with
   | zero => exact PC.zero
-  | axiom hp hd => exact PC.axiom (hFG _ hp) hd
+  | initial hp hd => exact PC.initial (hFG _ hp) hd
   | add _ _ hp hq => exact PC.add hp hq
   | mul v _ hd ih => exact PC.mul v ih hd
 
@@ -128,10 +128,10 @@ theorem pc_restrict {V : Type} (rho : V → Option Bool) (F G : Formula V)
     (p : Poly V) (h : PC F d p) : PC G d (restrict rho p) := by
   induction h with
   | zero => exact PC.zero
-  | axiom hp hd =>
+  | initial hp hd =>
     rcases hax _ hp with hz | hg
     · rw [hz]; exact PC.zero
-    · exact PC.axiom hg (degree_restrict rho d _ hd)
+    · exact PC.initial hg (degree_restrict rho d _ hd)
   | add _ _ hp hq => exact PC.add hp hq
   | @mul p v hp hd ih =>
     cases hv : rho v with
