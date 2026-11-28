@@ -50,3 +50,7 @@ The competition access blocker is unchanged; two other targets are contested. R6
 ## R240 stress-test result
 
 Closed actual natural-weight matrix/cache semantic linkage and exact balanced indexing/cost, rather than adding an unrelated extension. The specific R239 algorithm remains a candidate for originality review; matrix algebra is classical. Tested multiplicity collisions, signed weights, zero layers and actual point replacement. Official workstream produced a fresh candidate directly in the optimal proof-system priority area; official length/lint passed, kernel verdict not yet observed. Maintain honest status separation and the original goal of completing historical theorem packages; next R50–51, with remaining R68–69 alignment and explicit emitter tracked.
+
+## R242 stress-test result
+
+R241 exact test counts reproduced. Closed written fixed-tag coding equivalence, extended sharp range and implemented smaller binary-selector/Horner compiler. The coding core is classical; priority claim limited to exact proof-preserving SAT interpretation, not MDS codes. Dedicated pinned Mathlib audit running; do not count pending declarations. Live Pudlak candidate unchanged, exact R2.H1 universal interpreter unproved and no matching open PR observed, not solved by this research. No PR permission change. Recover R6–10 and alternate back to original R207/R69 obligations once R242 audit verdict is recorded; do not substitute unlimited local extensions for main historical closures.

@@ -2,7 +2,7 @@
 
 Independent AI-assisted mathematics research under GitHub identity **misothy**. This branch is a public research record, not a proof of P vs NP. Project names are not established eponyms. Original historical work R1–200 is retained separately from later refinements.
 
-**R241 status (2026-11-28):** 195/200 original rounds located; 288 cumulative named Lean audit reports (not independent theorems); one accepted official shorter proof; no independently confirmed original publications. [Latest successful regression](https://github.com/misothy/open-math-agents/actions/runs/46162895804). [Execution policy](RESEARCH_EXECUTION_POLICY.md) · [Publication checklist](PUBLICATION_PRIORITY.md) · [Historical backlog](R001-R200_Verification_Backlog.md) · [Initiative crosswalk](R001-R200_INITIATIVE_CROSSWALK.md) · [Citation metadata](CITATION.cff).
+**R242 status (2026-11-28):** 195/200 original rounds located; 288 cumulative named Lean audit reports (not independent theorems); one accepted official shorter proof; no independently confirmed original publications. [Latest successful regression](https://github.com/misothy/open-math-agents/actions/runs/46162895804). [Execution policy](RESEARCH_EXECUTION_POLICY.md) · [Publication checklist](PUBLICATION_PRIORITY.md) · [Historical backlog](R001-R200_Verification_Backlog.md) · [Initiative crosswalk](R001-R200_INITIATIVE_CROSSWALK.md) · [Citation metadata](CITATION.cff).
 
 ## Main research packages
 
@@ -36,3 +36,5 @@ Suggested citation: misothy, Project Riemann research note Rxxx, 2026-11-28, exa
 [R240](R240.md): actual finite matrix and padded cache joint-count linkage, exact balanced leaf replacement and cost verified. Remaining alignment/enumeration and full arithmetic circuit obligations explicit. New 376/402-character optimal-proof-system candidate in fork preflight; no upstream acceptance claimed.
 
 [R241](R241.md): compact rigidity and exact proof-budget preservation kernel-certified; written treewidth sandwich, sharp fixed-tag minimax retention and proof-preserving CNF compiler; three independent test scripts. Pudlak shorter proof passed official fork checker; one-file submission branch prepared, no new upstream acceptance.
+
+[R242](R242.md): exact coding equivalence, projective q+1 and long-tag sharp cases, compact binary-selector/Horner CNF compiler. 1,904,640 global shifts checked. Mathlib finite-field audit started (separate pinned workflow), verdict not yet recorded. No additional official acceptance.

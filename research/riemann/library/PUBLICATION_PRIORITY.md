@@ -1,4 +1,4 @@
-# Project Riemann — Publication priority checklist (R241)
+# Project Riemann — Publication priority checklist (R242)
 
 Each item must pass statement audit, independent mathematical proof, literature comparison, reproducibility, kernel verification of the full main theorem where feasible, and external review before claiming established novelty. Known results remain useful as formalizations, not original discoveries. Publishing a dated research note is not peer review.
 
@@ -162,3 +162,7 @@ See [R211](R211.md) for restored historical candidates, explicit external prior-
 ## R241 update
 
 [R241](R241.md) closes compact selector CNF semantics plus resolution and Boolean-ring PC budget preservation (7 new audited declarations; 288 cumulative). Written treewidth sandwich and exact minimax approximate XOR rigidity in fixed common-tag projected class, with retraction-preserving CNF compiler. Independent checks in audits/R241, including 67643 overlap checks and 768 PC feasibility comparisons. Full minimax/graph/compiler mechanization and external priority confirmation outstanding. Pudlak 376/402 candidate passed official pinned preflight; one-file branch prepared, submission permission unresolved. Prioritize finishing these proofs, recovering R6–10 and exact live initiative targets.
+
+## R242
+
+Exact common-tag coding equivalence; sharp projective q+1, k=1 all lengths, and multiples of q^k regimes; compact retractable CNF compiler. All independent audits passed; six candidate Mathlib declarations pending checker verdict. Classical code techniques clearly identified, no confirmed priority. Official candidate remains prepared, no new acceptance. Finish verification then resume R207/R69 original packages and R6–10 recovery.
