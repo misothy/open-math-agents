@@ -1,0 +1,8 @@
+{
+  "exhaustive_depth_two_trees": 109375,
+  "random_adaptive_trees": 500,
+  "affine_strategy_comparisons": 394,
+  "attainment_checks": 220,
+  "positive_equality_cases": 11,
+  "status": "pass"
+}

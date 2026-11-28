@@ -2,7 +2,7 @@
 
 Independent AI-assisted mathematics research under GitHub identity **misothy**. This branch is a public research record, not a proof of P vs NP. Project names are not established eponyms. Original historical work R1–200 is retained separately from later refinements.
 
-**R235 status (2026-11-28):** 195/200 original rounds located; 248 cumulative named Lean audit reports (not independent theorems); one accepted official shorter proof; no independently confirmed original publications. [Latest successful regression](https://github.com/misothy/open-math-agents/actions/runs/46147795693). [Execution policy](RESEARCH_EXECUTION_POLICY.md) · [Publication checklist](PUBLICATION_PRIORITY.md) · [Historical backlog](R001-R200_Verification_Backlog.md) · [Initiative crosswalk](R001-R200_INITIATIVE_CROSSWALK.md) · [Citation metadata](CITATION.cff).
+**R236 status (2026-11-28):** 195/200 original rounds located; 252 cumulative named Lean audit reports (not independent theorems); one accepted official shorter proof; no independently confirmed original publications. [Latest successful regression](https://github.com/misothy/open-math-agents/actions/runs/46148537558). [Execution policy](RESEARCH_EXECUTION_POLICY.md) · [Publication checklist](PUBLICATION_PRIORITY.md) · [Historical backlog](R001-R200_Verification_Backlog.md) · [Initiative crosswalk](R001-R200_INITIATIVE_CROSSWALK.md) · [Citation metadata](CITATION.cff).
 
 ## Main research packages
 
@@ -14,7 +14,7 @@ Independent AI-assisted mathematics research under GitHub identity **misothy**. 
 | R157–159: permutation communication rank and separators | [R228](R228.md), [R229](R229.md) | Basis and separator certificates verified; graph/cardinality steps written; known structural prior art |
 | R184–185: block modular weights and covering | [R230](R230.md), [R231](R231.md) | Weighted enumeration and tensor-grid core verified; R185 conditional on F2 |
 | R194: live-context normalization | [R232](R232.md), [R233](R233.md) | Recursive semantics verified; explicit DAG emitter tested; exact gate count written |
-| R196–197, R206–207: soundness and rigidity | [R206](R206.md), [R207](R207.md), [R234](R234.md) | Uniform adaptive tree bounds and extremizers verified; biased frontier protocol linkage outstanding |
+| R196–197, R206–207: soundness and rigidity | [R206](R206.md), [R207](R207.md), [R234](R234.md), [R236](R236.md) | Uniform adaptive tree bounds and extremizers plus adaptive biased-tree frontier inequalities verified; concrete protocol linkage and originality outstanding |
 | R198–200: prover complexity and numerical/symbolic distinction | [R235](R235.md) | Exact literal suffix collapse verified; formal polynomial/complexity transfer outstanding; F1 conditional |
 
 ## Official initiative

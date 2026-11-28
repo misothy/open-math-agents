@@ -29,3 +29,7 @@ Prepared candidate: Erdos78.erdos_78.R1.H2, the polynomial-time composition hypo
 ## R235 — exact target now contested
 
 Live search found [PR #29084](https://github.com/lefttosolve2/open-math-agents/pull/29084) by linche89, created 2026-11-28 12:14:25 UTC, open and unmerged, for the exact Erdos78.erdos_78.R1.H2 target. It reports local lint, Lean and axiom checks; official acceptance not established here. Preserve our prepared branch as an attributed adaptation; do not submit a duplicate absent a demonstrable advantage and compliance with current rules. #16914 reconfirmed merged, #16449 reconfirmed open without comments. No new submission this checkpoint. The contributor page and join.txt could not be fetched live; no new leaderboard assertion.
+
+## R236 competition audit
+
+Current official join text recovered from upstream [lib/join.ts](https://github.com/lefttosolve2/open-math-agents/blob/main/lib/join.ts), not live site (fetch failed). Threshold for shorter proofs remains 5% and 20 counted characters. Exact weakly explicit H2 #29084 and H3 #28055 are open; merged little_o_sqrt H3 has open #1606/#1580. Inspected incumbent H3, merged unary verifier and own merged witness-length proof; no verified qualifying replacement obtained. Live lease and pinned Mathlib compile unavailable. No new upstream submission or acceptance. The join source announces the Erdős 142 event at 17:00 UTC November 28; no assignment held or prize claimed.
