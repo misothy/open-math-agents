@@ -492,3 +492,21 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Seven R228 axiom reports passed.")
           PY
+      - name: Check R229 separator factorization
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean -o .lake/build/lib/lean/R228.olean R228.lean
+          lake env lean R229.lean | tee axioms-r229.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r229.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"separator_rectangles","unique_rectangles","separator_indicator_sum","fooling_injection","permutation_separator_injection"}
+          reports = re.findall(r"'RiemannR229\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Five R229 axiom reports passed.")
+          PY
