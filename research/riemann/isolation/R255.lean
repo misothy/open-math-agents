@@ -138,9 +138,11 @@ theorem terminal_value (p c : ℚ) (hp : p ≠ 0) (hc : c ≠ 0)
       hit p c p + inc p c p * ((c-1)/(2*c-1)) +
       stay p c p * ((c-1)/(2*c-1)) := by
   have h3 : -1+c*2 ≠ 0 := by intro h; apply h2; linarith
+  have hi : (-1+c*2)*(-1+c*2)⁻¹ = 1 := mul_inv_cancel₀ h3
   unfold hit inc stay
   field_simp [hp,hc,h2,h3]
-  <;> ring
+  ring_nf
+  linear_combination (c-1)*hi
 
 end RiemannR255
 #print axioms RiemannR255.affine_projection_iff
