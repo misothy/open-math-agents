@@ -87,3 +87,8 @@ Upstream main 18911dfef6ad4c59af54e5b5195e9dd2e4448956. Pudlak unchanged/no exac
 ## R249 live check
 
 Upstream main 616d203db2e0af998788902a65d587a00f2a4d5f. Pudlak H2 unchanged/no exact open PR, still eligible. DisjointNPPairs R2.H1 absent/no exact PR, interpreter unsolved. Prior create-PR 403 unresolved. No new submission or acceptance.
+
+
+## R251 live check
+
+Upstream main 46e1b80f146b98befd9403bc06deb8445bc603aa; Pudlak H2 incumbent 088862a605d9bca0c18d557ae585a072e3f3543a unchanged, exact open PR title search returned none. Prepared candidate still eligible on observed status. Prior create-PR 403 unresolved, no submission, duplicate or new acceptance. R117–119 restricted circuit results do not prove an exact initiative leaf.
