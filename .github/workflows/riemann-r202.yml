@@ -616,3 +616,20 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Five R233 axiom reports passed.")
           PY
+      - name: Check R234 adaptive sum-check rigidity
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean R234.lean | tee axioms-r234.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r234.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"false_rejection","deviations_le_mass","wrong_rejection","rigidity","perfect_rigidity"}
+          reports = re.findall(r"'RiemannR234\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Five R234 axiom reports passed.")
+          PY
