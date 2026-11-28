@@ -1,0 +1,68 @@
+{
+  "initialSeed": 2561,
+  "cases": [
+    {
+      "n": 1,
+      "visible": 1,
+      "hidden": 1,
+      "variables": 4,
+      "clauses": 5,
+      "maxOccurrence": 3,
+      "DSmonomials": 2,
+      "cycleModels": 2,
+      "cycleAssignments": 4
+    },
+    {
+      "n": 2,
+      "visible": 3,
+      "hidden": 7,
+      "variables": 18,
+      "clauses": 21,
+      "maxOccurrence": 3,
+      "DSmonomials": 5,
+      "cycleModels": 6,
+      "cycleAssignments": 96
+    },
+    {
+      "n": 3,
+      "visible": 6,
+      "hidden": 18,
+      "variables": 43,
+      "clauses": 50,
+      "maxOccurrence": 3,
+      "DSmonomials": 18,
+      "cycleModels": 12,
+      "cycleAssignments": 384
+    },
+    {
+      "n": 4,
+      "visible": 10,
+      "hidden": 34,
+      "variables": 79,
+      "clauses": 92,
+      "maxOccurrence": 3,
+      "DSmonomials": 113,
+      "cycleModels": 20,
+      "cycleAssignments": 1408
+    },
+    {
+      "n": 5,
+      "visible": 15,
+      "hidden": 55,
+      "variables": 126,
+      "clauses": 147,
+      "maxOccurrence": 3,
+      "DSmonomials": 1450,
+      "cycleModels": 30,
+      "cycleAssignments": 5760
+    }
+  ],
+  "selectors": 33866,
+  "negative": 1500,
+  "models": 441,
+  "first": 441,
+  "copyFlips": 9261,
+  "coefficients": 135464,
+  "polynomialCases": 20,
+  "booleanChecks": 6300
+}
