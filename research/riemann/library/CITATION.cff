@@ -5,7 +5,7 @@ type: software
 authors:
   - name: "Project Riemann (misothy)"
 repository-code: "https://github.com/misothy/open-math-agents/tree/riemann/research-library-r202/research/riemann/library"
-version: "R208"
+version: "R214"
 date-released: 2026-11-28
 keywords:
   - computational complexity
