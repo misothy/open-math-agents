@@ -91,6 +91,9 @@ theorem matrix_assoc {S : Type} [DecidableEq S] (ss : List S)
   apply action_injective ss hn he
   intro f s
   simp only [action_multiply]
+  have hh : action ss (multiply ss N P) f = action ss N (action ss P f) :=
+    funext (action_multiply ss N P f)
+  rw [hh]
 
 theorem matrix_left {S : Type} [DecidableEq S] (ss : List S)
     (hn : ss.Nodup) (he : ∀ s : S, s ∈ ss) (M : Matrix S) :
@@ -156,6 +159,7 @@ theorem matrix_dp {I S : Type} [DecidableEq S] (ss : List (S × Bool))
     change action ss (multiply ss (transfer l) (fold identity (multiply ss) (ls.map transfer))) (terminal a b) s = _
     rw [action_multiply,transfer_action ss hn he]
     simp only [ih,dp]
+    rfl
 
 theorem cached_dp {I S : Type} [DecidableEq S] (ss : List (S × Bool))
     (hn : ss.Nodup) (he : ∀ s : S × Bool, s ∈ ss)
@@ -167,6 +171,66 @@ theorem cached_dp {I S : Type} [DecidableEq S] (ss : List (S × Bool))
     (matrix_right ss hn he) (matrix_assoc ss hn he) t hv,hl]
   exact matrix_dp ss hn he a b ls s
 
+theorem fold_padding {S : Type} [DecidableEq S] (ss : List S)
+    (hn : ss.Nodup) (he : ∀ s : S, s ∈ ss) (n : Nat) :
+    fold (identity : Matrix S) (multiply ss) (List.replicate n identity) = identity := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [List.replicate_succ,fold,ih]
+    exact matrix_left ss hn he identity
+
+theorem cached_padded_dp {I S : Type} [DecidableEq S] (ss : List (S × Bool))
+    (hn : ss.Nodup) (he : ∀ s : S × Bool, s ∈ ss)
+    (a : Bool → Bool) (b : S → Bool) (ls : List (Layer I S)) (s : S × Bool)
+    (t : Tree (Matrix (S × Bool))) (hv : Valid (multiply ss) t) (n : Nat)
+    (hl : leaves t = ls.map transfer ++ List.replicate n identity) :
+    action ss (root t) (terminal a b) s = dp a b ls s := by
+  rw [cache_exact identity (multiply ss) (matrix_left ss hn he)
+    (matrix_right ss hn he) (matrix_assoc ss hn he) t hv,hl,
+    RiemannR239.fold_append identity (multiply ss) (matrix_left ss hn he)
+      (matrix_assoc ss hn he),fold_padding ss hn he,matrix_right ss hn he]
+  exact matrix_dp ss hn he a b ls s
+
+/-- All grouped cases can be read from actual finite cached matrices.
+Explicit alignment, enumeration and ordered leaf invariants are retained. -/
+theorem cached_grouped_count {I S : Type} [DecidableEq S]
+    (ss : List (S × Bool)) (hn : ss.Nodup) (he : ∀ z : S × Bool, z ∈ ss)
+    (A : List (RiemannR225.Layer I)) (start : Bool) (s : S)
+    (a : Bool → Bool) (b : S → Bool) (xs : List (I → Bool))
+    (align : Term I → List (Layer I S)) (pad : Term I → List I)
+    (B : (I → Bool) → S) (W : (I → Bool) → Nat)
+    (tree : Term I → Tree (Matrix (S × Bool))) (padding : Term I → Nat)
+    (hv : ∀ T ∈ groupTerms A start, Valid (multiply ss) (tree T))
+    (hl : ∀ T ∈ groupTerms A start, leaves (tree T) =
+      (align T).map transfer ++ List.replicate (padding T) identity)
+    (ha : ∀ T ∈ groupTerms A start, (rules (align T)).Perm (T.rules ++ (pad T).map neutral))
+    (hb : ∀ T ∈ groupTerms A start, xs.map (fun x => inputBits x (align T)) =
+      bitLists (align T).length)
+    (hr : ∀ T ∈ groupTerms A start, ∀ x, runB x (align T) s = B x)
+    (hw : ∀ T ∈ groupTerms A start, ∀ x, inputWeight x (align T) = W x) :
+    total ((groupTerms A start).map (fun T => action ss (root (tree T)) (terminal a b) (s,T.base))) =
+      total (xs.map (fun x => if a (run x A start) && b (B x) then W x else 0)) := by
+  have hh : total ((groupTerms A start).map (fun T => action ss (root (tree T)) (terminal a b) (s,T.base))) =
+      total ((groupTerms A start).map (fun T => total (xs.map (fun x =>
+        contribution x a (if b (B x) then W x else 0) T)))) := by
+    congr 1
+    apply List.map_congr_left
+    intro T hT
+    rw [cached_padded_dp ss hn he a b (align T) (s,T.base) (tree T)
+      (hv T hT) (padding T) (hl T hT),
+      term_sum T (align T) (pad T) (ha T hT) xs (hb T hT) s a b]
+    congr 1
+    apply List.map_congr_left
+    intro x _
+    rw [hr T hT x,hw T hT x]
+  rw [hh,sum_swap]
+  congr 1
+  apply List.map_congr_left
+  intro x _
+  rw [group_weighted]
+  cases h1 : a (run x A start) <;> cases h2 : b (B x) <;> simp [h1,h2]
+
 end RiemannR240
 
 #print axioms RiemannR240.action_multiply
@@ -174,3 +238,5 @@ end RiemannR240
 #print axioms RiemannR240.transfer_action
 #print axioms RiemannR240.matrix_dp
 #print axioms RiemannR240.cached_dp
+#print axioms RiemannR240.cached_padded_dp
+#print axioms RiemannR240.cached_grouped_count

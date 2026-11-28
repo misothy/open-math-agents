@@ -758,10 +758,10 @@ jobs:
           from pathlib import Path
           s = Path("axioms-r240.log").read_text()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          expected = {"action_multiply","matrix_assoc","transfer_action","matrix_dp","cached_dp"}
+          expected = {"action_multiply","matrix_assoc","transfer_action","matrix_dp","cached_dp","cached_padded_dp","cached_grouped_count"}
           reports = re.findall(r"'RiemannR240\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
           assert {name for name, _ in reports} == expected, reports
           for name, axioms in reports:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
-          print("Five R240 axiom reports passed.")
+          print("Seven R240 axiom reports passed.")
           PY
