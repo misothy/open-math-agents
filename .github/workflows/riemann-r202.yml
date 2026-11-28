@@ -746,3 +746,22 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Seven R239 axiom reports passed.")
           PY
+      - name: Check R240 actual finite transfer matrix linkage
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean -o .lake/build/lib/lean/R239.olean R239.lean
+          lake env lean -o .lake/build/lib/lean/R227Joint.olean R227Joint.lean
+          lake env lean R240.lean | tee axioms-r240.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r240.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"action_multiply","matrix_assoc","transfer_action","matrix_dp","cached_dp"}
+          reports = re.findall(r"'RiemannR240\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Five R240 axiom reports passed.")
+          PY
