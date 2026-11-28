@@ -101,7 +101,12 @@ theorem constant_code_iff {X K : Type*} [AddCommGroup K] [DecidableEq K]
           f y i - f x i = (f y i + d) - (f x i + c) + (c-d) := by abel
           _ = c-d := by rw [← h]; abel
     unfold agreement
-    rw [he]
+    have hf : (Finset.univ.filter (fun i : Fin m => f y i - f x i = c-d)) =
+        (Finset.univ.filter (fun i : Fin m => f x i + c = f y i + d)) := by
+      ext i
+      simp only [Finset.mem_filter,Finset.mem_univ,true_and]
+      exact Iff.of_eq (congrFun he i)
+    rw [hf]
     simpa using (Finset.card_filter_add_card_filter_not
       (Finset.univ : Finset (Fin m)) (fun i => f x i + c = f y i + d))
   constructor
@@ -132,7 +137,7 @@ theorem polynomial_agreement {K A : Type*} [Field K]
   calc
     B.card = (B.image alpha).card := (Finset.card_image_of_injective _ hinj).symm
     _ ≤ (p-C v).roots.toFinset.card := Finset.card_le_card hsub
-    _ ≤ (p-C v).roots.card := Multiset.toFinset_card_le
+    _ ≤ (p-C v).roots.card := Multiset.toFinset_card_le _
     _ ≤ (p-C v).natDegree := Polynomial.card_roots' _
     _ ≤ k := hdeg
 
@@ -220,6 +225,119 @@ theorem global_upper {X A K : Type*} [AddCommGroup X]
         exact Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hi).1,(Finset.mem_filter.mp hi).2.2.1⟩
     _ = S.card * L := by simp
 
+theorem neg_self {G : Type*} [AddCommGroup G]
+    (hexp : ∀ z : G, z+z=0) (z : G) : -z=z := by
+  calc
+    -z = -(z+z)+z := by abel
+    _ = z := by rw [hexp z]; simp
+
+/-- The two-input truth set realizes the exact pairwise translated agreement,
+twice, using the same nonzero input shift in both directions. -/
+theorem same_tag_pair_exact {X A K : Type*} [AddCommGroup X]
+    [AddCommGroup A] [AddCommGroup K]
+    (hX : ∀ z : X, z+z=0) (hK : ∀ z : K, z+z=0)
+    (T : Finset A) (f : X → A → K) (x y : X) (hne : x ≠ y) (v : K) :
+    retained ({x,y} : Finset X) T f (y-x) 0 v =
+      2 * agreement T f x y v := by
+  classical
+  have hx : x+(y-x)=y := by abel
+  have hy : y+(y-x)=x := by
+    calc
+      y+(y-x) = y+y+(-x) := by abel
+      _ = x := by rw [hX y,neg_self hX x]; simp
+  have hf1 : localHits ({x,y} : Finset X) T f x (y-x) 0 v =
+      agreement T f x y v := by
+    unfold localHits agreement
+    apply congrArg Finset.card
+    ext i
+    simp only [Finset.mem_filter,hx,add_zero]
+    constructor
+    · rintro ⟨hi,_,_,he⟩
+      exact ⟨hi,by rw [he]; abel⟩
+    · rintro ⟨hi,he⟩
+      refine ⟨hi,by simp,hi,?_⟩
+      calc
+        f y i = f x i + (f y i - f x i) := by abel
+        _ = _ := by rw [he]
+  have hf2 : localHits ({x,y} : Finset X) T f y (y-x) 0 v =
+      agreement T f x y v := by
+    unfold localHits agreement
+    apply congrArg Finset.card
+    ext i
+    simp only [Finset.mem_filter,hy,add_zero]
+    constructor
+    · rintro ⟨hi,_,_,he⟩
+      refine ⟨hi,?_⟩
+      calc
+        f y i - f x i = -(f x i - f y i) := by abel
+        _ = -v := by rw [he]; abel
+        _ = v := neg_self hK v
+    · rintro ⟨hi,he⟩
+      refine ⟨hi,by simp,hi,?_⟩
+      calc
+        f x i = f y i + -(f y i - f x i) := by abel
+        _ = _ := by rw [he,neg_self hK v]
+  unfold retained
+  rw [Finset.sum_insert (by simpa using hne),Finset.sum_singleton,hf1,hf2,two_mul]
+
+/-- Every pair of distinct tags in a singleton fibre supplies a
+nonzero tag shift retaining at least two points. -/
+theorem singleton_exchange {X A K : Type*} [AddCommGroup X]
+    [AddCommGroup A] [AddCommGroup K]
+    (hA : ∀ z : A, z+z=0) (hK : ∀ z : K, z+z=0)
+    (T : Finset A) (f : X → A → K) (x : X) (i j : A)
+    (hi : i ∈ T) (hj : j ∈ T) (hne : i ≠ j) :
+    ∃ a : A, ∃ v : K, a ≠ 0 ∧
+      2 ≤ retained ({x} : Finset X) T f 0 a v := by
+  classical
+  refine ⟨j-i,f x j-f x i,sub_ne_zero.mpr hne.symm,?_⟩
+  have hij : i+(j-i)=j := by abel
+  have hji : j+(j-i)=i := by
+    calc
+      j+(j-i) = j+j+(-i) := by abel
+      _ = i := by rw [hA j,neg_self hA i]; simp
+  have hsub : ({i,j} : Finset A) ⊆ T.filter (fun b =>
+      x+0 ∈ ({x} : Finset X) ∧ b+(j-i) ∈ T ∧
+        f (x+0) (b+(j-i)) = f x b+(f x j-f x i)) := by
+    intro b hb
+    rcases Finset.mem_insert.mp hb with rfl | hb
+    · refine Finset.mem_filter.mpr ⟨hi,by simp,by simpa only [hij] using hj,?_⟩
+      rw [add_zero,hij]
+      abel
+    · have he : b=j := Finset.mem_singleton.mp hb
+      subst b
+      refine Finset.mem_filter.mpr ⟨hj,by simp,by simpa only [hji] using hi,?_⟩
+      rw [add_zero,hji]
+      calc
+        f x i = f x j + -(f x j-f x i) := by abel
+        _ = _ := by rw [neg_self hK (f x j-f x i)]
+  have hc : ({i,j} : Finset A).card = 2 := by simp [hne]
+  have h := Finset.card_le_card hsub
+  rw [hc] at h
+  simpa [retained,localHits] using h
+
+/-- Exact reduction of the universal common-tag overlap budget to
+the constant-word coding budget, for Sidon tags and L >= 2. -/
+theorem global_iff_code {X A K : Type*} [AddCommGroup X]
+    [AddCommGroup A] [AddCommGroup K]
+    (hX : ∀ z : X, z+z=0) (hK : ∀ z : K, z+z=0)
+    (T : Finset A) (f : X → A → K) (L : Nat) (hL : 2 ≤ L)
+    (htag : ∀ a : A, a ≠ 0 → (T.filter (fun i => i+a ∈ T)).card ≤ 2) :
+    (∀ (S : Finset X) (u : X) (a : A) (v : K),
+      u ≠ 0 ∨ a ≠ 0 ∨ v ≠ 0 → retained S T f u a v ≤ S.card*L) ↔
+    (∀ x y : X, x ≠ y → ∀ v : K, agreement T f x y v ≤ L) := by
+  classical
+  constructor
+  · intro h x y hn v
+    have hu : y-x ≠ 0 := sub_ne_zero.mpr hn.symm
+    have hh := h ({x,y} : Finset X) (y-x) 0 v (Or.inl hu)
+    rw [same_tag_pair_exact hX hK T f x y hn v] at hh
+    have hc : ({x,y} : Finset X).card = 2 := by simp [hn]
+    rw [hc] at hh
+    omega
+  · intro h S u a v hn
+    exact global_upper S T f L (fun a ha => (htag a ha).trans hL) h u a v hn
+
 end RiemannR242
 
 #print axioms RiemannR242.normalized_eq_iff
@@ -228,3 +346,8 @@ end RiemannR242
 #print axioms RiemannR242.polynomial_agreement
 #print axioms RiemannR242.evaluation_code_bound
 #print axioms RiemannR242.global_upper
+
+#print axioms RiemannR242.neg_self
+#print axioms RiemannR242.same_tag_pair_exact
+#print axioms RiemannR242.singleton_exchange
+#print axioms RiemannR242.global_iff_code

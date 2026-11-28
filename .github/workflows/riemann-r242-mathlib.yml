@@ -66,10 +66,10 @@ jobs:
           from pathlib import Path
           s = Path("/tmp/r242.log").read_text()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          expected = {"normalized_eq_iff","relative_collision","constant_code_iff","polynomial_agreement","evaluation_code_bound","global_upper"}
+          expected = {"normalized_eq_iff","relative_collision","constant_code_iff","polynomial_agreement","evaluation_code_bound","global_upper","neg_self","same_tag_pair_exact","singleton_exchange","global_iff_code"}
           reports = re.findall(r"'RiemannR242\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
           assert {name for name, _ in reports} == expected, reports
           for name, axioms in reports:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
-          print("Six R242 finite-field and coding axiom reports passed.")
+          print("Ten R242 finite-field and coding axiom reports passed.")
           PY
