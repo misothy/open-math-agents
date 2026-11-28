@@ -1,4 +1,4 @@
-# Project Riemann — Publication priority checklist (R217)
+# Project Riemann — Publication priority checklist (R218)
 
 Each item must pass statement audit, independent mathematical proof, literature comparison, reproducibility, kernel verification of the full main theorem where feasible, and external review before claiming established novelty. Known results remain useful as formalizations, not original discoveries. Publishing a dated research note is not peer review.
 
@@ -6,7 +6,7 @@ Each item must pass statement audit, independent mathematical proof, literature 
 |---|---|---|---|---|
 | P01 | Exact soundness–rigidity frontier for biased degree-one sum-check | R196–200, R206–207 | Written frontier proof and finite audit; arithmetic formalization underway | Full finite-field/transcript proof; independent prior-work review |
 | P02 | Original R68–69 mixed-width counting, monotone segment compilation and tuple oracle bound; R208 extension separate | R45–46, R68–69, R208 | Last-reset partition kernel-verified; original full algorithm/complexity proof outstanding | Formalize original R68–69 statements and check exact literature first; extension optional |
-| P03 | Original SAT rigidification plus exact proof-complexity preservation; compact transform and orbit capacity separate | R50–51, R203–205 | Semantic criterion, compact construction, original R50/R51 joint resolution and Boolean-ring PC budgets verified | Link R203 semantics to R216/217 clauses; finite count and treewidth; external review |
+| P03 | Original SAT rigidification plus exact proof-complexity preservation; compact transform and orbit capacity separate | R50–51, R203–205 | Unified original CNF semantics, exact finite enumeration and resolution/Boolean-ring PC budgets verified | Formalize treewidth and encoding size; independent novelty review |
 | P04 | Explicit linear-circuit separations and label completion | R117–119 | Historical derivations | Recheck upper/lower bounds and known cancellation-free constructions |
 | P05 | Faithful algebra embedding and shared-DAG normalization | R193–194 | Partial candidate | Restore exact statements and verify dimension versus representation claims |
 | P06 | Certified unit-core selection, including one-step RUP; XOR cores separate | R41–55, R213–214 | Original and strengthened exact reductions, certificates, UNSAT promise, budget and width-two boundary kernel-verified | Formalize complexity transfer; independent novelty review |
@@ -62,3 +62,7 @@ See [R211](R211.md) for restored historical candidates, explicit external prior-
 ## R217 update
 
 [R217](R217.md) completes the Boolean-ring PC degree theorem and the [direct CNF bridge](R217Bridge.lean) for the original R50 clauses. 118 cumulative audited declarations; no forbidden axioms. The finite count, semantic Point linkage, treewidth and external novelty review remain outstanding. Official PR #16914 checker was still queued at the last check.
+
+## R218 update
+
+[R218](R218.md) consolidates the original R50–51 theorem. [Lean source](R218.lean) connects actual CNF semantics, exact three-tag enumeration, stabilizer dichotomy and both proof-budget regions. All ten new reports and 118 prior reports passed; 128 cumulative audited declarations. Treewidth, finite encoding size and external novelty review remain outstanding. SAT promise permits empty solution sets; no claim of semantically rigid UNSAT instances.
