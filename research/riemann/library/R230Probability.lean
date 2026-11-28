@@ -22,20 +22,12 @@ def pivot : (shape : List Nat) → Tensor shape → Fin 3
   | [], c => c
   | _::ks, c => pivot ks c.1
 
-def rest : (k : Nat) → (ks : List Nat) → (Fin k → Tensor ks) →
-    (Fin k → Fin 3) → Table ks → Fin 3
-  | k, ks, c, e, t =>
-    residue (total ((List.finRange k).map (fun i => (e i).val *
-      (eval ks (c i) t).val)))
-where
-  eval : (shape : List Nat) → Tensor shape → Table shape → Fin 3
-    | [], c, _ => c
-    | k::ks, c, w =>
-      residue ((eval ks c.1 w.2).val * w.1.1.val +
-        (residue (total ((List.finRange k).map (fun i => (w.1.2 i).val *
-          (eval ks (c.2 i) w.2).val)))).val)
-
-abbrev eval := rest.eval
+def eval : (shape : List Nat) → Tensor shape → Table shape → Fin 3
+  | [], c, _ => c
+  | k::ks, c, w =>
+    residue ((eval ks c.1 w.2).val * w.1.1.val +
+      (residue (total ((List.finRange k).map (fun i => (w.1.2 i).val *
+        (eval ks (c.2 i) w.2).val)))).val)
 
 def values : List (Fin 3) := [0,1,2]
 
