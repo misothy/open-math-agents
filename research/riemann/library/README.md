@@ -66,3 +66,7 @@ R50: 278 truth sets. R55: 441 cover instances, 3,354 subset checks, 8 gadget ass
 ## R219 structural completion
 
 [Exact primal treewidth and verified finite decomposition](R219.md) · [Lean source](R219.lean) · [successful kernel audit](https://github.com/misothy/open-math-agents/actions/runs/46128403668). The upper bound and emitted counts are kernel-verified; equality's lower bound is written. Official PRs are now at [#16914](https://github.com/lefttosolve2/open-math-agents/pull/16914) and [#16449](https://github.com/lefttosolve2/open-math-agents/pull/16449). The initial shorter-proof check failed compilation; a corrected shorter proof has been pushed, not yet accepted.
+
+## R220: first accepted upstream proof and R69 restoration
+
+[Official contribution register](OFFICIAL_CONTRIBUTIONS.md) — [PR #16914 merged](https://github.com/lefttosolve2/open-math-agents/pull/16914) after the actual official kernel checker accepted the corrected 785-character proof. [R220 research note](R220.md) · [Lean source](R220.lean) · [original R69 manuscript](archive/R069-original.md). Six new audited declarations; 141 cumulative. Full weighted algorithm and complexity bound remain written proofs.
