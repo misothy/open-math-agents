@@ -83,7 +83,7 @@ theorem local_projection {V : Type} (rho : V → Option Bool)
   cases hv : rho v with
   | none =>
     right; right
-    refine ⟨hv,?_,?_⟩
+    refine ⟨rfl,?_,?_⟩
     · intro l hl ht
       by_cases he : l = (v,b)
       · subst l; rw [hv] at ht; contradiction
@@ -254,6 +254,52 @@ theorem misothy_retractable_resolution_iff {V : Type}
     · exact Or.inl ⟨Or.inl hf,hw⟩
     · exact Or.inr he
 
+-- The original R50 clauses, not the later split-fibre variant.
+inductive R50Var (I : Type) where
+  | original : I → R50Var I
+  | a : R50Var I
+  | b : R50Var I
+  | z : I → R50Var I
+
+def positive {V : Type} (v : V) : Lit V := (v,true)
+def negative {V : Type} (v : V) : Lit V := (v,false)
+
+def binary {V : Type} (a b : Lit V) : Clause V :=
+  fun l => l = a ∨ l = b
+
+def ternary {V : Type} (a b c : Lit V) : Clause V :=
+  fun l => l = a ∨ l = b ∨ l = c
+
+inductive R50Extra (I : Type) : Formula (R50Var I) where
+  | flags : R50Extra I (binary (negative .a) (negative .b))
+  | gateLeft (i : I) : R50Extra I (binary (negative (.z i)) (positive .b))
+  | gateRight (i : I) : R50Extra I (binary (negative (.z i)) (positive (.original i)))
+  | gateForward (i : I) :
+      R50Extra I (ternary (positive (.z i)) (negative .b) (negative (.original i)))
+
+def zeroAux {I : Type} : R50Var I → Option Bool
+  | .original _ => none
+  | _ => some false
+
+theorem r50_extra_satisfied {I : Type} (c : Clause (R50Var I))
+    (h : R50Extra I c) : ¬ Survives zeroAux c := by
+  intro hs
+  cases h with
+  | flags => exact hs (negative .a) (Or.inl rfl) rfl
+  | gateLeft i => exact hs (negative (.z i)) (Or.inl rfl) rfl
+  | gateRight i => exact hs (negative (.z i)) (Or.inl rfl) rfl
+  | gateForward i => exact hs (negative .b) (Or.inr (Or.inl rfl)) rfl
+
+/-- R51.C, resolution part: original R50 has the same feasible
+joint inference-count and clause-width budgets as the original CNF,
+embedded in the larger variable type. -/
+theorem misothy_r50_resolution_iff {I : Type}
+    (G : Formula (R50Var I)) (w n : Nat)
+    (hfree : ∀ c, G c → ∀ l, c l → zeroAux l.1 = none) :
+    Refutes (fun c => G c ∨ R50Extra I c) w n ↔ Refutes G w n :=
+  misothy_retractable_resolution_iff zeroAux G (R50Extra I) w n
+    hfree r50_extra_satisfied
+
 end RiemannR216
 
 #print axioms RiemannR216.local_projection
@@ -261,3 +307,6 @@ end RiemannR216
 #print axioms RiemannR216.project_trace
 #print axioms RiemannR216.restriction_refutation
 #print axioms RiemannR216.misothy_retractable_resolution_iff
+
+#print axioms RiemannR216.r50_extra_satisfied
+#print axioms RiemannR216.misothy_r50_resolution_iff
