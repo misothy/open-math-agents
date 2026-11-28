@@ -1,4 +1,4 @@
-# Project Riemann — Publication priority checklist (R211)
+# Project Riemann — Publication priority checklist (R214)
 
 Each item must pass statement audit, independent mathematical proof, literature comparison, reproducibility, kernel verification of the full main theorem where feasible, and external review before claiming established novelty. Known results remain useful as formalizations, not original discoveries. Publishing a dated research note is not peer review.
 
@@ -9,7 +9,7 @@ Each item must pass statement audit, independent mathematical proof, literature 
 | P03 | Original SAT rigidification plus exact proof-complexity preservation; compact transform and orbit capacity separate | R50–51, R203–205 | Central criterion and compact construction verified; capacity formula written | Formalize R51 length/width/degree preservation and R50–51 combination first; then capacity |
 | P04 | Explicit linear-circuit separations and label completion | R117–119 | Historical derivations | Recheck upper/lower bounds and known cancellation-free constructions |
 | P05 | Faithful algebra embedding and shared-DAG normalization | R193–194 | Partial candidate | Restore exact statements and verify dimension versus representation claims |
-| P06 | Optimal certified lemma selection and XOR cores | R41–55 | Local identities verified | Complete exact three-step certified unit-selection reduction and compare that exact restricted problem |
+| P06 | Certified unit-core selection, including one-step RUP; XOR cores separate | R41–55, R213–214 | Original and strengthened exact reductions, certificates, UNSAT promise and budget kernel-verified | Formalize complexity transfer and width-two boundary; independent novelty review |
 | P07 | Gap-MCSP and meta-complexity | R187–190 | Historical derivations | Audit promise and representation assumptions |
 | P08 | Succinct hitting sets and modular counting | R176–185 | Conditional claims | Audit padding and quantifiers; no unconditional hardness claim |
 | P09 | Algebraic proof complexity and IPS | R121–145 | Historical derivations | Check transfer assumptions and known literature |
@@ -50,3 +50,7 @@ See [R210 audit and exact H2 construction](R210.md). P02 original R68–69 remai
 ## R211 historical audit correction
 
 See [R211](R211.md) for restored historical candidates, explicit external prior-art distinctions, and the verified H2 coverage interface. A low historical P-vs-NP checkpoint score is not a novelty verdict. Separate original result, algorithmic novelty, and formalization utility. R119's bare existential circuit-size upper bound has stronger external prior art; its constructive and depth claims are separately reviewable. R50–51, R55, R69, R158, R184 and R194 are retained as exact-statement candidates, not claimed novel. Do not remove any original theorem solely because it was derived in an earlier project round.
+
+## R213–214 publication and official competition
+
+[Original R55 and new RUP-core theorem](R213-R214.md): both reductions are kernel-verified; 94 cumulative audited declarations, with no forbidden axioms. The full complexity-class transfer and width-two proof are written, not yet kernel-formalized. The historical R55 text is preserved in archive/R055-original.md. [Upstream shortest-proof PR #16914](https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/16914) is submitted under the official shorter-proof rule; one modified file, 14.42% reduction, [checker run](https://github.com/GuillaumeBAUD-coder/open-math-agents/actions/runs/46093024089) pending. This is separate from original novelty. H2 Ramsey and H3 already have upstream submissions; H2 passed the official checker pending human review; no duplicate submitted. Log-rank statement also pending upstream. Continue exact target checks, no promotional or unrelated PRs.
