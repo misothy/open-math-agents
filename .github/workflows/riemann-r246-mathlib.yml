@@ -66,10 +66,10 @@ jobs:
           from pathlib import Path
           s = Path("/tmp/r246.log").read_text()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          expected = {"restrict_surjective","assignment_count","transition_count","reachable_exact","state_count","path_trim","interp_correct","onehot_delta","internal_exact","cost_bound","no_regression","exact_binary_cost","remaining_disjoint"}
+          expected = {"restrict_surjective","assignment_count","transition_count","reachable_exact","state_count","path_trim","interp_correct","onehot_delta","internal_exact","cost_bound","no_regression","exact_binary_cost","remaining_disjoint","weighted_powerset","all_context_count","mixed_bound"}
           reports = re.findall(r"'RiemannR246\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
           assert {name for name, _ in reports} == expected, reports
           for name, axioms in reports:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
-          print("Thirteen R246 factored normalization axiom reports passed.")
+          print("Sixteen R246 factored normalization axiom reports passed.")
           PY

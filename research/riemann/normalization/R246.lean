@@ -108,7 +108,8 @@ theorem state_count [Fintype D] (ds : Finset (Finset I)) :
   classical
   rw [Fintype.card_sigma]
   simp only [assignment_count]
-  exact Finset.sum_attach ds _
+  exact (Finset.sum_subtype ds (fun x => Iff.rfl)
+    (fun A => (Fintype.card D)^A.card)).symm
 
 /-- Trimming can commute through one edge when child support is nested. -/
 theorem path_trim (A V U O : Finset I) (h : U ⊆ V) :
@@ -235,6 +236,41 @@ theorem remaining_disjoint (U V A : Finset I) (h : U ∩ V ⊆ A) :
   exact (Finset.mem_sdiff.mp hi).2 (h (Finset.mem_inter.mpr
     ⟨(Finset.mem_sdiff.mp hi).1,(Finset.mem_sdiff.mp hj).1⟩))
 
+/-- All partial contexts on a fixed support: for each block choose
+unassigned or one of q values. Exact weighted powerset cardinality. -/
+theorem weighted_powerset (s : Finset I) (q : ℕ) :
+    (∑ A ∈ s.powerset, q^A.card) = (q+1)^s.card := by
+  simpa only [Finset.prod_const] using
+    (Finset.prod_add_one (f:=fun _ : I => q) s).symm
+
+theorem all_context_count [Fintype D] (s : Finset I) :
+    Fintype.card (Σ A : {A // A ∈ s.powerset}, Assignment A.1 D) =
+      (Fintype.card D+1)^s.card := by
+  rw [state_count,weighted_powerset]
+
+/-- Unequal block cardinalities: the cost includes each terminal product
+and the q multiplications and q-1 additions at each internal node. -/
+def mixedLeaves : List ℕ → ℕ
+  | [] => 1
+  | q::qs => q*mixedLeaves qs
+
+def mixedCost : List ℕ → ℕ
+  | [] => 1
+  | q::qs => 2*q-1+q*mixedCost qs
+
+theorem mixed_bound (qs : List ℕ) (h : ∀ q ∈ qs, 2≤q) :
+    mixedCost qs+3 ≤ 4*mixedLeaves qs := by
+  induction qs with
+  | nil => decide
+  | cons q qs ih =>
+    have hq := h q (by simp)
+    have hh := ih (fun a ha => h a (by simp [ha]))
+    change (2*q-1+q*mixedCost qs)+3 ≤ 4*(q*mixedLeaves qs)
+    calc
+      _ ≤ q*(mixedCost qs+3) := by rw [Nat.mul_add]; omega
+      _ ≤ q*(4*mixedLeaves qs) := Nat.mul_le_mul_left q hh
+      _ = _ := by ring
+
 end RiemannR246
 
 #print axioms RiemannR246.restrict_surjective
@@ -250,3 +286,7 @@ end RiemannR246
 #print axioms RiemannR246.no_regression
 #print axioms RiemannR246.exact_binary_cost
 #print axioms RiemannR246.remaining_disjoint
+
+#print axioms RiemannR246.weighted_powerset
+#print axioms RiemannR246.all_context_count
+#print axioms RiemannR246.mixed_bound
