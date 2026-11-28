@@ -70,10 +70,10 @@ jobs:
           from pathlib import Path
           s = Path("/tmp/r256.log").read_text()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          expected = {"sat_append","sat_lift","satCNF_lift","sat_flatMap","pair_clause_iff","imp_clause_iff","prefix_iff","first_unit_iff","contradictory_units","paired_weight","visible_factor","paired_unit_projection","scaled_unit_projection","and_gate","or_gate","not_gate","copy_gate"}
+          expected = {"sat_append","sat_lift","satCNF_lift","sat_flatMap","pair_clause_iff","imp_clause_iff","prefix_iff","first_unit_iff","contradictory_units","paired_weight","visible_factor","paired_unit_projection","scaled_unit_projection","and_gate","or_gate","not_gate","copy_gate","sat_nil","sat_cons","satCNF_nil","satCNF_cons","link_iff","path_true","path_hit_end","path_sat_of_equal","signed_cycle_iff"}
           reports = re.findall(r"'RiemannR256\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
           assert {name for name, _ in reports} == expected, reports
           for name, axioms in reports:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
-          print("Seventeen R256 actual CNF projection axiom reports passed.")
+          print("Twenty-six R256 actual CNF projection axiom reports passed.")
           PY
