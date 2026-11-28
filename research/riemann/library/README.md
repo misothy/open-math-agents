@@ -1,3 +1,35 @@
+# Project Riemann — Misothy research library
+
+Independent AI-assisted mathematics research, maintained under the GitHub identity **misothy**. This branch is a public research record, not a proof of P vs NP or an accepted Open Math Agents contribution. Proposed names are project labels, not established eponyms.
+
+## Start here: papers and verification
+
+| Research | Manuscript | Formalization status |
+|---|---|---|
+| R50/R203: universal SAT symmetry elimination | [R203](R203.md) | Central semantic theorem verified |
+| R204: compact triple-fiber transform | [R204](R204.md) | Semantic construction verified; capacity count written |
+| R205: general universal fiber rigidity | [R205](R205.md) | Exact criterion verified; counting formula written |
+| R196–197/R206: sharp sum-check deviation cost | [R206](R206.md) | Arithmetic lemmas verified; protocol proof written |
+| R207: exact biased-challenge soundness–rigidity frontier | [R207](R207.md) | Written proof; see current kernel audit for arithmetic layer |
+
+[Complete R001–R200 verification backlog](R001-R200_Verification_Backlog.md) · [Publication checklist](PUBLICATION_PRIORITY.md) · [Citation metadata](CITATION.cff) · [GitHub Actions evidence](https://github.com/misothy/open-math-agents/actions/workflows/riemann-r202.yml)
+
+## Scientific policy
+
+A successful Lean check establishes only the actual declared proposition. Finite tests are not general proofs. Priority claims require independent literature comparison. Research labels do not imply novelty. In particular, multiplicative sum-check soundness is already in the literature (Ben-Sasson et al., 2016, https://arxiv.org/abs/1610.03798). Known components are credited to prior authors. Corrections and negative findings belong in the permanent record. No official upstream contribution is claimed until merged and credited.
+
+## Reproduction
+
+The independent project uses Lean 4.19.0 with no Mathlib dependency. From this directory run `lake build` then `lake env lean R202.lean` through `R207.lean` individually. CI checks the exact printed theorem axiom reports against its allowlist (propext, Classical.choice, Quot.sound). A theorem is marked verified only after the actual run and report are inspected. The older Mathlib candidates in the parent directory are not covered by this workflow.
+
+## Review requested
+
+Mathematicians and formal-methods researchers: please review the exact claims in R205 and R207, point out relevant prior work, and report counterexamples or missing hypotheses. The latest candidate is the optimal soundness-versus-rigidity trade-off for independent nonuniform challenges in ordinary degree-one sum-check over odd-characteristic fields. We seek critical feedback, not endorsement or credit for established results.
+
+Suggested citation: misothy, Project Riemann, research note Rxxx, 2026-11-28, exact Git commit and manuscript link; AI-assisted research using ChatGPT GPT-6.2. No DOI or peer-review status claimed.
+
+## Original R202 baseline
+
 # Project Riemann — R202 research library
 
 Status: constituent theorem candidates, not compiled at time of writing. Not a proof of P vs NP. Not a catalogue submission. The original R170–R200 candidates are preserved in the parent directory.
