@@ -210,3 +210,20 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Seven R214 axiom reports passed.")
           PY
+      - name: Check R215 exact width-two RUP boundary
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean R215.lean | tee axioms-r215.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r215.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"flip_flip","path_trans","edge_reverse","path_reverse","up_iff_reach","add_derived_unit","misothy_rup_width_two_boundary"}
+          reports = re.findall(r"'RiemannR215\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Seven R215 axiom reports passed.")
+          PY
