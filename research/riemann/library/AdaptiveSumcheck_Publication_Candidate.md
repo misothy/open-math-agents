@@ -68,9 +68,9 @@ Pinned formal-conjectures revision 9097e2f90e66d2f6244209cb1c07f7120d17ec53, Mat
 | Attaining real schedule; local and full transcript stability; endpoint upper bound | ../stability/R247.lean: canonical_actual, local_tv, local_unique, global_tv, coeff_closed, endpoint_node, endpoint_global | 46176070703 (19 reports) |
 | Ordinary coefficients and actual Boolean suffix sums; two-way game translation | ../actual-protocol/R248.lean: honest_eval, legal_transition, risk_translation, deviation_translation, decode_encode, actual_exact, actual_rigidity | 46176425290 (16 reports) |
 | Exact stopping support minimum and finite mixtures | ../frontier/R248Frontier.lean: dual_exact, mixture_lower | 46176425236 (6 reports) |
-| First-hit equality mass, gap, endpoint line | ../coverage/R249.lean | [46176907276](https://github.com/misothy/open-math-agents/actions/runs/46176907276), 11 intended; first attempt 9 clean, corrected run pending |
+| First-hit equality mass, gap, endpoint line | ../coverage/R249.lean | [46176907276](https://github.com/misothy/open-math-agents/actions/runs/46176907276), 11 reports; corrected run completed success |
 
-The union of the four completed workflows for this research family is 66 reports. Earlier historical rational certificates are additional, not counted here. The exact sharpness witnesses, polynomial representation equivalence to Mathlib MvPolynomial, arbitrary private randomness reduction (mathematical unrolling), LP/hull dual equality, slope merge/bit complexity, continuum degeneracy and full finite probability transcript interpretation are written proof arguments, not all covered by those named declarations. This scope distinction is deliberate.
+The union of the five completed workflows for this research family is 77 reports. Earlier historical rational certificates are additional, not counted here. The exact sharpness witnesses, polynomial representation equivalence to Mathlib MvPolynomial, arbitrary private randomness reduction (mathematical unrolling), LP/hull dual equality, slope merge/bit complexity, continuum degeneracy and full finite probability transcript interpretation are written proof arguments, not all covered by those named declarations. This scope distinction is deliberate.
 
 Reproduce with Python 3 (standard library only), from the research library directory:
     python audits/R248/audit.py
