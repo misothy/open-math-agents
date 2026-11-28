@@ -803,3 +803,21 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Seven R241 axiom reports passed.")
           PY
+
+      - name: Check R250 monotone network and certified unit selection
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean R250.lean | tee axioms-r250.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r250.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"known_consistent","forward","safe","circuit_conflict_iff","candidate_rup","candidate_resolution","budget_iff"}
+          reports = re.findall(r"'RiemannR250\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Seven R250 axiom reports passed.")
+          PY
