@@ -1,4 +1,4 @@
-# Project Riemann — Publication priority checklist (R240)
+# Project Riemann — Publication priority checklist (R241)
 
 Each item must pass statement audit, independent mathematical proof, literature comparison, reproducibility, kernel verification of the full main theorem where feasible, and external review before claiming established novelty. Known results remain useful as formalizations, not original discoveries. Publishing a dated research note is not peer review.
 
@@ -158,3 +158,7 @@ See [R211](R211.md) for restored historical candidates, explicit external prior-
 ## R240 update
 
 [R240](R240.md) verifies actual natural-weight matrix multiplication, its action and associative product, padded cache recurrence, grouped joint sum under explicit alignment/enumeration/leaf hypotheses, and exact balanced leaf replacement and cost. Twelve new reports passed (281 cumulative). Independent audit: 1400 algebra checks, 4892 vector comparisons, 4542 actual updates. No new mathematical complexity claim; full constructive alignment and circuit emission remain outstanding. New optimal proof-system shorter candidate 376 vs 402 characters, official length and lint passed, pinned kernel verdict pending. Erdős142 prepared proof remains blocked by upstream PR permission. Next prioritize R50–51 consolidated rigidity transformation while tracking outstanding R68–69 linkage and competition verdicts.
+
+## R241 update
+
+[R241](R241.md) closes compact selector CNF semantics plus resolution and Boolean-ring PC budget preservation (7 new audited declarations; 288 cumulative). Written treewidth sandwich and exact minimax approximate XOR rigidity in fixed common-tag projected class, with retraction-preserving CNF compiler. Independent checks in audits/R241, including 67643 overlap checks and 768 PC feasibility comparisons. Full minimax/graph/compiler mechanization and external priority confirmation outstanding. Pudlak 376/402 candidate passed official pinned preflight; one-file branch prepared, submission permission unresolved. Prioritize finishing these proofs, recovering R6–10 and exact live initiative targets.

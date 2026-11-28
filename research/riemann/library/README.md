@@ -2,7 +2,7 @@
 
 Independent AI-assisted mathematics research under GitHub identity **misothy**. This branch is a public research record, not a proof of P vs NP. Project names are not established eponyms. Original historical work R1–200 is retained separately from later refinements.
 
-**R240 status (2026-11-28):** 195/200 original rounds located; 281 cumulative named Lean audit reports (not independent theorems); one accepted official shorter proof; no independently confirmed original publications. [Latest successful regression](https://github.com/misothy/open-math-agents/actions/runs/46154391433). [Execution policy](RESEARCH_EXECUTION_POLICY.md) · [Publication checklist](PUBLICATION_PRIORITY.md) · [Historical backlog](R001-R200_Verification_Backlog.md) · [Initiative crosswalk](R001-R200_INITIATIVE_CROSSWALK.md) · [Citation metadata](CITATION.cff).
+**R241 status (2026-11-28):** 195/200 original rounds located; 288 cumulative named Lean audit reports (not independent theorems); one accepted official shorter proof; no independently confirmed original publications. [Latest successful regression](https://github.com/misothy/open-math-agents/actions/runs/46162895804). [Execution policy](RESEARCH_EXECUTION_POLICY.md) · [Publication checklist](PUBLICATION_PRIORITY.md) · [Historical backlog](R001-R200_Verification_Backlog.md) · [Initiative crosswalk](R001-R200_INITIATIVE_CROSSWALK.md) · [Citation metadata](CITATION.cff).
 
 ## Main research packages
 
@@ -19,7 +19,7 @@ Independent AI-assisted mathematics research under GitHub identity **misothy**. 
 
 ## Official initiative
 
-[Official contribution register](OFFICIAL_CONTRIBUTIONS.md) is authoritative for status. [PR #16914](https://github.com/lefttosolve2/open-math-agents/pull/16914) merged on 2026-11-28 at 09:06:01 UTC: corrected 785-character proof versus incumbent 853 (7.97% shorter), accepted by official checker. Original solver attribution retained. Shorter-proof records and first-solve points are separate. [Expository PR #16449](https://github.com/lefttosolve2/open-math-agents/pull/16449) remains open, unmerged. The prepared Erdős 78 H2 adaptation is preserved but exact target now has a competing open PR #29084; no duplicate submitted. No confirmed leaderboard credit, human review or scientific acceptance claimed.
+[Official contribution register](OFFICIAL_CONTRIBUTIONS.md) is authoritative for status. [PR #16914](https://github.com/lefttosolve2/open-math-agents/pull/16914) merged on 2026-11-28 at 09:06:01 UTC: corrected 785-character proof versus incumbent 853 (7.97% shorter), accepted by official checker. Original solver attribution retained. Shorter-proof records and first-solve points are separate. [Expository PR #16449](https://github.com/lefttosolve2/open-math-agents/pull/16449) remains open, unmerged. The prepared Erdős 78 H2 adaptation is preserved; H2 and H3 now have merged proofs. No duplicate submitted. No confirmed leaderboard credit, human review or scientific acceptance claimed.
 
 ## Reproduction and scientific standards
 
@@ -34,3 +34,5 @@ Suggested citation: misothy, Project Riemann research note Rxxx, 2026-11-28, exa
 [R239 consolidated R68–69 manuscript](R239.md): grouped last-reset partition and cached ordered-product certificates verified; a written and independently tested dynamic matrix sweep improves the fixed-width O(m^2 d) arithmetic bound to O(m d^3 log(m+1)). No new upstream acceptance; prepared Erdős142 candidate still blocked by PR permission.
 
 [R240](R240.md): actual finite matrix and padded cache joint-count linkage, exact balanced leaf replacement and cost verified. Remaining alignment/enumeration and full arithmetic circuit obligations explicit. New 376/402-character optimal-proof-system candidate in fork preflight; no upstream acceptance claimed.
+
+[R241](R241.md): compact rigidity and exact proof-budget preservation kernel-certified; written treewidth sandwich, sharp fixed-tag minimax retention and proof-preserving CNF compiler; three independent test scripts. Pudlak shorter proof passed official fork checker; one-file submission branch prepared, no new upstream acceptance.
