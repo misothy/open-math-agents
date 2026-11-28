@@ -124,3 +124,20 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Four R207 axiom reports passed.")
           PY
+      - name: Check R208 last-reset partition
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          lake env lean R208.lean | tee axioms-r208.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r208.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"reset_constant","perm_action","run_append","all_perm_suffix","last_reset_output","last_reset_exists","no_reset_position","last_reset_position","last_reset_position_unique","no_reset_disjoint"}
+          reports = re.findall(r"'RiemannR208\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Ten R208 axiom reports passed.")
+          PY
