@@ -55,8 +55,8 @@ theorem run_clause {I O : Type} (x : Sum I O → Bool) (ls : List (Lit O))
       cases s with
       | dead => rfl
       | live b =>
-        change (if (b || (x (.inr l.1) == l.2)) || clauseSat x (l'::ls') then .live false else .dead) =
-          (if b || ((x (.inr l.1) == l.2) || clauseSat x (l'::ls')) then .live false else .dead)
+        change (if (b || (x (Sum.inr l.1) == l.2)) || clauseSat x (l'::ls') then State.live false else State.dead) =
+          (if b || ((x (Sum.inr l.1) == l.2) || clauseSat x (l'::ls')) then State.live false else State.dead)
         cases b <;> rfl
 
 def formulaCode {I O : Type} (F : List (List (Lit O))) :
