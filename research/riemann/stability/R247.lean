@@ -199,11 +199,10 @@ theorem local_tv {K : ℝ} (hK : 0 ≤ K) {m : ℕ}
   have hmid : μ 0 ≤ star K m 0 := by
     have hh := scaled_midpoint hK μ child hv hr
     change μ 0*U ≤ U-K at hh
-    rw [star,if_pos rfl]
-    change μ 0 ≤ 1-K/U
-    have hdiv := (le_div_iff₀ hp).2 hh
+    have hdiv : μ (0:F) ≤ (U-K)/U := (le_div_iff₀ hp).2 hh
     have he : (U-K)/U=1-K/U := by rw [sub_div,div_self hp.ne']
-    rwa [he] at hdiv
+    rw [he] at hdiv
+    simpa [star,U] using hdiv
   have hpoint : ∀ r : F, r ≠ 0 → U*max (μ r-star K m r) 0 ≤ e+μ r*deficit K (child r) := by
     intro r hne
     have hw := weight_le_peak (fun r => μ r*score (child r)) r hne
@@ -221,8 +220,16 @@ theorem local_tv {K : ℝ} (hK : 0 ≤ K) {m : ℕ}
       linarith
   change U*tv μ (star K m) ≤ cSize (F:=F)*e+∑ r, μ r*deficit K (child r)
   unfold tv
-  rw [← Finset.sum_erase_add _ _ (Finset.mem_univ (0:F)),
-    max_eq_right (sub_nonpos.mpr hmid),add_zero,Finset.mul_sum]
+  have hz : max (μ (0:F)-star K m (0:F)) (0:ℝ)=0 :=
+    max_eq_right (sub_nonpos.mpr hmid)
+  have hsum : (∑ r : F, max (μ r-star K m r) (0:ℝ)) =
+      ∑ r ∈ Finset.univ.erase (0:F), max (μ r-star K m r) (0:ℝ) := by
+    calc
+      _ = (∑ r ∈ Finset.univ.erase (0:F), max (μ r-star K m r) (0:ℝ)) +
+        max (μ (0:F)-star K m (0:F)) (0:ℝ) :=
+        (Finset.sum_erase_add _ _ (Finset.mem_univ (0:F))).symm
+      _ = _ := by rw [hz,add_zero]
+  rw [hsum,Finset.mul_sum]
   calc
     _  ≤  ∑ r ∈ Finset.univ.erase (0:F), (e+μ r*deficit K (child r)) :=
       Finset.sum_le_sum (fun r hr => hpoint r (Finset.mem_erase.mp hr).1)
@@ -400,6 +407,191 @@ theorem global_tv {K : ℝ} (hK : 0 ≤ K) {m : ℕ}
           (mul_le_mul_of_nonneg_right (le_max_right _ _) hS)
       _ = _ := by rw [slack_node K μ child hv.2.1]; rfl
 
+/-- Closed form of the depth-sensitive coefficient. -/
+theorem coeff_closed {K : ℝ} (hK : 0 ≤ K) (m : ℕ)
+    (h : ∀ j < m+1, K ≤ u (F:=F) K j) :
+    coeff (F:=F) K (m+1)=cSize (F:=F)+∑ j ∈ Finset.range m, 1/u (F:=F) K (j+1) := by
+  induction m with
+  | zero =>
+    simp [coeff,u,max_eq_left (c_one (F:=F))]
+  | succ m ih =>
+    have hprev : ∀ j < m+1, K ≤ u (F:=F) K j :=
+      fun j hj => h j (Nat.lt_trans hj (Nat.lt_succ_self _))
+    have h0 := hprev m (Nat.lt_succ_self m)
+    have h1 := h (m+1) (Nat.lt_succ_self _)
+    have hp0 := u_pos hK h0
+    have hp1 := u_pos hK h1
+    have hc : (cSize (F:=F)-1)*u (F:=F) K m ≤
+        cSize (F:=F)*u (F:=F) K (m+1) := by
+      rw [u_step]
+      have he : cSize (F:=F)*(K/cSize (F:=F))=K := by field_simp [cSize_pos.ne']
+      rw [mul_sub,he]
+      linarith
+    have hd := (div_le_div_iff₀ hp1 hp0).2 hc
+    rw [sub_div] at hd
+    have hmax : cSize (F:=F)/u (F:=F) K (m+1) ≤
+        coeff (F:=F) K (m+1)+1/u (F:=F) K (m+1) := by
+      have hh : cSize (F:=F)/u (F:=F) K m ≤ coeff (F:=F) K (m+1) :=
+        le_max_left _ _
+      linarith
+    change max (cSize (F:=F)/u (F:=F) K (m+1))
+      (coeff (F:=F) K (m+1)+1/u (F:=F) K (m+1)) = _
+    rw [max_eq_right hmax,ih hprev,Finset.sum_range_succ]
+    ring
+
+/-- At the maximum feasible rigidity all reached child deficits vanish,
+and the root midpoint has zero mass. -/
+theorem endpoint_node {K : ℝ} (hK : 0 < K) {m : ℕ}
+    (μ : F → ℝ) (child : F → Tree F m)
+    (hv : Valid (.node μ child)) (hr : RigidAt K (.node μ child))
+    (hU : u (F:=F) K m=K) :
+    μ 0=0 ∧ (∀ r, 0 < μ r → deficit K (child r)=0) ∧
+      deficit K (.node μ child)=excess K μ child := by
+  have hm := scaled_midpoint hK.le μ child hv hr
+  rw [hU,sub_self] at hm
+  have hzero : μ 0=0 := by
+    have hz : μ 0 ≤ 0 := by
+      by_contra! hh
+      exact (not_lt_of_ge hm) (mul_pos hh hK)
+    exact le_antisymm hz (hv.1 0)
+  have hsum : (∑ r, μ r*score (child r))+(∑ r, μ r*deficit K (child r))=K := by
+    rw [← Finset.sum_add_distrib]
+    calc
+      _ = ∑ r, μ r*u (F:=F) K m := by
+        apply Finset.sum_congr rfl
+        intro r _
+        unfold deficit u
+        ring
+      _ = K := by rw [← Finset.sum_mul,hv.2.1,one_mul,hU]
+  have hfirst : firstCost μ child=∑ r, μ r*score (child r) := by
+    have he : firstCost μ child+μ 0*score (child 0)=∑ r, μ r*score (child r) :=
+      Finset.sum_erase_add _ _ (Finset.mem_univ _)
+    simpa [hzero] using he
+  have hn := child_deficit_mass hK.le μ child hv hr
+  have hnon : 0 ≤ ∑ r, μ r*deficit K (child r) :=
+    Finset.sum_nonneg (fun r _ => hn r)
+  have hc := hr.1
+  rw [hfirst] at hc
+  have hz : (∑ r, μ r*deficit K (child r))=0 := by linarith
+  refine ⟨hzero,?_,?_⟩
+  · intro r hp
+    have hh : μ r*deficit K (child r) ≤ ∑ s, μ s*deficit K (child s) :=
+      Finset.single_le_sum (fun s _ => hn s) (Finset.mem_univ r)
+    rw [hz] at hh
+    have hprod : μ r*deficit K (child r)=0 := le_antisymm hh (hn r)
+    exact (mul_eq_zero.mp hprod).resolve_left hp.ne'
+  · rw [slack_node K μ child hv.2.1,hz,add_zero]
+    rfl
+
+/-- Finite uniform-distribution stability on the non-midpoint set:
+at least one coordinate has no positive excess. -/
+theorem endpoint_local {K : ℝ} (hK : 0 < K) {m : ℕ}
+    (μ : F → ℝ) (child : F → Tree F m)
+    (hv : Valid (.node μ child)) (hr : RigidAt K (.node μ child))
+    (hU : u (F:=F) K m=K) :
+    K*tv μ (star K m) ≤ (cSize (F:=F)-1)*deficit K (.node μ child) := by
+  obtain ⟨hzero,hchild,hD⟩ := endpoint_node hK μ child hv hr hU
+  let S := Finset.univ.erase (0:F)
+  let a := 1/cSize (F:=F)
+  let e := excess K μ child
+  have hsum : (∑ r ∈ S, μ r)=1 := by
+    have he : (∑ r ∈ S, μ r)+μ 0=∑ r, μ r :=
+      Finset.sum_erase_add _ _ (Finset.mem_univ _)
+    rw [hzero,add_zero,hv.2.1] at he
+    exact he
+  have ha : (∑ _r ∈ S, a)=1 := by
+    change (∑ _r ∈ S, 1/cSize (F:=F))=1
+    simp only [Finset.sum_const,nsmul_eq_mul]
+    change cSize (F:=F)*(1/cSize (F:=F))=1
+    field_simp [cSize_pos.ne']
+  have hex : ∃ r ∈ S, μ r ≤ a := by
+    by_contra! h
+    have hlt : (∑ _r ∈ S, a) < ∑ r ∈ S, μ r :=
+      Finset.sum_lt_sum (fun r hr => (h r hr).le)
+        ⟨1,by simp [S,one_ne_zero],h 1 (by simp [S,one_ne_zero])⟩
+    rw [ha,hsum] at hlt
+    exact (lt_irrefl _ hlt)
+  obtain ⟨r0,hr0,hr0le⟩ := hex
+  have hstar : ∀ r : F, r ≠ 0 → star K m r=a := by
+    intro r hne
+    rw [star,if_neg hne,hU]
+    dsimp [a]
+    field_simp [hK.ne',cSize_pos.ne']
+  have hmid : star K m (0:F)=0 := by simp [star,hU,hK.ne']
+  have hn : 0 ≤ e := excess_nonneg K μ child hr
+  have hweight : ∀ r : F, μ r*score (child r)=μ r*K := by
+    intro r
+    by_cases hp : 0 < μ r
+    · have hd := hchild r hp
+      change u (F:=F) K m-score (child r)=0 at hd
+      rw [hU] at hd
+      rw [← sub_eq_zero.mp hd]
+    · have hz : μ r=0 := le_antisymm (le_of_not_gt hp) (hv.1 r)
+      simp [hz]
+  have hpoint : ∀ r ∈ S, K*max (μ r-a) 0 ≤ e := by
+    intro r hmem
+    by_cases hh : μ r ≤ a
+    · rw [max_eq_right (sub_nonpos.mpr hh),mul_zero]
+      exact hn
+    · rw [max_eq_left (sub_nonneg.mpr (le_of_not_ge hh))]
+      have hw := weight_le_peak (fun r => μ r*score (child r)) r (Finset.mem_erase.mp hmem).1
+      rw [hweight r] at hw
+      unfold e excess a
+      rw [mul_sub,mul_one_div]
+      linarith [hw]
+  have htv : tv μ (star K m)=∑ r ∈ S, max (μ r-a) 0 := by
+    unfold tv
+    calc
+      _ = (∑ r ∈ S, max (μ r-star K m r) 0)+max (μ (0:F)-star K m (0:F)) 0 :=
+        (Finset.sum_erase_add _ _ (Finset.mem_univ (0:F))).symm
+      _ = ∑ r ∈ S, max (μ r-star K m r) 0 := by rw [hzero,hmid,sub_self,max_self,add_zero]
+      _ = _ := Finset.sum_congr rfl (fun r hr => by rw [hstar r (Finset.mem_erase.mp hr).1])
+  have hrz : max (μ r0-a) (0:ℝ)=0 := max_eq_right (sub_nonpos.mpr hr0le)
+  have he : (∑ r ∈ S, max (μ r-a) 0)=∑ r ∈ S.erase r0, max (μ r-a) 0 := by
+    have h := Finset.sum_erase_add S (fun r => max (μ r-a) 0) hr0
+    rw [hrz,add_zero] at h
+    exact h.symm
+  rw [htv,he,Finset.mul_sum,hD]
+  calc
+    _ ≤ ∑ _r ∈ S.erase r0, e :=
+      Finset.sum_le_sum (fun r hr => hpoint r (Finset.mem_erase.mp hr).2)
+    _ = _ := by
+      rw [Finset.sum_const,nsmul_eq_mul,Finset.card_erase_of_mem hr0]
+      have hp : 1 ≤ S.card := Nat.one_le_of_lt (Finset.card_pos.mpr ⟨r0,hr0⟩)
+      rw [Nat.cast_sub hp,Nat.cast_one]
+      rfl
+
+/-- Sharp endpoint upper bound on the actual finite transcript distance.
+Equality witnesses are proved in the manuscript and independently tested. -/
+theorem endpoint_global {K : ℝ} (hK : 0 < K) {m : ℕ}
+    (μ : F → ℝ) (child : F → Tree F m)
+    (hv : Valid (.node μ child)) (hr : RigidAt K (.node μ child))
+    (hU : u (F:=F) K m=K)
+    (h : ∀ j < m, K ≤ u (F:=F) K j) :
+    dist (.node μ child) (canonical K (m+1)) 1 1 ≤
+      (cSize (F:=F)-1)*deficit K (.node μ child)/K := by
+  obtain ⟨_,hchild,_⟩ := endpoint_node hK μ child hv hr hU
+  obtain ⟨hc,_,_⟩ := canonical_exact hK.le m h
+  have hs : (∑ r, μ r*dist (child r) (canonical K m) 1 1) ≤ 0 := by
+    calc
+      _ ≤ ∑ _r : F, (0:ℝ) := by
+        apply Finset.sum_le_sum
+        intro r _
+        by_cases hp : 0 < μ r
+        · have hh := global_tv hK.le (child r) (hv.2.2 r) (hr.2 r hp) h
+          rw [hchild r hp,mul_zero] at hh
+          exact mul_nonpos_of_nonneg_of_nonpos (hv.1 r) hh
+        · have hz : μ r=0 := le_antisymm (le_of_not_gt hp) (hv.1 r)
+          simp [hz]
+      _ = 0 := by simp
+  have hl := endpoint_local hK μ child hv hr hU
+  have ht : tv μ (star K m) ≤ (cSize (F:=F)-1)*deficit K (.node μ child)/K := by
+    apply (le_div_iff₀ hK).2
+    simpa [mul_comm] using hl
+  change dist (.node μ child) (.node (star K m) (fun _ => canonical K m)) 1 1 ≤ _
+  have hb := dist_hybrid μ (star K m) child (fun _ => canonical K m) hv.1 (fun _ => hc)
+  linarith
+
 end
 end RiemannR247
 
@@ -418,3 +610,8 @@ end RiemannR247
 #print axioms RiemannR247.dist_hybrid
 #print axioms RiemannR247.budget_exact
 #print axioms RiemannR247.global_tv
+
+#print axioms RiemannR247.coeff_closed
+#print axioms RiemannR247.endpoint_node
+#print axioms RiemannR247.endpoint_local
+#print axioms RiemannR247.endpoint_global

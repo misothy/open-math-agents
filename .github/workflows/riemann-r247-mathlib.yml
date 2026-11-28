@@ -71,10 +71,10 @@ jobs:
           from pathlib import Path
           s = Path("/tmp/r247.log").read_text()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          expected = {"canonical_exact","feasible_all","canonical_actual","tv_half_abs","excess_nonneg","scaled_midpoint","local_tv","local_tv_deficit","local_unique","dist_triangle","dist_scale","dist_same","dist_hybrid","budget_exact","global_tv"}
+          expected = {"canonical_exact","feasible_all","canonical_actual","tv_half_abs","excess_nonneg","scaled_midpoint","local_tv","local_tv_deficit","local_unique","dist_triangle","dist_scale","dist_same","dist_hybrid","budget_exact","global_tv","coeff_closed","endpoint_node","endpoint_local","endpoint_global"}
           reports = re.findall(r"'RiemannR247\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
           assert {name for name, _ in reports} == expected, reports
           for name, axioms in reports:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
-          print("Fifteen R247 adaptive stability axiom reports passed.")
+          print("Nineteen R247 adaptive stability axiom reports passed.")
           PY
