@@ -1,0 +1,134 @@
+{
+  "polynomial_checks": 61298,
+  "root_count_cases": [
+    {
+      "q": 2,
+      "d": 1,
+      "max_zero_endpoint": 0,
+      "max_nonzero_endpoint": 1,
+      "polynomials": 3
+    },
+    {
+      "q": 3,
+      "d": 1,
+      "max_zero_endpoint": 1,
+      "max_nonzero_endpoint": 1,
+      "polynomials": 8
+    },
+    {
+      "q": 3,
+      "d": 2,
+      "max_zero_endpoint": 2,
+      "max_nonzero_endpoint": 2,
+      "polynomials": 26
+    },
+    {
+      "q": 4,
+      "d": 1,
+      "max_zero_endpoint": 0,
+      "max_nonzero_endpoint": 1,
+      "polynomials": 15
+    },
+    {
+      "q": 4,
+      "d": 2,
+      "max_zero_endpoint": 2,
+      "max_nonzero_endpoint": 2,
+      "polynomials": 63
+    },
+    {
+      "q": 4,
+      "d": 3,
+      "max_zero_endpoint": 3,
+      "max_nonzero_endpoint": 3,
+      "polynomials": 255
+    },
+    {
+      "q": 5,
+      "d": 1,
+      "max_zero_endpoint": 1,
+      "max_nonzero_endpoint": 1,
+      "polynomials": 24
+    },
+    {
+      "q": 5,
+      "d": 2,
+      "max_zero_endpoint": 2,
+      "max_nonzero_endpoint": 2,
+      "polynomials": 124
+    },
+    {
+      "q": 5,
+      "d": 3,
+      "max_zero_endpoint": 3,
+      "max_nonzero_endpoint": 3,
+      "polynomials": 624
+    },
+    {
+      "q": 5,
+      "d": 4,
+      "max_zero_endpoint": 4,
+      "max_nonzero_endpoint": 4,
+      "polynomials": 3124
+    },
+    {
+      "q": 7,
+      "d": 1,
+      "max_zero_endpoint": 1,
+      "max_nonzero_endpoint": 1,
+      "polynomials": 48
+    },
+    {
+      "q": 7,
+      "d": 2,
+      "max_zero_endpoint": 2,
+      "max_nonzero_endpoint": 2,
+      "polynomials": 342
+    },
+    {
+      "q": 7,
+      "d": 3,
+      "max_zero_endpoint": 3,
+      "max_nonzero_endpoint": 3,
+      "polynomials": 2400
+    },
+    {
+      "q": 7,
+      "d": 4,
+      "max_zero_endpoint": 4,
+      "max_nonzero_endpoint": 4,
+      "polynomials": 16806
+    },
+    {
+      "q": 8,
+      "d": 1,
+      "max_zero_endpoint": 0,
+      "max_nonzero_endpoint": 1,
+      "polynomials": 63
+    },
+    {
+      "q": 8,
+      "d": 2,
+      "max_zero_endpoint": 2,
+      "max_nonzero_endpoint": 2,
+      "polynomials": 511
+    },
+    {
+      "q": 8,
+      "d": 3,
+      "max_zero_endpoint": 3,
+      "max_nonzero_endpoint": 3,
+      "polynomials": 4095
+    },
+    {
+      "q": 8,
+      "d": 4,
+      "max_zero_endpoint": 4,
+      "max_nonzero_endpoint": 4,
+      "polynomials": 32767
+    }
+  ],
+  "bellman_cases": 1174,
+  "adaptive_trees": 5000,
+  "status": "pass"
+}
