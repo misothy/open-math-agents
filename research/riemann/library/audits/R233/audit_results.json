@@ -96,5 +96,6 @@
       "bound": 656
     }
   ],
-  "status": "pass"
+  "status": "pass",
+  "exact_gate_count_checks": 310
 }
