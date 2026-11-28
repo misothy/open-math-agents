@@ -261,3 +261,23 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Five R217 axiom reports passed.")
           PY
+      - name: Check R217 concrete CNF proof-budget bridge
+        working-directory: research/riemann/library
+        run: |
+          set -o pipefail
+          mkdir -p .lake/build/lib/lean
+          lake env lean -o .lake/build/lib/lean/R216.olean R216.lean
+          lake env lean -o .lake/build/lib/lean/R217.olean R217.lean
+          lake env lean R217Bridge.lean | tee axioms-r217bridge.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path("axioms-r217bridge.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {"clausePoly_free","clausePoly_satisfied","encode_union","misothy_cnf_pc_iff","misothy_r50_joint_proof_budgets"}
+          reports = re.findall(r"'RiemannR217Bridge\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", s)
+          assert {name for name, _ in reports} == expected, reports
+          for name, axioms in reports:
+              assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
+          print("Five R217Bridge axiom reports passed.")
+          PY
