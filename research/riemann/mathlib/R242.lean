@@ -109,7 +109,7 @@ theorem constant_code_iff {X K : Type*} [AddCommGroup K] [DecidableEq K]
       exact Iff.of_eq (congrFun he i)
     rw [hf]
     simpa using (Finset.card_filter_add_card_filter_not
-      (Finset.univ : Finset (Fin m)) (fun i => f x i + c = f y i + d))
+      (s := (Finset.univ : Finset (Fin m))) (fun i => f x i + c = f y i + d))
   constructor
   · intro h x y hn c d
     have a := h x y hn (c-d)
