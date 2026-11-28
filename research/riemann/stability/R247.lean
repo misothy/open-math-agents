@@ -197,7 +197,7 @@ theorem local_tv {K : ℝ} (hK : 0 ≤ K) {m : ℕ}
   have hp : 0<U := u_pos hK hU
   have hen : 0 ≤ e := excess_nonneg K μ child hr
   have hn := child_deficit_mass hK μ child hv hr
-  have hmid : μ 0 ≤ star K m 0 := by
+  have hmid : μ (0:F) ≤ star K m (0:F) := by
     have hh := scaled_midpoint hK μ child hv hr
     change μ 0*U ≤ U-K at hh
     have hdiv : μ (0:F) ≤ (U-K)/U := (le_div_iff₀ hp).2 hh
