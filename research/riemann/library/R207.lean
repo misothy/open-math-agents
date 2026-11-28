@@ -48,11 +48,14 @@ theorem misothy_frontier_attained (m c D K : Nat)
   · intro j hj
     have hj' : (j+1) * K ≤ c * D :=
       Nat.le_trans (Nat.mul_le_mul_right K (by omega : j+1 ≤ m+1)) htotal
+    change c * D - (j+1) * K + K = c * D - j * K
     rw [Nat.succ_mul] at hj' ⊢
     omega
-  · rw [Nat.add_mul] at h
+  · change c * K ≤ c * D - m * K
+    rw [Nat.add_mul] at h
     omega
-  · omega
+  · change c * D - (m+1) * K + (m+1) * K = c * D
+    omega
 
 end RiemannR207
 
