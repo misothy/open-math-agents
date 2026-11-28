@@ -144,7 +144,10 @@ theorem local_true_deviation (w : F → ℝ) (b : F) (hb : b ≠ 0) :
       unfold cost
       apply Finset.sum_congr rfl
       intro r _
-      by_cases hr : r=0 <;> simp [true_root b r hb,hr]
+      by_cases hr : r=0
+      · subst r
+        simp [step]
+      · simp [true_root b r hb,hr]
     _ = ∑ r ∈ (Finset.univ.filter (fun r : F => r ≠ 0)), w r :=
       (Finset.sum_filter (s := (Finset.univ : Finset F)) (fun r => r ≠ 0) w).symm
     _ = ∑ r ∈ Finset.univ.erase 0, w r := by
@@ -356,7 +359,7 @@ theorem rigidity_sufficient (h2 : (2:F) ≠ 0) {K : ℝ} (hK : K ≤ 1)
     | send b ps =>
       by_cases hb : b=0
       · subst b
-        simp only [deviation,risk,step,zero_div,zero_mul,add_zero, true_and,if_pos rfl]
+        simp only [deviation,risk,step,zero_div,zero_mul,add_zero, true_and,if_pos rfl,if_true]
         rw [Finset.mul_sum]
         apply Finset.sum_le_sum
         intro r _
@@ -466,7 +469,7 @@ theorem real_frontier_score {K : ℝ} (hK : 0 ≤ K) {m : Nat}
       simpa [w,mul_comm] using hh
     change (∑ r,w r)-peak w ≤ 1 - ((m+1:Nat):ℝ)*K/cSize (F:=F)
     rw [Nat.cast_succ,add_mul,add_div,one_mul]
-    change (∑ r,w r)-peak w ≤ U - K/cSize (F:=F)
+    dsimp [U] at hsum
     linarith
 
 theorem real_frontier_actual (h2 : (2:F) ≠ 0) {K : ℝ} (hK : 0 ≤ K)
@@ -479,6 +482,72 @@ theorem real_frontier_actual (h2 : (2:F) ≠ 0) {K : ℝ} (hK : 0 ≤ K)
   rw [hp]
   have hb := real_frontier_score hK t ht (rigidity_necessary h2 t ht h)
   linarith
+
+/-- The non-midpoint count really is the field cardinality minus one. -/
+theorem cSize_card : cSize (F:=F) = ((Fintype.card F - 1 : Nat):ℝ) := by
+  unfold cSize
+  rw [Finset.card_erase_of_mem (Finset.mem_univ _),Finset.card_univ]
+
+/-- The maximal feasible rigidity, in the same actual game model. -/
+theorem real_feasible (h2 : (2:F) ≠ 0) {K : ℝ} (hK : 0 ≤ K) {m : Nat}
+    (t : Tree F (m+1)) (ht : Valid t)
+    (h : ∀ p : Plan F (m+1), K * deviation t p 0 ≤ risk t p 0) :
+    K ≤ cSize (F:=F) / (cSize (F:=F)+(m:ℝ)) := by
+  have hr := rigidity_necessary h2 t ht h
+  cases t with
+  | node μ child =>
+    obtain ⟨hμ,hs,hc⟩ := ht
+    obtain ⟨hC,hR⟩ := hr
+    let w := fun r => μ r * score (child r)
+    let U := 1 - (m:ℝ)*K/cSize (F:=F)
+    have hsum : (∑ r,w r) ≤ U := by
+      calc
+        _ ≤ ∑ r, μ r * U := by
+          apply Finset.sum_le_sum
+          intro r _
+          by_cases hp : 0 < μ r
+          · exact mul_le_mul_of_nonneg_left (real_frontier_score hK (child r) (hc r) (hR r hp)) (hμ r)
+          · have hz : μ r=0 := le_antisymm (le_of_not_gt hp) (hμ r)
+            simp [w,hz]
+        _ = U := by rw [← Finset.sum_mul,hs,one_mul]
+    have hnon : 0 ≤ w 0 := mul_nonneg (hμ 0) (score_bounds (child 0) (hc 0)).1
+    have hsplit : firstCost μ child + w 0 = ∑ r,w r :=
+      Finset.sum_erase_add _ _ (Finset.mem_univ _)
+    have hKU : K ≤ U := by linarith
+    have hcpos : 0 < cSize (F:=F) := cSize_pos
+    apply (le_div_iff₀ (by positivity : 0 < cSize (F:=F)+(m:ℝ))).2
+    have he : K + (m:ℝ)*K/cSize (F:=F) ≤ 1 := by dsimp [U] at hKU; linarith
+    have hm := mul_le_mul_of_nonneg_right he hcpos.le
+    have hcancel : (m:ℝ)*K/cSize (F:=F)*cSize (F:=F) = (m:ℝ)*K :=
+      div_mul_cancel₀ _ hcpos.ne'
+    rw [add_mul,hcancel,one_mul] at hm
+    nlinarith
+
+def deficit (K : ℝ) {m : Nat} (t : Tree F m) : ℝ :=
+  1 - (m:ℝ)*K/cSize (F:=F) - score t
+
+theorem deficit_nonneg {K : ℝ} (hK : 0 ≤ K) {m : Nat}
+    (t : Tree F m) (ht : Valid t) (hr : RigidAt K t) : 0 ≤ deficit K t :=
+  sub_nonneg.mpr (real_frontier_score hK t ht hr)
+
+/-- Exact slack conservation at one node. No rational scaling, no
+nonnegative-error assumption and no equality-case hypothesis. -/
+theorem slack_node (K : ℝ) {m : Nat} (μ : F → ℝ)
+    (child : F → Tree F m) (hs : (∑ r, μ r) = 1) :
+    deficit K (.node μ child) =
+      (peak (fun r => μ r * score (child r)) - K/cSize (F:=F)) +
+        ∑ r, μ r * deficit K (child r) := by
+  let U := 1-(m:ℝ)*K/cSize (F:=F)
+  have he : (∑ r, μ r * deficit K (child r)) =
+      U - ∑ r, μ r * score (child r) := by
+    change (∑ r, μ r * (U-score (child r))) = _
+    simp only [mul_sub,Finset.sum_sub_distrib]
+    rw [← Finset.sum_mul,hs,one_mul]
+  rw [he]
+  unfold deficit score
+  rw [Nat.cast_succ,add_mul,add_div,one_mul]
+  dsimp [U]
+  ring
 
 end
 end RiemannR243
@@ -505,3 +574,8 @@ end RiemannR243
 #print axioms RiemannR243.first_le_peak
 #print axioms RiemannR243.real_frontier_score
 #print axioms RiemannR243.real_frontier_actual
+
+#print axioms RiemannR243.cSize_card
+#print axioms RiemannR243.real_feasible
+#print axioms RiemannR243.deficit_nonneg
+#print axioms RiemannR243.slack_node
