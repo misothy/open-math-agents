@@ -5,7 +5,7 @@ Each item must pass statement audit, independent mathematical proof, literature 
 | Priority | Candidate | Historical rounds | Present status | Next acceptance gate |
 |---|---|---|---|---|
 | P01 | Exact soundness–rigidity frontier for biased degree-one sum-check | R196–200, R206–207 | Written frontier proof and finite audit; arithmetic formalization underway | Full finite-field/transcript proof; independent prior-work review |
-| P02 | Original R68–69 mixed-width counting, monotone segment compilation and tuple oracle bound; R208 extension separate | R45–46, R68–69, R208 | Last-reset partition kernel-verified; original full algorithm/complexity proof outstanding | Formalize original R68–69 statements and check exact literature first; extension optional |
+| P02 | Original R68–69 mixed-width counting, monotone segment compilation and tuple oracle bound; R208 extension separate | R45–46, R68–69, R208 | Last-reset, reversal, interleaving and deterministic boundary semantics kernel-verified; weighted algorithms written and tested | Formalize weighted recurrence and finite gate bound; exact external novelty comparison |
 | P03 | Original SAT rigidification plus exact proof-complexity preservation; compact transform and orbit capacity separate | R50–51, R203–205 | Unified CNF semantics, exact enumeration, joint proof budgets, finite decomposition and emitted counts verified | Exact treewidth lower bound written; independent novelty review and publication preparation |
 | P04 | Explicit linear-circuit separations and label completion | R117–119 | Historical derivations | Recheck upper/lower bounds and known cancellation-free constructions |
 | P05 | Faithful algebra embedding and shared-DAG normalization | R193–194 | Partial candidate | Restore exact statements and verify dimension versus representation claims |
@@ -74,3 +74,7 @@ See [R211](R211.md) for restored historical candidates, explicit external prior-
 ## R220 milestone: first official accepted mathematical contribution
 
 [PR #16914](https://github.com/lefttosolve2/open-math-agents/pull/16914) merged 2026-11-28 09:06:01 UTC. The corrected 785-character proof replaced the 853-character incumbent after passing the initiative's actual kernel and axiom checker. See [official contribution register](OFFICIAL_CONTRIBUTIONS.md). This is a known-result proof improvement, not a confirmed original theorem. The expository draft remains open. Continue the historical publication queue independently.
+
+## R220 research update
+
+[R220](R220.md) restores the original R69 manuscript and verifies segment reversal, interleaving equivalence and boundary uniqueness. The crossing-edge frontier refinement uses O(m*d^(c+1)) semiring operations, c<=2k-1, and is written rather than fully formalized. Both implementations pass 1,320 weighted comparisons in total. 141 audited declarations. First official shorter proof merged; do not conflate upstream acceptance with independent originality review.
