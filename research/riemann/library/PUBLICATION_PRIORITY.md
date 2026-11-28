@@ -5,7 +5,7 @@ Each item must pass statement audit, independent mathematical proof, literature 
 | Priority | Candidate | Historical rounds | Present status | Next acceptance gate |
 |---|---|---|---|---|
 | P01 | Exact soundness–rigidity frontier for biased degree-one sum-check | R196–200, R206–207 | Written frontier proof and finite audit; arithmetic formalization underway | Full finite-field/transcript proof; independent prior-work review |
-| P02 | Width-two joint OBDD tractability | R45–46, R68 | Constituent lemmas verified; width-three hardness has prior work | Establish exact model and compare tractable boundary with literature |
+| P02 | Reset-parameterized weighted OBDD intersection and marginals | R45–46, R68–69, R208 | Last-reset partition kernel-verified; full weighted algorithm written and tested | Formalize semiring algorithm; independent specialist novelty review |
 | P03 | Compact universal SAT rigidification and orbit capacity | R50, R203–205 | Central criterion and compact construction verified; capacity formula written | Formalize orbit enumeration; verify novelty of application |
 | P04 | Explicit linear-circuit separations and label completion | R117–119 | Historical derivations | Recheck upper/lower bounds and known cancellation-free constructions |
 | P05 | Faithful algebra embedding and shared-DAG normalization | R193–194 | Partial candidate | Restore exact statements and verify dimension versus representation claims |
@@ -23,6 +23,7 @@ Each item must pass statement audit, independent mathematical proof, literature 
 - [x] Correct prior-work attribution for multiplicative sum-check soundness (2016).
 - [ ] Fully formalize a publication's main theorem, not just constituent lemmas.
 - [ ] Obtain independent literature/technical review.
+- [x] Open a legitimate upstream expository draft for independent review ([#16449](https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/16449)); not yet accepted and not an original proof submission.
 - [ ] Submit a suitable exact catalogue contribution or a research manuscript to an appropriate venue.
 - [ ] Record real upstream acceptance or peer-review outcome.
 
