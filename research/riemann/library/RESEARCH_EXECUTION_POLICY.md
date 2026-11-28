@@ -46,3 +46,7 @@ The isolated pinned-checker preflight works and returned an accepted verdict for
 ## R239 stress-test result
 
 The competition access blocker is unchanged; two other targets are contested. R68–69 consolidation uncovered a concrete algorithmic improvement rather than only adding reports: grouped reset cases and a dynamic ordered product tree. Prior work on dynamic monoid products is acknowledged. Distinguish the seven verified component certificates from the full written/tested arithmetic bound. Retain the main theorem completion and official submission priorities, and do not invent credit for the verified fork-only candidate.
+
+## R240 stress-test result
+
+Closed actual natural-weight matrix/cache semantic linkage and exact balanced indexing/cost, rather than adding an unrelated extension. The specific R239 algorithm remains a candidate for originality review; matrix algebra is classical. Tested multiplicity collisions, signed weights, zero layers and actual point replacement. Official workstream produced a fresh candidate directly in the optimal proof-system priority area; official length/lint passed, kernel verdict not yet observed. Maintain honest status separation and the original goal of completing historical theorem packages; next R50–51, with remaining R68–69 alignment and explicit emitter tracked.

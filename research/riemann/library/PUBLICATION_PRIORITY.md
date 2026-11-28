@@ -1,4 +1,4 @@
-# Project Riemann — Publication priority checklist (R239)
+# Project Riemann — Publication priority checklist (R240)
 
 Each item must pass statement audit, independent mathematical proof, literature comparison, reproducibility, kernel verification of the full main theorem where feasible, and external review before claiming established novelty. Known results remain useful as formalizations, not original discoveries. Publishing a dated research note is not peer review.
 
@@ -154,3 +154,7 @@ See [R211](R211.md) for restored historical candidates, explicit external prior-
 ## R239 update
 
 [R239](R239.md) consolidates the R68–69 boundary and proves a dynamic transition-matrix sweep improvement to O(m d^3 log(m+1)), with m+1 grouped cases and exact P-1+2m log2(P) eager product count. Seven audited grouped-partition/cache declarations passed (269 cumulative). 900 weighted comparisons, 4662 individual case counts, 19243 enumerated assignments passed. Standard dynamic monoid products and width-three hardness prior art acknowledged; specific mixed-order bound originality unconfirmed. Full matrix-semiring path-product, leaf indexing and arbitrary-order alignment/complexity linkage remain outstanding. Official candidate remains submission-ready but 403-blocked; two fresh inspected targets contested, no new upstream acceptance. Next: close actual matrix-product-to-partition linkage and finite indexing, then consolidate R50–51 rigidity with explicit scope.
+
+## R240 update
+
+[R240](R240.md) verifies actual natural-weight matrix multiplication, its action and associative product, padded cache recurrence, grouped joint sum under explicit alignment/enumeration/leaf hypotheses, and exact balanced leaf replacement and cost. Twelve new reports passed (281 cumulative). Independent audit: 1400 algebra checks, 4892 vector comparisons, 4542 actual updates. No new mathematical complexity claim; full constructive alignment and circuit emission remain outstanding. New optimal proof-system shorter candidate 376 vs 402 characters, official length and lint passed, pinned kernel verdict pending. Erdős142 prepared proof remains blocked by upstream PR permission. Next prioritize R50–51 consolidated rigidity transformation while tracking outstanding R68–69 linkage and competition verdicts.

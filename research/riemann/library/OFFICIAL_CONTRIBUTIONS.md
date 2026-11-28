@@ -45,3 +45,7 @@ Official length checker 681/850 and unchanged pinned checker verdict `accepted`,
 ## R239 competition check
 
 Prepared Erdős142 H2 incumbent unchanged (blob d11a7ce8807e7eb662f382092c0b5ccabb3da816); exact title search found only merged original PR #18783, no matching open submission. [Prepared comparison](https://github.com/lefttosolve2/open-math-agents/compare/main...misothy:riemann/erdos142-shorter-r238?expand=1) still requires upstream PR creation (previous 403). Other inspected targets lower.R2.H2 and lower.R1.H2.R2.H2 have exact open PRs #3636/#3645 and #4245 respectively. No qualifying advantage demonstrated over pending work; no duplicate or speculative submission and no new acceptance.
+
+## R240 competition check
+
+Erdős142 prepared proof incumbent unchanged; only original merged PR #18783 in exact title search. #16914 reconfirmed merged, #16449 reconfirmed open. Fresh candidate for `PudlakFiniteDomain.sat_no_p_optimal_proof_system.variants.exists_of_P_eq_NP.R1.H2`, incumbent blob 088862a605d9bca0c18d557ae585a072e3f3543a, original solver @steveDOTdigital preserved. Preliminary count 376/402 (6.47% shorter, 26 fewer); no matching PR found. [Fork preflight](https://github.com/misothy/open-math-agents/actions/runs/46154328750) at snapshot 815d5bae5e084fe72bb90e38ad116153c4d03f3f passed official length/lint and pinned preparation; kernel verdict pending. No new upstream PR or accepted contribution claimed. Do not retry prior 403 without a changed permission path.
