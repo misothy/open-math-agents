@@ -100,9 +100,10 @@ theorem constant_code_iff {X K : Type*} [AddCommGroup K] [DecidableEq K]
         calc
           f y i - f x i = (f y i + d) - (f x i + c) + (c-d) := by abel
           _ = c-d := by rw [← h]; abel
-    unfold agreement
-    have hf : (Finset.univ.filter (fun i : Fin m => f y i - f x i = c-d)) =
-        (Finset.univ.filter (fun i : Fin m => f x i + c = f y i + d)) := by
+    have hf : agreement Finset.univ f x y (c-d) =
+        (Finset.univ.filter (fun i : Fin m => f x i + c = f y i + d)).card := by
+      unfold agreement
+      apply congrArg Finset.card
       ext i
       simp only [Finset.mem_filter,Finset.mem_univ,true_and]
       exact Iff.of_eq (congrFun he i)
