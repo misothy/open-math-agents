@@ -119,7 +119,7 @@ theorem reverseHistory_cons {S : Type} (a b : S) (h : List (S × S)) :
 
 theorem reverseHistory_involution {S : Type} (h : List (S × S)) :
     reverseHistory (reverseHistory h) = h := by
-  simp [reverseHistory,List.reverse_map,List.map_map,Function.comp_def,Prod.swap_swap]
+  simp [reverseHistory,List.map_map,Function.comp_def,Prod.swap_swap]
 
 theorem history_reverse_forward {S : Type} (rs : List (Rel S)) (a b : S)
     (h : List (S × S)) (hh : History rs a b h) :
@@ -136,7 +136,8 @@ theorem history_reverse_forward {S : Type} (rs : List (Rel S)) (a b : S)
 
 theorem reverse_rel_involution {S : Type} (rs : List (Rel S)) :
     ((rs.reverse.map flipRel).reverse.map flipRel) = rs := by
-  simp [List.reverse_map,List.map_map,Function.comp_def,flipRel]
+  simp [List.map_map,Function.comp_def] <;>
+    change rs.map (fun r => r) = rs <;> simp
 
 theorem history_reverse_iff {S : Type} (rs : List (Rel S)) (a b : S)
     (h : List (S × S)) :
