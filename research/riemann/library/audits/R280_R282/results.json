@@ -1,0 +1,40 @@
+{
+  "seed": 2822026,
+  "verdict": "PASS",
+  "weighted_lifts": 870,
+  "lifted_solutions": 10733,
+  "spectrum_bins": 1815,
+  "unweighted_size_checks": 607,
+  "cover_instances": 250,
+  "cover_yes": 160,
+  "cover_no": 90,
+  "optimal_core_counts": 421,
+  "profile_instances": 550,
+  "profile_entries": 16216,
+  "profile_witnesses": 2502,
+  "core_optima": 550,
+  "core_witnesses": 392,
+  "negative_controls": 2,
+  "size_examples": [
+    {
+      "n": 4,
+      "old_selectors": 48,
+      "new_selectors": 15
+    },
+    {
+      "n": 16,
+      "old_selectors": 576,
+      "new_selectors": 63
+    },
+    {
+      "n": 64,
+      "old_selectors": 8448,
+      "new_selectors": 255
+    },
+    {
+      "n": 256,
+      "old_selectors": 132096,
+      "new_selectors": 1023
+    }
+  ]
+}
