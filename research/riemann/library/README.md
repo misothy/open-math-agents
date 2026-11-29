@@ -102,3 +102,9 @@ R255 corrected [nine-declaration audit](https://github.com/misothy/open-math-age
 
 R257–R259 [formal source](../query/R257_R259.lean) staged at 78d4c7d82ad09d8ac6356fa0afc368258ed36851, fifteen requested declarations; dedicated pinned workflow committed but no matching run observed yet. Cumulative verified reports remain 506. The exact R186–190 original is preserved in archive/R186-R190-original.md. The latest written checkpoint is R259; latest fully closed kernel-report checkpoint is R256.
 
+
+
+## R260–R263 (three iterations plus dedicated refinement)
+
+[R260–R262](R260_R262.md) recovers R146–155 and proves additive-linear finite-field common-zero indicator certificate transformation, nilpotent quotient lifting with logarithmic overhead, CRT composition and matching proof gate lower bound. [R263](R263.md) strengthens to exact minimum degree D+1 over every Z/p^kZ and tight Theta(n) linear-in-Y versus Theta(log k) arbitrary certificate gates (excluding axiom DAG). Formal symbolic audits passed: 225 finite-field cases, 240 prime-power lift cases, 80 CRT cases, 224 reciprocal degree families, and 256 further exact degree-optimal formal instances plus 60 larger DAGs. F4/Z4 harness distinction corrected and full rerun passed. General prior art acknowledged; no independent originality or initiative fit claim. The R260–262 and R263 Lean sources (19 and 11 intended reports) and dedicated pinned workflows are staged, but no matching runs observed; the R259 workflow retry was also unobserved. **R263 is the latest written/tested checkpoint; R256 remains the latest completed kernel audit, 506 reports.** 45 additional targets are unverified. Historical R146–155 source copied to archive, recovered-round count remains 195/200. No new official acceptance; Pudlak candidate unchanged and API 403 unresolved.
+
