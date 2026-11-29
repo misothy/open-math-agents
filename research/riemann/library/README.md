@@ -125,3 +125,8 @@ R257–R259 [formal source](../query/R257_R259.lean) staged at 78d4c7d82ad09d8ac
 ## R270–R272 (sharp quantitative refinement)
 
 [R270–R272](R270_R272.md) exact finite mixed-transposition minimum, optimized tilted sampler (2/17)^k vs previous 16^-k, and universal error lower bound via label energy and direct expected rectangle/DNNF size, sharper polynomial-regime exponent. Executed finite audit: 66,064 colorings, 80 rectangle unions, 888,080 actual latent token vectors, 1,000 ensemble checks. Specific relation to de Colnet–Mengel's nondeterministic overlap obstacle identified, no general resolution or established priority. Latest written/tested checkpoint R272; 506 prior Lean reports, 45 outstanding unchanged; no new kernel verdict or official acceptance. R6–10 missing.
+
+
+## R273–R275 (typical collision and margin-preserving refinement)
+
+[R273–R275](R273_R275.md) sharp diagonal matching collision recurrence, permutation concentration and label-specific exceptional mass improve the same R272 distribution's polynomial-regime exponent to 9.51549 (alpha=1/3); leading exponent extends to subexponential budgets. New fixed-coarse-margin negative distributions preserve total weight and prescribed aggregate row/column counts, with only additional polylogarithmic cost, even for expected-size DNNF ensembles. Finite audit includes 245,504 permutation enumerations, 27,104 collision bounds, 799,272 actual tokens, 1,426 margin-correct invalid accepted witnesses. Written/tested checkpoint R275; kernel count 506, 45 outstanding unchanged; no independent novelty or new official acceptance. R6–10 missing.

@@ -1,0 +1,18 @@
+{
+  "cuts": 1028,
+  "permutations": 245504,
+  "expectation_checks": 1043,
+  "martingale_checks": 25668,
+  "tail_checks": 3673,
+  "nonvacuous_tail_checks": 1593,
+  "matching_collision_checks": 27104,
+  "row_stripe_checks": 152,
+  "signature_checks": 18532,
+  "unions": 72,
+  "virtual_pairs": 16272,
+  "actual_tokens": 799272,
+  "margin_witnesses": 1426,
+  "profile_checks": 72,
+  "normalization_checks": 29,
+  "degenerate_controls": 66064
+}

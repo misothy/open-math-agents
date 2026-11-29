@@ -140,3 +140,8 @@ Cross-fork compare of the original R241 branch showed a single target modificati
 ## R270–R272 live check
 
 Upstream main f2b8b4c0b1166c09e6e576a8e9241f468590c63a; exact Pudlak H2 incumbent blob 088862a605d9bca0c18d557ae585a072e3f3543a unchanged; exact open title search returned zero. join.txt shorter threshold unchanged. R269 branch preserves the accepted fork preflight (376/402); earlier PR-create 403 unresolved. No new submission, lease, event credit or acceptance. R270–272 restricted permutation-approximation results have no established exact initiative target.
+
+
+## R273–R275 live check
+
+Observed upstream main 8cf41dca68df3f4d1f30a6dc1ab477c4f921404c; exact Pudlak H2 incumbent blob 088862a605d9bca0c18d557ae585a072e3f3543a unchanged; open title search zero. join.txt shorter threshold retained. R269 prepared candidate 376/402 previously fork-preflighted; prior PR-create 403 unresolved; current comparison required before any submission. No new submission, lease, event credit or acceptance. R273–275 restricted permutation approximation has no established exact initiative target; no exhaustive fresh catalogue scan.
