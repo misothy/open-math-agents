@@ -1,0 +1,18 @@
+{
+  "seedInitial": 257259,
+  "seedFinal": 2640803152,
+  "compilerTables": 494,
+  "compilerEvaluations": 198346,
+  "subcubeEvaluations": 9212,
+  "quotientCases": 480,
+  "degreeChecks": 1920,
+  "linearMatrices": 69905,
+  "syndromeChecks": 349525,
+  "adaptiveLinearLeaves": 1244,
+  "hashSetMapTuples": 61440,
+  "hashPrivateFullRank": 58636,
+  "hashPointwiseChecks": 80,
+  "adaptiveHashLeaves": 2600,
+  "actualHashCircuitEvaluations": 15120,
+  "passed": true
+}

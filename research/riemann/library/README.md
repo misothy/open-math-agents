@@ -94,3 +94,7 @@ R255 corrected [nine-declaration audit](https://github.com/misothy/open-math-age
 ## Final R256 kernel verdict
 
 [Corrected run 46202859453/job 141158783353](https://github.com/misothy/open-math-agents/actions/runs/46202859453/job/141158783353) completed success, source 588510619f3da14cab20a2a998e74b173f5c050c. All 26 named axiom reports directly inspected, only permitted propext, Classical.choice, Quot.sound. Includes actual list-CNF first-falsification/unit coefficient, exact paired projection and signed implication cycle equivalence. Cumulative 506 completed reports (480+26), not a count of independent theorems. Full specific signed DS compiler-to-enumerator bridge and occurrence-two graph/transfer theorem, VNP class transfer and F2 barrier remain written and audited, not end-to-end kernel-certified. No novelty or external acceptance claim.
+
+## R257–R259 written research batch (verification outstanding)
+
+[R257–R259](R257_R259.md) recovers R186–190: simultaneous tight deterministic-query/rank/exact-degree deficits, one-sided randomized adaptive linear-query obstruction with exact syndrome-volume inequality, and hash-table pointwise domination yielding improved adaptive two-sided bit-query lower bound Omega(max(N/s2,s1)). Classical synthesis, local PRG and tabulation prior art acknowledged; no independent novelty or unrestricted circuit bound. Actual finite audit passed; full kernel verification outstanding, cumulative verified report count remains 506. Official Pudlak candidate unchanged; no new submission or acceptance.
