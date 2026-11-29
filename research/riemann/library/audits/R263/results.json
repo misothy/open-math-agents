@@ -1,0 +1,18 @@
+{
+  "seedInitial": 263,
+  "seedFinal": 897565399,
+  "formalInstances": 256,
+  "formalIPSIdentities": 512,
+  "degreeExactChecks": 512,
+  "linearPlaceholderChecks": 256,
+  "normalizationChecks": 256,
+  "coefficientChecks": 8160,
+  "booleanDependencyChecks": 896,
+  "actualDAGOperations": 16454,
+  "largerInstances": 60,
+  "largerDAGEvaluations": 1080,
+  "compactHilbertFormalIdentities": 160,
+  "degreeStrictlyBelowK": 43,
+  "negativeControls": 1,
+  "passed": true
+}
