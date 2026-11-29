@@ -1,0 +1,11 @@
+{
+  "seed": 279,
+  "verdict": "PASS",
+  "lift_instances": 470,
+  "lift_solutions": 7127,
+  "fallback_instances": 120,
+  "fallback_solutions": 3009,
+  "graph_instances": 500,
+  "occurrence_instances": 500,
+  "negative_controls": 1
+}
