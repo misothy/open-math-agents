@@ -98,3 +98,7 @@ R255 corrected [nine-declaration audit](https://github.com/misothy/open-math-age
 ## R257–R259 written research batch (verification outstanding)
 
 [R257–R259](R257_R259.md) recovers R186–190: simultaneous tight deterministic-query/rank/exact-degree deficits, one-sided randomized adaptive linear-query obstruction with exact syndrome-volume inequality, and hash-table pointwise domination yielding improved adaptive two-sided bit-query lower bound Omega(max(N/s2,s1)). Classical synthesis, local PRG and tabulation prior art acknowledged; no independent novelty or unrestricted circuit bound. Actual finite audit passed; full kernel verification outstanding, cumulative verified report count remains 506. Official Pudlak candidate unchanged; no new submission or acceptance.
+
+
+R257–R259 [formal source](../query/R257_R259.lean) staged at 78d4c7d82ad09d8ac6356fa0afc368258ed36851, fifteen requested declarations; dedicated pinned workflow committed but no matching run observed yet. Cumulative verified reports remain 506. The exact R186–190 original is preserved in archive/R186-R190-original.md. The latest written checkpoint is R259; latest fully closed kernel-report checkpoint is R256.
+

@@ -106,3 +106,9 @@ Upstream main e0deb8458db1356b4404d4411bc864c771c69196 at inspection. Pudlak H2 
 ## R256 live check
 
 Upstream main d7a99d8ed82c3bf7e13ee06567dc87a032dc3c69; Pudlak H2 blob 088862a605d9bca0c18d557ae585a072e3f3543a unchanged, no exact matching open PR. Previous preflight remains eligible on observed facts. Code search Grochow Pitassi canonical IPS no match. R256 independent restricted result, not exact initiative solution. Prior 403 unresolved; no new submission or acceptance.
+
+
+## R257–R259 live check
+
+Upstream main 782a18180db3196f6557be8736a3d60a8c80f7e5, exact Pudlak H2 blob 088862a605d9bca0c18d557ae585a072e3f3543a unchanged, exact open PR title search returned zero. Prepared shorter proof remains eligible on the inspected facts; previous PR-create 403 unresolved. Restricted Gap-MCSP query/rank/degree results do not prove the initiative's unrestricted complexity conjectures. No new PR, acceptance or credit. Manual compare remains https://github.com/lefttosolve2/open-math-agents/compare/main...misothy:riemann/pudlak-shorter-r241?expand=1 .
+
