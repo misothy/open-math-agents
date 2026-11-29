@@ -74,3 +74,5 @@ jobs:
               assert {x.strip() for x in axioms.split(",") if x.strip()} <= allowed, (name, axioms)
           print("Fifteen R257-R259 axiom reports passed.")
           PY
+
+# R262: explicit contents-API push to recover the previously unobserved audit.
