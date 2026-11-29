@@ -124,3 +124,9 @@ Observed upstream main f34a1e1de3b0405351808edafce98196aabed846, current Pudlak 
 
 Upstream main e8c9be8e322d41d182a7ceb9e6c8ada3d1da74ae; Pudlak H2 incumbent blob 088862a605d9bca0c18d557ae585a072e3f3543a unchanged; exact open PR title search returned zero. Prepared 376/402-character fork-preflight proof remains eligible on the observed facts; earlier 403 unresolved. No new submission or acceptance. R264–R266 prove restricted permutation rectangle/approximation results, no established exact initiative obligation solved.
 
+
+
+## R267–R269 competition check
+
+Observed upstream main 5f188b48a1024683dde7bdc6cd682b0453282d26; Pudlak H2 incumbent blob 088862a605d9bca0c18d557ae585a072e3f3543a unchanged; exact open PR title search zero. Live https://lefttosolve.com/join.txt reread, 5% and 20-character shorter-proof criterion still applies. Existing 376/402 candidate remains eligible on observed facts, earlier upstream PR creation 403 unresolved; no new submission or acceptance. No exact catalogue fit for universal hybrid/DNNF or linear fingerprint theorems. No event lease, participation or prize credit claimed. Manual comparison https://github.com/lefttosolve2/open-math-agents/compare/main...misothy:riemann/pudlak-shorter-r241?expand=1 .
+
