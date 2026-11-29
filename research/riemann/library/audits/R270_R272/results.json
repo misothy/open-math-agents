@@ -1,0 +1,11 @@
+{
+  "colorings": 66064,
+  "fixed_extrema": 43,
+  "global_extrema": 17,
+  "unions": 80,
+  "virtual_pairs": 18080,
+  "actual_masks": 888080,
+  "corruption_checks": 80,
+  "profile_checks": 80,
+  "ensemble_checks": 1000
+}
