@@ -118,3 +118,9 @@ Upstream main 782a18180db3196f6557be8736a3d60a8c80f7e5, exact Pudlak H2 blob 088
 
 Observed upstream main f34a1e1de3b0405351808edafce98196aabed846, current Pudlak H2 blob 088862a605d9bca0c18d557ae585a072e3f3543a unchanged, exact open PR title search returned zero. Upstream lib/join.ts at this pin still specifies 5% and 20-character shorter-proof threshold, original solver credit preserved. Existing 376/402 fork-accepted candidate meets threshold; previous PR-create 403 unresolved. No new submission, first-solve points or acceptance. R260–R263 concern finite-ring IPS gate and degree complexity, not a matched catalogue target or a solution of VP vs VNP. Manual comparison https://github.com/lefttosolve2/open-math-agents/compare/main...misothy:riemann/pudlak-shorter-r241?expand=1 .
 
+
+
+## R264–R266 competition check
+
+Upstream main e8c9be8e322d41d182a7ceb9e6c8ada3d1da74ae; Pudlak H2 incumbent blob 088862a605d9bca0c18d557ae585a072e3f3543a unchanged; exact open PR title search returned zero. Prepared 376/402-character fork-preflight proof remains eligible on the observed facts; earlier 403 unresolved. No new submission or acceptance. R264–R266 prove restricted permutation rectangle/approximation results, no established exact initiative obligation solved.
+
