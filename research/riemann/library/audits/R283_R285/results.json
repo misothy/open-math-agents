@@ -1,0 +1,21 @@
+{
+  "seed": 2852026,
+  "verdict": "PASS",
+  "affine_instances": 450,
+  "affine_cuts": 2522,
+  "live_residual_checks": 4293,
+  "dead_state_checks": 2522,
+  "tree_instances": 520,
+  "inconsistent_instances": 31,
+  "whole_counts": 520,
+  "tree_joins": 2059,
+  "tree_table_entries": 3714,
+  "synthetic_joins": 320,
+  "synthetic_table_entries": 3585,
+  "compatible_pairs": 7774,
+  "coset_blocks": 6061,
+  "nontrivial_common_intersection": 371,
+  "all_four_clause_categories": 82,
+  "negative_controls": 2,
+  "star_width_checks": 78
+}

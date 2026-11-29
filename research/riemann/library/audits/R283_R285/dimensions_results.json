@@ -1,0 +1,10 @@
+{
+  "seed": 28531,
+  "verdict": "PASS",
+  "subspaces_F2_3": 16,
+  "exhaustive_triples": 4096,
+  "random_triples": 1000,
+  "mixed_exponent_checks": 15288,
+  "sharp_nonzero_three_halves": 176,
+  "strict_three_halves": 4257
+}
