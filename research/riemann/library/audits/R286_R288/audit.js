@@ -1,0 +1,8 @@
+"use strict";
+function audit(){
+const check=(x,m)=>{if(!x)throw Error(m)};
+let small=[],subsets=0;for(const n of [4,16]){let aps=[];for(let a=1;a<=n;a++)for(let d=1;a+2*d<=n;d++)aps.push((1<<(a-1))|(1<<(a+d-1))|(1<<(a+2*d-1)));let max=0,witness=[];for(let m=0;m<2**n;m++){subsets++;if(aps.some(p=>(m&p)===p))continue;let a=Array.from({length:n},(_,i)=>i+1).filter(x=>m>>(x-1)&1);if(a.length>max){max=a.length;witness=a}}small.push({n,max,witness});check(max*(Math.log2(n)/2+1)**2>n,"expected exact counterexample")}
+let digit=[],pairChecks=0;for(let j=1;j<=8;j++){const n=4**j;let d=0;while((3**(d+1)+1)/2<=n)d++;let A=[0];for(let i=0;i<d;i++)A=A.concat(A.map(x=>x+3**i));A=A.map(x=>x+1);let S=new Set(A);for(let i=0;i<A.length;i++)for(let k=i+1;k<A.length;k++){pairChecks++;if((A[i]+A[k])%2===0)check(!S.has((A[i]+A[k])/2),"3-AP in ternary digits")}check(Math.max(...A)<=n,"range");check((j+1)**2*A.length>n,"not a counterexample");digit.push({j,n,d,size:A.length,max:Math.max(...A),ratio_numerator:(j+1)**2*A.length,ratio_denominator:n})}
+let seed=288;const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n};let averaging=0;for(let i=0;i<6000;i++){let M=i%17,b=rnd(101)-50,t=rnd(101)-50,F=Array.from({length:M},()=>rnd(201)-100),G=Array.from({length:M},()=>rnd(201)-100),L=F.reduce((s,f,j)=>s+(f-b)*G[j],0),R=F.reduce((s,f,j)=>s+f*G[j],0),sg=G.reduce((s,g)=>s+g,0),den=M||1;check(L===R-b*sg,"distribution identity");check((den*t<=L)===(den*t+b*sg<=R),"equivalence including empty average");averaging++}
+return {subsets,small,digit,pairChecks,averaging}}
+console.log(JSON.stringify({verdict:"PASS",...audit()},null,2));

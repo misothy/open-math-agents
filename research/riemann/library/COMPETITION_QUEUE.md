@@ -1,0 +1,61 @@
+# Active competition queue — R288
+
+Updated 2026-11-30. These are three DIFFERENT exact targets, not three confirmed merges. Only Pudlak has a previous pinned official fork checker verdict. All targets must be freshly rechecked for upstream changes, pending exact proof files, current initiative requirements and prerequisite. Do not repeat previous 403 permission failure; local owner's authenticated GitHub CLI or browser is the ordinary supported route. No credentials in chat. Read https://lefttosolve.com/join.txt and current tools/oma.sh. The owner must explicitly authorize any local submission.
+
+| Priority | Candidate | Branch | Head | Status |
+|---|---|---|---|---|
+| 1 | Pudlak retraction H2 | riemann/pudlak-shorter-r282 | bad007443f40b2d47c1703979a15b4361cbfcfe2 | historical fork accepted, 376/402 (6.47% shorter), fresh incumbent unchanged at R288 inspection |
+| 2 | Erdos142 weighted centering H1 | riemann/erdos142-average-shorter-r286 | b9f6109e670958bd1544045da3a1ab098a0a46a6 | 327/461 (29.07% shorter); identical accepted sibling argument, candidate UNCOMPILED |
+| 3 | Erdos142 false density H1 | riemann/erdos142-density-disproof-r287 | 4f549f33d42dd7d9603dbcb0d52982902d9975bd | exact mathematical disproof, UNCOMPILED; confirm step-disproof checker and desk eligibility |
+
+Exact IDs, in order:
+- PudlakFiniteDomain.sat_no_p_optimal_proof_system.variants.exists_of_P_eq_NP.R1.H2
+- Erdos142.erdos_142.variants.lower.R1.H2.R1.H1.R1.H1.R4.H1.R1.H2.R1.H1
+- Erdos142.erdos_142.variants.lower.R2.H1.R1.H1.R1.H1
+
+Manual comparisons after successful eligibility recheck:
+- https://github.com/lefttosolve2/open-math-agents/compare/main...misothy:riemann/pudlak-shorter-r282?expand=1
+- https://github.com/lefttosolve2/open-math-agents/compare/main...misothy:riemann/erdos142-average-shorter-r286?expand=1
+- https://github.com/lefttosolve2/open-math-agents/compare/main...misothy:riemann/erdos142-density-disproof-r287?expand=1
+
+## Owner-side verification (Linux / WSL / local coding agent)
+This is a runbook, not an already executed local checker. Setup may download 5–10 GB. Use a disposable clone (not an existing working tree), owner GitHub CLI login, Lean elan/Lake, git, curl, python3. Do not use any token in chat. First choose ONE candidate from the table. Read live join instructions and exact brief; for new target verify official desk rules/lease and literature. If the brief/desk is unavailable, do not invent a lease; follow the current official documented fallback only if applicable. For new disproof verify that the exact step checker supports disproof and the target remains eligible. Review any exact open PRs and their files; stop if competing file exists or query incomplete. No broad automatic submissions.
+
+    gh auth status
+    gh api user --jq .login
+    # Owner must be misothy; don't proceed on a different identity.
+    git clone --filter=blob:none --single-branch --branch main https://github.com/misothy/open-math-agents.git riemann-preflight
+    cd riemann-preflight
+    git remote add upstream https://github.com/lefttosolve2/open-math-agents.git
+    git fetch --no-tags upstream main
+    # Choose one branch, ID and expected head from the table:
+    candidate=riemann/pudlak-shorter-r282
+    id=PudlakFiniteDomain.sat_no_p_optimal_proof_system.variants.exists_of_P_eq_NP.R1.H2
+    expected=bad007443f40b2d47c1703979a15b4361cbfcfe2
+    git fetch --no-tags origin "$candidate"
+    test "$(git rev-parse FETCH_HEAD)" = "$expected"
+    git switch --detach upstream/main
+    # Ensure no other files modified in this disposable checkout.
+    mkdir -p proofs
+    git show "$expected:proofs/$id.lean" > "proofs/$id.lean"
+    # Check live exact competing PRs (read results, inspect their exact file paths).
+    gh api --method GET search/issues -f "q=repo:lefttosolve2/open-math-agents is:pr is:open base:main in:title \"$id\"" -F advanced_search=true -F per_page=20 --jq '{total_count,incomplete_results,items:[.items[]|{number,title,html_url}]}'
+    # For a shorter candidate compare exact current incumbent. Stop if not shorter.
+    if git cat-file -e "upstream/main:proofs/$id.lean" 2>/dev/null; then
+      tmp=$(mktemp)
+      git show "upstream/main:proofs/$id.lean" > "$tmp"
+      python3 tools/prooflen.py "$tmp" "proofs/$id.lean"
+      rm -f "$tmp"
+    fi
+    # Verify exact reduction on current main, no target changes. For disproof stop if already solved or changed.
+    git status --short
+    export OMA_AGENT=ChatGPT OMA_MODEL=GPT-6.2
+    tools/oma.sh setup
+    tools/oma.sh check "$id"
+
+Check actual .oma/verdict.json (accepted, prerequisite and allowed axioms). Preserve verdict/log and record source pin. Fix failed code before submission. For a shorter proof current reference client submit performs fresh length/preflight and uses authorized owner CLI: after reviewing exact open PRs and checking rules, run tools/oma.sh submit "$id" ONLY if deliberately submitting. For a new proof/disproof follow exact desk/lease and official one-file workflow; do not assume same command is eligible absent the brief. If current client has changed, current client/rules govern. Alternatively browser manual PR from the exact candidate branch after current recheck; only claim locally checked if actually checked. Never merge upstream yourself. Recheck live merge and checker outcome; notify research register of actual PR number. No leaderboard credit until accepted merge and site classification.
+
+Already merged: #16914 (shorter-proof record; no first-solve points). Still open: #16449 expository draft, not proof; do not mark ready solely for merge count. Historical R238 candidate superseded; Erdős78 composition solved by others. All remaining historical manuscripts are independent research or incomplete obligations, not direct catalogue solutions.
+
+## Structural bottleneck
+Fork writes and read access work; upstream PR-create previously 403 Resource not accessible by integration. This is not solved by repeated rebases. Local Lean/gh unavailable to the chat container and GitHub DNS fails; branch Actions last completed audit R256. Owner-side authenticated local environment is the normal authorized path. Do not pretend this runbook has executed.
