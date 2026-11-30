@@ -146,3 +146,8 @@ Recovered R41. [R277–279](R277_R279.md) exact affine spectrum with simultaneou
 
 ## R286–R288 — contribution-first exact candidates
 [R286–288](R286_R288.md) audits historical official portfolio; two new exact single-file candidate branches: attributed weighted-centering shorter proof 327/461 (29.07%), and disproof of a false auxiliary Erdős142 density comparison at j=1. Both uncompiled; no new official merge. Independent finite audit verifies small extrema, ternary counterexamples j=1..8 and 6,000 exact averaging comparisons; no new progression theorem. [Active submission queue](COMPETITION_QUEUE.md) lists three distinct candidates including previously fork-accepted Pudlak, with owner-side verification runbook. 506/45 unchanged, R6–10 missing, upstream PR-create 403 unresolved. User-priority contribution-first allocation, independent research not abandoned.
+
+
+## R289–R291
+
+[R289_R291](R289_R291.md): constructive Gaussian triple coordinates, actual mixed Walsh/zeta rectangular Strassen join, written global time exponent log2(7)/2 versus 1.5, O*(2^w) space. 367 signed synthetic joins, 1,864 compatible triples, 2,721 output comparisons and 5,175 predicted/actual scalar products passed. Full tree integration, kernel certification and detailed prior-art review remain. No official acceptance; all three prerequisite blobs unchanged at observed upstream pin. 506/45 unchanged.
