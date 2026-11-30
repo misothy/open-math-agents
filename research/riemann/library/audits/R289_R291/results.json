@@ -1,0 +1,13 @@
+{
+  "seed": 289291,
+  "instances": 367,
+  "coords": 1864,
+  "checks": 2721,
+  "strict": 86,
+  "common": 77,
+  "residual": 10,
+  "allFlags": 27,
+  "naivePairs": 21091,
+  "mults": 5175,
+  "expectedMult": 5175
+}

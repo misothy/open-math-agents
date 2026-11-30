@@ -1,6 +1,6 @@
 # Project Riemann — NEXT
 
-Research branch misothy/open-math-agents / riemann/research-library-r202. Read root AGENTS.md and CHANGELOG.md, resolve live HEAD first. Previous R285 confirmed 80698a1227db1fb275ec1c47028c8cc5a00e63cc. Latest contribution-first checkpoint R288. No separate handover required.
+Research branch misothy/open-math-agents / riemann/research-library-r202. Read root AGENTS.md and CHANGELOG.md, resolve live HEAD first. Previous R285 confirmed 80698a1227db1fb275ec1c47028c8cc5a00e63cc. Latest checkpoint R291. See R289_R291.md and its executed audit. No separate handover required.
 
 ## Immediate user-priority: actual official submissions
 - Live account history exactly two observed upstream PRs: #16914 merged, #16449 open expository draft. Shorter records differ from first-solve points. No new accepted contribution in R286–288.
@@ -14,7 +14,11 @@ Research branch misothy/open-math-agents / riemann/research-library-r202. Read r
 - 506 confirmed named Lean reports, 45 outstanding (R257–259:15, R260–262:19, R263:11), last observed R256 run 46202859453. No lean/lake/elan/gh paths and no github.com DNS in chat container, branch Actions unchanged; no new independent formal targets. Owner-side authorized runbook in COMPETITION_QUEUE and recovery runner AUDIT_RECOVERY_R266.md. Historical recovery 195/200; R6–10 missing.
 - R283–285 mixed affine/CNF tree-counting theorem published; production Gaussian quotient enumerator and full prior-art comparison outstanding. R277–282 sparse XOR core compiler/counting/algorithms published, no formal verdict or established priority. R264–275 consolidation/review and original research priorities remain.
 
-## R289–291 priority
+## R292–294 priority
 1. Convert candidate queue through actual executable pinned checker and authorized owner submission (or explicitly record access/eligibility blocker). Check latest exact base, candidate blobs and advanced pending title/file search; do not repeat integration 403 without permission change. First Pudlak, then averaging, then disproof if exact target remains available and official checker supports it. Record actual PR and accepted verdict only. Reconcile open paper without chasing merge count.
 2. Broaden exact official portfolio beyond repeated Pudlak check: search tractable known results and exact steps with no pending competitor; precise brief/lease/literature, no artificial reductions or redundant easy ports. Favor genuine known-result formalizations/first-solve steps that receive points over shorter records alone. If checker unavailable, preserve only defensible uncompiled candidates and disclose. No false first-solve, no fabricated lease.
 3. Recover actual 45 independent Lean checks using pinned recovery instructions, do not just poll. Advance a substantial original main theorem or close R285 production linkage and prior-art review; rotate R68–69/R194/R198 or other exact source if appropriate. R6–10 recovery and precise catalogue crosswalk remain. Do not abandon independent research permanently for merge metrics. Update NEXT/CHANGELOG and registers atomically.
+
+## R291 delta
+- New written global counting bound O*(2^((log2 7)/2*w)) with constructive Gaussian basis and actual matrix contraction audit; see library/R289_R291.md. {"seed":289291,"instances":367,"coords":1864,"checks":2721,"strict":86,"common":77,"residual":10,"allFlags":27,"naivePairs":21091,"mults":5175,"expectedMult":5175}. Full tree integration and detailed literature comparison remain. No kernel verdict.
+- Upstream dd34470f77e30b87f6e8d4569a74e9ed0c6a6b07: first two incumbent blobs unchanged, third proof absent, exact advanced open-title searches all zero/incomplete=false. Reduction prerequisites not freshly located. No new PR/lease/credit, prior 403 not retried. Focus next on actual authorized conversion, alternate tractable exact first-solve target, verification recovery and independent main theorem closure.
