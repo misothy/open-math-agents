@@ -181,3 +181,7 @@ R295–297 closes actual full-tree integration, derives exact subspace arrangeme
 
 ## R300 stress test
 R194 recovered; R298–300 exact value-dependent symmetrization, weighted Steiner equivalence, realizable local VC hardness, executable optimum and actual emitted gates with exact context/vertex accounting. Established underlying Steiner and BDD optimization attributed; no independent novelty or kernel claim. Official two incumbents unchanged, third proof absent, reduction/catalogue retrieval blocked, no new exact target or PR. Prior 403 unchanged, 506/45 unchanged. Rotate to different original obligation and positive exact official work, not repeated refinements of schedule optimization.
+
+
+## R303 stress test: recognition realignment
+Actual first merge verified bot/official checker, shortest record not first solve. Server checker fallback means local Lean lack is not by itself a blocker for properly authorized upstream PR; actual PR permission still unresolved. Prioritize eligible known results and exact steps with legitimate point credit, avoid duplicate or artificial reductions. Sampled current catalogue and real mathematical CRT certificate for A325116 conditional on Dickson, known implication attributed, no proof claim. No new official PR or kernel target. 506/45 unchanged. User-directed recognition audit rather than three independent main theorem closures; resume historical priorities in parallel.

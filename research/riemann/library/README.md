@@ -162,3 +162,6 @@ Recovered R41. [R277–279](R277_R279.md) exact affine spectrum with simultaneou
 
 
 [R298–R300](R298_R300.md): optimal R194 interpolation schedules, value-dependent symmetrization, weighted Steiner/VC equivalence and actual emitter audit; written/tested, not kernel-certified or independently novel.
+
+
+[R301–R303](R301_R303.md): actual first-merge attribution audit, maximal-run centre restriction and explicit Dickson-conditional certificate; written/tested, not a new unconditional proof or official acceptance.
