@@ -177,3 +177,7 @@ R287 parent solved by others, retired; R293 genuine erroneous auxiliary H1 candi
 
 ## R297 stress test
 R295–297 closes actual full-tree integration, derives exact subspace arrangement and invokes existing branch-width algorithms for end-to-end FPT; tested exact small tree optimizer, proved incomparable explicit parameter examples. No new kernel target or independent novelty, no executable external decomposition, no claim of new priority. Official fresh check partial; previous permission blocker unresolved, no PR. 506/45 unchanged, R6–10 missing. Next rotate to genuine positive exact target and other historical main theorem; do not extend solely for checkpoint counts.
+
+
+## R300 stress test
+R194 recovered; R298–300 exact value-dependent symmetrization, weighted Steiner equivalence, realizable local VC hardness, executable optimum and actual emitted gates with exact context/vertex accounting. Established underlying Steiner and BDD optimization attributed; no independent novelty or kernel claim. Official two incumbents unchanged, third proof absent, reduction/catalogue retrieval blocked, no new exact target or PR. Prior 403 unchanged, 506/45 unchanged. Rotate to different original obligation and positive exact official work, not repeated refinements of schedule optimization.

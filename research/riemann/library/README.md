@@ -159,3 +159,6 @@ Recovered R41. [R277–279](R277_R279.md) exact affine spectrum with simultaneou
 
 
 [R295–R297](R295_R297.md): complete R291 integration, exact subspace arrangement and FPT decomposition transfer, executed audit; written/tested, not kernel-certified or independently novel.
+
+
+[R298–R300](R298_R300.md): optimal R194 interpolation schedules, value-dependent symmetrization, weighted Steiner/VC equivalence and actual emitter audit; written/tested, not kernel-certified or independently novel.
