@@ -1,0 +1,23 @@
+{
+  "seed": 295297,
+  "instances": 425,
+  "originalComparisons": 855,
+  "subtrees": 6712,
+  "tableEntries": 21992,
+  "joins": 2948,
+  "strict": 53,
+  "common": 384,
+  "residual": 144,
+  "allFlags": 2,
+  "inconsistent": 36,
+  "emptyClauses": 1,
+  "zeroVars": 2,
+  "cutChecks": 12884,
+  "submodularChecks": 1074774,
+  "rowChecks": 12884,
+  "optimalTrees": 81,
+  "enumeratedTrees": 19645,
+  "expectedMult": 22180,
+  "controls": 3,
+  "mults": 22180
+}

@@ -156,3 +156,6 @@ Recovered R41. [R277–279](R277_R279.md) exact affine spectrum with simultaneou
 ## R292–R294
 
 [R292_R294](R292_R294.md): explicit attributed eventual density bound and retirement of superseded R287; exact Erdős102 H1 false quantifier disproof candidate at bd48d5c6efc495687e0e72ed4491288217864c5b, uncompiled; full written nonpositive-density boundary h(c,n)=min(n,2), actual finite audit {"seed":2942026,"triples":341376,"ordered":10000,"negative":8769,"controls":3,"lineChecks":133672,"configurationSizes":33,"tailChecks":2000}. No new upstream submission or verification. 506/45 unchanged.
+
+
+[R295–R297](R295_R297.md): complete R291 integration, exact subspace arrangement and FPT decomposition transfer, executed audit; written/tested, not kernel-certified or independently novel.
