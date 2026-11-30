@@ -168,3 +168,8 @@ User explicitly asked why only one merge and for other candidates. Reconciled fu
 ## R291 stress test
 
 R285 production Gaussian enumeration obligation replaced with a stronger constructive decomposition, actual signed mixed contraction and explicit Strassen complexity bound. Independent brute-force local audit passed, full-tree integration and prior-art review remain. D4 three-subspace decomposition and tensor contraction prior art acknowledged; no kernel or novelty claim. Official three-target portfolio remains exact and uncontested by best-effort title search, prerequisites unchanged at pin, prior permission failure not retried. No alternate exact target produced this batch; prioritize authorized conversion and known-result portfolio expansion rather than endless refinements. 506/45 unchanged.
+
+
+## R294 stress test
+
+R287 parent solved by others, retired; R293 genuine erroneous auxiliary H1 candidate staged, no kernel/lease/credit. Exact positivity and full nonpositive boundary tested; corrected target equivalent to original and not an artificial reduction. Literature known result attributed; no new progression theorem. Prioritize positive known-result work and actual checker/submission recovery, not increasing disproof count. Independent historical research and 45 checks outstanding.

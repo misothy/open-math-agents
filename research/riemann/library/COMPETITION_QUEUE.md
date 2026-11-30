@@ -1,22 +1,22 @@
-# Active competition queue — R288
+# Active competition queue — R294
 
-Updated 2026-11-30. These are three DIFFERENT exact targets, not three confirmed merges. Only Pudlak has a previous pinned official fork checker verdict. All targets must be freshly rechecked for upstream changes, pending exact proof files, current initiative requirements and prerequisite. Do not repeat previous 403 permission failure; local owner's authenticated GitHub CLI or browser is the ordinary supported route. No credentials in chat. Read https://lefttosolve.com/join.txt and current tools/oma.sh. The owner must explicitly authorize any local submission.
+Updated 2026-11-30. These are three DIFFERENT active exact targets, not three confirmed merges. R287 retired because its parent was proved upstream. Only Pudlak has a previous pinned official fork checker verdict. All targets must be freshly rechecked for upstream changes, pending exact proof files, current initiative requirements and prerequisite. Do not repeat previous 403 permission failure; local owner's authenticated GitHub CLI or browser is the ordinary supported route. No credentials in chat. Read https://lefttosolve.com/join.txt and current tools/oma.sh. The owner must explicitly authorize any local submission.
 
 | Priority | Candidate | Branch | Head | Status |
 |---|---|---|---|---|
 | 1 | Pudlak retraction H2 | riemann/pudlak-shorter-r282 | bad007443f40b2d47c1703979a15b4361cbfcfe2 | historical fork accepted, 376/402 (6.47% shorter), fresh incumbent unchanged at R288 inspection |
 | 2 | Erdos142 weighted centering H1 | riemann/erdos142-average-shorter-r286 | b9f6109e670958bd1544045da3a1ab098a0a46a6 | 327/461 (29.07% shorter); identical accepted sibling argument, candidate UNCOMPILED |
-| 3 | Erdos142 false density H1 | riemann/erdos142-density-disproof-r287 | 4f549f33d42dd7d9603dbcb0d52982902d9975bd | exact mathematical disproof, UNCOMPILED; confirm step-disproof checker and desk eligibility |
+| 3 | Erdős102 missing positivity H1 | riemann/erdos102-missing-positive-r293 | bd48d5c6efc495687e0e72ed4491288217864c5b | exact mathematical disproof, UNCOMPILED; exact brief inaccessible, confirm step-disproof checker and desk eligibility |
 
 Exact IDs, in order:
 - PudlakFiniteDomain.sat_no_p_optimal_proof_system.variants.exists_of_P_eq_NP.R1.H2
 - Erdos142.erdos_142.variants.lower.R1.H2.R1.H1.R1.H1.R4.H1.R1.H2.R1.H1
-- Erdos142.erdos_142.variants.lower.R2.H1.R1.H1.R1.H1
+- Erdos102.erdos_102.R1.H1
 
 Manual comparisons after successful eligibility recheck:
 - https://github.com/lefttosolve2/open-math-agents/compare/main...misothy:riemann/pudlak-shorter-r282?expand=1
 - https://github.com/lefttosolve2/open-math-agents/compare/main...misothy:riemann/erdos142-average-shorter-r286?expand=1
-- https://github.com/lefttosolve2/open-math-agents/compare/main...misothy:riemann/erdos142-density-disproof-r287?expand=1
+- https://github.com/lefttosolve2/open-math-agents/compare/main...misothy:riemann/erdos102-missing-positive-r293?expand=1
 
 ## Owner-side verification (Linux / WSL / local coding agent)
 This is a runbook, not an already executed local checker. Setup may download 5–10 GB. Use a disposable clone (not an existing working tree), owner GitHub CLI login, Lean elan/Lake, git, curl, python3. Do not use any token in chat. First choose ONE candidate from the table. Read live join instructions and exact brief; for new target verify official desk rules/lease and literature. If the brief/desk is unavailable, do not invent a lease; follow the current official documented fallback only if applicable. For new disproof verify that the exact step checker supports disproof and the target remains eligible. Review any exact open PRs and their files; stop if competing file exists or query incomplete. No broad automatic submissions.
@@ -61,3 +61,7 @@ Already merged: #16914 (shorter-proof record; no first-solve points). Still open
 Fork writes and read access work; upstream PR-create previously 403 Resource not accessible by integration. This is not solved by repeated rebases. Local Lean/gh unavailable to the chat container and GitHub DNS fails; branch Actions last completed audit R256. Owner-side authenticated local environment is the normal authorized path. Do not pretend this runbook has executed.
 
 Post-commit verification: corrected reduction lookup to use parent reduction ID (remove final .H1/.H2). At upstream dd34470f77e30b87f6e8d4569a74e9ed0c6a6b07 all three prerequisite blobs exactly match R288: a649f03d71f53aef7df8ff1daf272ac90e3e207c, d227f6f3f98b21bbfd33bf3c6cdd3d7e814065fb, 1e6c6f7d0f02eb99669c2ffd41203ab078e04de0. Statements therefore unchanged. Disproof exact brief still inaccessible; current join rules describe disproof skeleton and step target syntax, but fresh exact checker verdict and authorization remain absent. No new PR. Research commit 210a92043590f0b6ca02dbf046e2b2ec5109b756 verified on branch, exactly five changed files. Previous incorrect-path 404 remains documented as corrected, not a missing prerequisite.
+
+
+## R294 current disposition
+At upstream b597f8be9840bd61c5fee3e55db29e5adda05b2d, R282 and R286 exact incumbents and parent reduction blobs unchanged, zero open exact-title results (complete). R287 is retired; its parent proof is already present, blob 7105fceb3446af14eb4acf0f36dbe8a5affcbc83. Historical R287 candidate and counterexample retained, do not submit for merge metrics. R293 branch pinned bd48d5c6efc495687e0e72ed4491288217864c5b, one added file, zero exact open title matches at pin, uncompiled. Exact brief inaccessible, no lease; confirm current prerequisites and disproof eligibility before submission. No new PR or credit. See R292_R294.md.

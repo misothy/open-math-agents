@@ -151,3 +151,8 @@ Recovered R41. [R277–279](R277_R279.md) exact affine spectrum with simultaneou
 ## R289–R291
 
 [R289_R291](R289_R291.md): constructive Gaussian triple coordinates, actual mixed Walsh/zeta rectangular Strassen join, written global time exponent log2(7)/2 versus 1.5, O*(2^w) space. 367 signed synthetic joins, 1,864 compatible triples, 2,721 output comparisons and 5,175 predicted/actual scalar products passed. Full tree integration, kernel certification and detailed prior-art review remain. No official acceptance; all three prerequisite blobs unchanged at observed upstream pin. 506/45 unchanged.
+
+
+## R292–R294
+
+[R292_R294](R292_R294.md): explicit attributed eventual density bound and retirement of superseded R287; exact Erdős102 H1 false quantifier disproof candidate at bd48d5c6efc495687e0e72ed4491288217864c5b, uncompiled; full written nonpositive-density boundary h(c,n)=min(n,2), actual finite audit {"seed":2942026,"triples":341376,"ordered":10000,"negative":8769,"controls":3,"lineChecks":133672,"configurationSizes":33,"tailChecks":2000}. No new upstream submission or verification. 506/45 unchanged.
