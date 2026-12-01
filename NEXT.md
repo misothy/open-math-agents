@@ -1,6 +1,6 @@
 # Project Riemann — NEXT
 
-Research branch misothy/open-math-agents / riemann/research-library-r202. Read root AGENTS.md and CHANGELOG.md, resolve live HEAD first. Previous R285 confirmed 80698a1227db1fb275ec1c47028c8cc5a00e63cc. Latest published research checkpoint R306 after recovery. Latest local mathematical checkpoint R348. See R304_R306.md and its executed audit.
+Research branch misothy/open-math-agents / riemann/research-library-r202. Read root AGENTS.md and CHANGELOG.md, resolve live HEAD first. Previous R285 confirmed 80698a1227db1fb275ec1c47028c8cc5a00e63cc. Contiguous published checkpoint R306; R343–R348 separately restored. Latest local R348. R307–R342 (36 iterations) pending.
 
 ## Immediate user-priority: actual official submissions
 - Live account history exactly two observed upstream PRs: #16914 merged, #16449 open expository draft. Shorter records differ from first-solve points. No new accepted contribution through R294.
@@ -46,3 +46,8 @@ Post-commit verification: corrected reduction lookup to use parent reduction ID 
 
 ## R306 partial recovery / R348 backlog
 R304–306 exact manuscript and executed audit restored. R307–348 remain local, 42 pending iterations, in RIEMANN_R348_RECOVERY_WITH_SUPPLEMENTS.zip. Previous write timeouts and 429/422 failures left R303 unchanged. Reconcile against actual new HEAD rather than using the R303-only fixture blindly. No new Lean verdict or official acceptance; historical counts 506/45 and one merge. Priority: publish remaining backlog, recover pinned checks, recheck official eligibility. End every report with updated copy-ready handover (user directive).
+
+## R343–R348 non-contiguous publication recovery
+- R304–306 publication verified on live branch at 0d28854ed608fa147b00422ab70c8537458190db; exact three artifacts restored after earlier write timeouts and 429/422 errors. R343–348 exact two manuscripts and two audit/result pairs restored separately, with all six Git blob hashes matching local originals. R307–342 remain unpublished (36 iterations); latest local R348. Contiguous coverage remains through R306. Use RIEMANN_R348_RECOVERY_WITH_SUPPLEMENTS.zip for remaining files; do not run the old R303-only recovery guard or overwrite restored work.
+- R343–345: canonical closure model bijection, exact closure-syndrome degree, fixed-degree W[1]-completeness, interaction-cover counting. Attribution correction: Arvind–Guruswami IPEC 2021 already proved general codimension XP and W[1]-hardness. R346–348: SCC-primal cover counting, clausewise linear affine-backdoor plane hitting, O(3^k poly(N)) detection/counting, factor-two dimension approximation and coordinate comparison. Audits previously executed twice; no new kernel verdict or independent originality; exact historical source linkage outstanding. Clausewise not global semantic optimum.
+- 506 historically confirmed Lean reports; 45 outstanding; one official merge. No fresh eligibility or new official PR. Earlier upstream permission 403 unresolved. Next recover R307–342 exact artifacts and verification; eligible first-proof/known-result submissions. Include current copy-ready handover prompt at end of every report.

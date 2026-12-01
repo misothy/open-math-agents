@@ -165,3 +165,9 @@ Recovered R41. [R277–279](R277_R279.md) exact affine spectrum with simultaneou
 
 
 [R301–R303](R301_R303.md): actual first-merge attribution audit, maximal-run centre restriction and explicit Dickson-conditional certificate; written/tested, not a new unconditional proof or official acceptance.
+
+[R304–R306](R304_R306.md): division-free ring-valued mixed joins and exact generic monotone multiplication bound; written and previously audited, no kernel verdict. Published at 0d28854ed608fa147b00422ab70c8537458190db.
+
+[R343–R345](R343_R345.md): closure-syndrome degree, fixed-degree W[1]-completeness and interaction-cover counting; preserve Arvind–Guruswami IPEC 2021 attribution correction.
+
+[R346–R348](R346_R348.md): improved SCC-primal cover counting, clausewise linear-backdoor plane-hitting characterization and exact detection/counting with approximation guarantees. Both latter batches written and audited; not kernel-certified or independently novel. Non-contiguous restoration: R307–342 pending.
