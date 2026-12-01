@@ -185,3 +185,11 @@ Recovered intermediate batches (written and historically audited, not independen
 - [R340–R342](R340_R342.md): two-sided error region and critical alphabet.
 
 Remaining gaps R307–312, R319–321, and independent review artifacts. Earlier local audits are not fresh remote verification.
+
+[R307–R309](R307_R309.md): exceptional-row permanent compression, reverse AD and batched one-hot witness messages. [R310–R312](R310_R312.md): component-ordered adaptive full/sparse prover. [Independent R312 review](R312_INDEPENDENT_REVIEW.md), [audit](audits/R312_independent_review/independent_audit.py), [results](audits/R312_independent_review/independent_results.json).
+
+[R319–R321](R319_R321.md): characteristic-dependent Jordan recurrence and exact threshold; classical Jordan tensor-product attribution.
+
+[Independent R333 review](R333_INDEPENDENT_REVIEW.md), [audit](audits/R333_independent_review/independent_audit.py), [results](audits/R333_independent_review/independent_results.json). [Independent R336 review](R336_SYMBOLIC_REVIEW.md), [audit](audits/R336_symbolic_review/symbolic_audit.py), [results](audits/R336_symbolic_review/symbolic_results.json).
+
+R304–348 staged research recovery complete subject to live ref verification; 45 numbered manuscript/audit/result artifacts and nine independent-review artifacts exactly restored. No new Lean verdict or established novelty. Earlier recovery notes are historical.

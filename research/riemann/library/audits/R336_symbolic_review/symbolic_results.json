@@ -1,0 +1,1 @@
+{"accepted": 882, "assignments": 2424, "emitted_gates": 6683588, "exact_monomial_products": 50980, "exact_output_polynomials": 7940, "instances": 128, "intermediate_monomials": 219430, "max_variables": 6, "negative_controls": 1, "output_nonzero_coefficients": 24650, "symbolic_gates": 1920702, "syntactic_products": 3471284}
