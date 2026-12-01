@@ -171,3 +171,17 @@ Recovered R41. [R277–279](R277_R279.md) exact affine spectrum with simultaneou
 [R343–R345](R343_R345.md): closure-syndrome degree, fixed-degree W[1]-completeness and interaction-cover counting; preserve Arvind–Guruswami IPEC 2021 attribution correction.
 
 [R346–R348](R346_R348.md): improved SCC-primal cover counting, clausewise linear-backdoor plane-hitting characterization and exact detection/counting with approximation guarantees. Both latter batches written and audited; not kernel-certified or independently novel. Non-contiguous restoration: R307–342 pending.
+
+Recovered intermediate batches (written and historically audited, not independently novelty-certified or kernel-verified):
+
+- [R313–R315](R313_R315.md): binary multilinear permutation witness and Boolean-quotient linkage.
+- [R316–R318](R316_R318.md): rectangular injections and exact factored-polynomial sum-check.
+- [R322–R324](R322_R324.md): integral zeta similarity, Smith invariants, composite-modulus nilpotency.
+- [R325–R327](R325_R327.md): reset-sensitive semiring OBDD circuits and first marginals.
+- [R328–R330](R328_R330.md): quadratic soundness–rigidity in odd characteristic.
+- [R331–R333](R331_R333.md): arbitrary-degree support LP and exact special regimes.
+- [R334–R336](R334_R336.md): shallow adjoints and second marginals.
+- [R337–R339](R337_R339.md): matching signatures, ranks, deterministic communication, one-sided fingerprinting.
+- [R340–R342](R340_R342.md): two-sided error region and critical alphabet.
+
+Remaining gaps R307–312, R319–321, and independent review artifacts. Earlier local audits are not fresh remote verification.
