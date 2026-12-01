@@ -206,3 +206,6 @@ Actual ordinary coefficient-message versus affine error-plan two-way translation
 ## R249
 
 R247 and both R248 workflows fully passed (41 new reports, 413 cumulative). Consolidated adaptive affine sum-check manuscript with verified Bellman, stability, actual polynomial bridge and stopping support objective; exact coverage and endpoint degeneracy written with 11 formal targets pending. External review candidate, not journal submission or confirmed novelty. 1,568 exact tree tests/16 explicit pairs. No new official acceptance.
+
+## R351
+Exact historical R200 polynomial recovered from archive blob 3b10dd16843bd23af27ef44346a5d936a805f1a5; R318 is the original polynomial, not a replacement. R349–351 written arbitrary-order overlap-sensitive algorithm and cached row-major prover, two deterministic audits passed. Written linkage closed; full formal algorithm, degree/complexity and independent novelty review outstanding. No new named kernel report. R286 retired due exact shorter competitor. Rotate away from further routine permanent extensions.
