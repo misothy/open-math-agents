@@ -1,6 +1,6 @@
 # Project Riemann — NEXT
 
-Research branch misothy/open-math-agents / riemann/research-library-r202. Read root AGENTS.md and CHANGELOG.md, resolve live HEAD first. Previous R285 confirmed 80698a1227db1fb275ec1c47028c8cc5a00e63cc. Latest checkpoint R303. See R301_R303.md and its executed audit. No separate handover required.
+Research branch misothy/open-math-agents / riemann/research-library-r202. Read root AGENTS.md and CHANGELOG.md, resolve live HEAD first. Previous R285 confirmed 80698a1227db1fb275ec1c47028c8cc5a00e63cc. Latest published research checkpoint R306 after recovery. Latest local mathematical checkpoint R348. See R304_R306.md and its executed audit.
 
 ## Immediate user-priority: actual official submissions
 - Live account history exactly two observed upstream PRs: #16914 merged, #16449 open expository draft. Shorter records differ from first-solve points. No new accepted contribution through R294.
@@ -43,3 +43,6 @@ Post-commit verification: corrected reduction lookup to use parent reduction ID 
 ## R303 delta
 - First merge #16914 actual timeline github-actions[bot] 2026-11-28 09:06:01Z, corrected head eba7c746189235848bda7a9569b284d4804c7e41, check job 140928584713 all steps success; first-solve credit separate. Current rules explicitly allow official server checker without local Lean if owner can create PR. No credit endpoint, no bypass. Dedicated profile/pending API unavailable. Owner-side manual links in COMPETITION_QUEUE.md. No new PR/credit.
 - Upstream c14d257ecdee3ddaddff5bf5e699386c7026135a, directory counts 29863 proofs/15006 reductions/24891 statements nontruncated; original known catalogue 267 absent proof paths (not necessarily available), exact three active searches zero, all three reductions unchanged. Two branch comparisons one file each; Pudlak timeout. Sampled many competing/hard leaves; no positive exact new proof. Erdős366 R1.H1 false but already excluded by alternate R2, do not duplicate. A325116 H1 no exact competitor but existence genuinely open; H2 contested. R302 central restriction and R303 explicit conditional Dickson CRT certificate (known implication, no unconditional existence). Audit executed; see R301_R303.md. 506/45 unchanged; no new Lean targets. Next prioritize actual authorized first-proof route, not more shortest records solely for leaderboard; rotate to original main theorem when eligibility blocked.
+
+## R306 partial recovery / R348 backlog
+R304–306 exact manuscript and executed audit restored. R307–348 remain local, 42 pending iterations, in RIEMANN_R348_RECOVERY_WITH_SUPPLEMENTS.zip. Previous write timeouts and 429/422 failures left R303 unchanged. Reconcile against actual new HEAD rather than using the R303-only fixture blindly. No new Lean verdict or official acceptance; historical counts 506/45 and one merge. Priority: publish remaining backlog, recover pinned checks, recheck official eligibility. End every report with updated copy-ready handover (user directive).
