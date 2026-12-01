@@ -195,3 +195,5 @@ Remaining gaps R307–312, R319–321, and independent review artifacts. Earlier
 R304–348 staged research recovery complete subject to live ref verification; 45 numbered manuscript/audit/result artifacts and nine independent-review artifacts exactly restored. No new Lean verdict or established novelty. Earlier recovery notes are historical.
 
 [R349–R351](R349_R351.md): exact historical R200 polynomial linkage, arbitrary witness-order residual formula and overlap-sensitive FPT, sharp suffix-trie enumeration count and cached field-interpolated row-major prover. [Audit](audits/R349_R351/audit.py), [results](audits/R349_R351/results.json). Both local executions identical, no new kernel verdict or established novelty.
+
+[R352–R354](R352_R354.md): exact historical R68/R69 source recovery, deterministic frontier scan, hierarchical contraction and explicit parameter/ordered-rank separations. [Audit](audits/R352_R354/audit.py), [results](audits/R352_R354/results.json). Prior art attributed, both local executions identical, no new kernel verdict or independent originality.

@@ -209,3 +209,6 @@ R247 and both R248 workflows fully passed (41 new reports, 413 cumulative). Cons
 
 ## R351
 Exact historical R200 polynomial recovered from archive blob 3b10dd16843bd23af27ef44346a5d936a805f1a5; R318 is the original polynomial, not a replacement. R349–351 written arbitrary-order overlap-sensitive algorithm and cached row-major prover, two deterministic audits passed. Written linkage closed; full formal algorithm, degree/complexity and independent novelty review outstanding. No new named kernel report. R286 retired due exact shorter competitor. Rotate away from further routine permanent extensions.
+
+## R354
+Exact R68/R69 originals recovered, general-width geometric theorem refined with frontier and supplied-hierarchy algorithms, explicit order-rank separation. Two audits passed identically. R325–336 mixed-width circuit and marginals remain separate; full historical kernel linkage outstanding. Markov–Shi and Nisan theory credited. Rotate away from routine OBDD extensions. No new official acceptance or independent novelty confirmation.
