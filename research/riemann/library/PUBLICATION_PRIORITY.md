@@ -215,3 +215,6 @@ Exact R68/R69 originals recovered, general-width geometric theorem refined with 
 
 ## R357
 Exact R207/R248 sources recovered. General-degree antichain frontier and near-linear root-curve algorithm, sharp final-round segment bound. Both local audits pass. Historical affine kernel reports already counted; arbitrary-degree and heap proof linkage remain written, no new kernel verdict. Rotate away from routine sum-check extensions.
+
+## R360
+Exact R158 recovered from archive/R156-R160-original.md and historical R228/R229 records. R358–360 sharp fixed-density minimum rank scale exp(n h(a))/sqrt(n), variance-sensitive entropy estimate, stronger exact deterministic interaction-treewidth coefficient. Two identical final audits; no new kernel verdict/novelty. R220 equal-width frontier predates R352; do not claim new equal-width theorem or double count. Next prioritize actual pinned Lean checks and complete eligible official proofs; recover R6–10 and R09/R10 exact sources. No unrestricted log-rank claim.
