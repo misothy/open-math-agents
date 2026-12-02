@@ -177,3 +177,6 @@ Upstream 206722d78eeb98b5545593da003dbe9377912a14: Pudlak H2 incumbent/prerequis
 
 ## R360 eligibility recheck
 Upstream f9f8ec101b8b6be92e3b8bdfa2516c84e7f21333: Pudlak H2 incumbent and prerequisite unchanged (088862a6, a649f03d), Erdos102 H1 absent 404 and prerequisite unchanged fecc9d00; both exact-title searches zero complete. Exact briefs and owner open-rejections endpoint inaccessible; no fresh submission clearance. R286 remains retired. Prior 403 unresolved; no new PR or credit.
+
+## R363 eligibility recheck
+Upstream d22cb86fce3920750815c15c8b2cbe58eed01e17: Pudlak H2 incumbent and prerequisite unchanged (088862a6, a649f03d), Erdos102 H1 absent 404 and prerequisite unchanged fecc9d00; both exact-title searches zero complete. Exact briefs and owner open-rejections endpoint inaccessible; no fresh submission clearance. R286 remains retired. Prior 403 unresolved; no new PR or credit.

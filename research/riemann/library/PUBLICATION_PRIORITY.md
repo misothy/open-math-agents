@@ -218,3 +218,6 @@ Exact R207/R248 sources recovered. General-degree antichain frontier and near-li
 
 ## R360
 Exact R158 recovered from archive/R156-R160-original.md and historical R228/R229 records. R358–360 sharp fixed-density minimum rank scale exp(n h(a))/sqrt(n), variance-sensitive entropy estimate, stronger exact deterministic interaction-treewidth coefficient. Two identical final audits; no new kernel verdict/novelty. R220 equal-width frontier predates R352; do not claim new equal-width theorem or double count. Next prioritize actual pinned Lean checks and complete eligible official proofs; recover R6–10 and R09/R10 exact sources. No unrestricted log-rank claim.
+
+## R363
+Exact R41 original recovered. R361–363 establish binary critical-clause counts, unique graph Tseitin MUS and exact weighted violation enumerator. Graph hypothesis checked by explicit nongraph counterexample. R41.D 2-connected case is folklore per SAT 2022 Lemma 2.18. Two final audits identical; no new kernel verdict/novelty. R6–10 exact originals still unavailable. Next actual authorized formal execution and complete eligible official proofs; rotate to different original theorem package.
