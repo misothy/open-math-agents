@@ -1,0 +1,1 @@
+{"actual_messages": 84640, "antichain_pairs": 7473, "deterministic_masses": 4200, "games": 250, "heap_comparisons": 5310, "honest_checks": 4086, "hull_checks": 1192, "inserts": 5119, "max_segments": 2187, "meld_calls": 20061, "pops": 670, "sharp_families": 13, "sharp_segments": 4061, "support_checks": 2384}

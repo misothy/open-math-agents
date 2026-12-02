@@ -81,3 +81,6 @@ Official join.txt now explicitly documents skipping local Lean when unavailable,
 
 ## R354 eligibility recheck
 Upstream 8682f7fb045ac269a6fc4b3bf98c971e5bdb33f8: Pudlak H2 incumbent and prerequisite unchanged (088862a6, a649f03d), Erdos102 H1 proof absent 404 and prerequisite unchanged fecc9d00; both exact-title searches zero, complete. Both exact briefs inaccessible; no fresh submission clearance. R286 remains retired. Prior 403 unresolved; no new PR or credit.
+
+## R357 recheck
+Upstream 206722d78eeb98b5545593da003dbe9377912a14: Pudlak H2 incumbent/prerequisite unchanged; Erdos102 H1 proof absent and prerequisite unchanged. Both exact-title searches zero complete; briefs inaccessible. No new PR, lease or credit; prior 403 unresolved. R286 retired.

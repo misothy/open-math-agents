@@ -212,3 +212,6 @@ Exact historical R200 polynomial recovered from archive blob 3b10dd16843bd23af27
 
 ## R354
 Exact R68/R69 originals recovered, general-width geometric theorem refined with frontier and supplied-hierarchy algorithms, explicit order-rank separation. Two audits passed identically. R325–336 mixed-width circuit and marginals remain separate; full historical kernel linkage outstanding. Markov–Shi and Nisan theory credited. Rotate away from routine OBDD extensions. No new official acceptance or independent novelty confirmation.
+
+## R357
+Exact R207/R248 sources recovered. General-degree antichain frontier and near-linear root-curve algorithm, sharp final-round segment bound. Both local audits pass. Historical affine kernel reports already counted; arbitrary-degree and heap proof linkage remain written, no new kernel verdict. Rotate away from routine sum-check extensions.
