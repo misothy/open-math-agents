@@ -1,0 +1,53 @@
+{
+  "seed": 1222645448,
+  "cases": [
+    {
+      "n": 1,
+      "hidden": 20,
+      "pairedHidden": 40,
+      "variables": 42,
+      "clauses": 87,
+      "maxOcc": 8,
+      "cycles": 1,
+      "models": 1
+    },
+    {
+      "n": 2,
+      "hidden": 77,
+      "pairedHidden": 154,
+      "variables": 159,
+      "clauses": 338,
+      "maxOcc": 9,
+      "cycles": 1,
+      "models": 4
+    },
+    {
+      "n": 3,
+      "hidden": 194,
+      "pairedHidden": 388,
+      "variables": 398,
+      "clauses": 859,
+      "maxOcc": 9,
+      "cycles": 2,
+      "models": 128
+    },
+    {
+      "n": 4,
+      "hidden": 395,
+      "pairedHidden": 790,
+      "variables": 807,
+      "clauses": 1758,
+      "maxOcc": 9,
+      "cycles": 6,
+      "models": 24576
+    }
+  ],
+  "verifierChecks": 66066,
+  "modelChecks": 24709,
+  "firstChecks": 2000,
+  "coefficientChecks": 264264,
+  "pairChecks": 24,
+  "auxFlipChecks": 5591,
+  "booleanCoeffChecks": 91260,
+  "negative": 800
+}

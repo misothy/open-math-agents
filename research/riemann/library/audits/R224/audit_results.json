@@ -1,0 +1,9 @@
+{
+  "parameter_cases": 546,
+  "enumerated_multisets": 501024,
+  "exact_disjoint_regime": 301,
+  "johnson_improvements": 12,
+  "gaps_after_both_bounds": 1,
+  "schedule_checks": 3000,
+  "status": "pass"
+}

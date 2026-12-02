@@ -1,0 +1,29 @@
+{
+  "block_tables": 593,
+  "local_block_pattern_checks": 4345,
+  "integrated_cnf_instances": 300,
+  "expanded_assignment_enumerations": 428732,
+  "coefficient_tensors": 6651,
+  "tensor_evaluations": 4789611,
+  "probability_details": {
+    "1": {
+      "tensors": 9,
+      "evaluations_per_tensor": 9,
+      "min_nonzero_evaluations": 6,
+      "tight_nonzero_tensors": 8
+    },
+    "2": {
+      "tensors": 81,
+      "evaluations_per_tensor": 81,
+      "min_nonzero_evaluations": 36,
+      "tight_nonzero_tensors": 32
+    },
+    "3": {
+      "tensors": 6561,
+      "evaluations_per_tensor": 729,
+      "min_nonzero_evaluations": 216,
+      "tight_nonzero_tensors": 128
+    }
+  },
+  "status": "pass"
+}

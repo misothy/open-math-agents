@@ -1,0 +1,1 @@
+{"both_endpoints_nonzero": 837, "endpoint_checks": 8788, "full_sparse_checks": 53, "matrices": 53, "mod_1009": 22, "mod_101": 22, "mod_17": 22, "mod_6": 20, "mod_8": 20, "nonboolean_checks": 4394, "nonzero_initial": 62, "nonzero_terminal": 62, "oracle_calls": 13394, "oracle_transitions": 2209660, "terminal_checks": 106, "transcripts": 106, "unsupported_checks": 2400}

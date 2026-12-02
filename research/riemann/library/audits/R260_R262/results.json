@@ -1,0 +1,22 @@
+{
+  "seedInitial": 260262,
+  "seedFinal": 4193513551,
+  "finiteFieldCases": 225,
+  "formalOriginalProofs": 450,
+  "formalForwardIdentities": 450,
+  "formalReverseIdentities": 450,
+  "formalFrobeniusGateChecks": 2738,
+  "placeholderLinearityChecks": 225,
+  "emittedOps": 23485,
+  "maxForwardRatio": 3.090909090909091,
+  "primePowerCases": 240,
+  "primePowerFormalProofs": 480,
+  "hilbertLiftFormalProofs": 720,
+  "crtCases": 80,
+  "crtFormalProofs": 160,
+  "inverseCoefficientChecks": 3696,
+  "degreeFamilyChecks": 224,
+  "booleanMobiusChecks": 14329,
+  "negativeControls": 2,
+  "passed": true
+}

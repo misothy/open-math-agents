@@ -1,0 +1,105 @@
+{
+  "verdict": "PASS",
+  "subsets": 65552,
+  "small": [
+    {
+      "n": 4,
+      "max": 3,
+      "witness": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "n": 16,
+      "max": 8,
+      "witness": [
+        1,
+        2,
+        4,
+        5,
+        10,
+        11,
+        13,
+        14
+      ]
+    }
+  ],
+  "digit": [
+    {
+      "j": 1,
+      "n": 4,
+      "d": 1,
+      "size": 2,
+      "max": 2,
+      "ratio_numerator": 8,
+      "ratio_denominator": 4
+    },
+    {
+      "j": 2,
+      "n": 16,
+      "d": 3,
+      "size": 8,
+      "max": 14,
+      "ratio_numerator": 72,
+      "ratio_denominator": 16
+    },
+    {
+      "j": 3,
+      "n": 64,
+      "d": 4,
+      "size": 16,
+      "max": 41,
+      "ratio_numerator": 256,
+      "ratio_denominator": 64
+    },
+    {
+      "j": 4,
+      "n": 256,
+      "d": 5,
+      "size": 32,
+      "max": 122,
+      "ratio_numerator": 800,
+      "ratio_denominator": 256
+    },
+    {
+      "j": 5,
+      "n": 1024,
+      "d": 6,
+      "size": 64,
+      "max": 365,
+      "ratio_numerator": 2304,
+      "ratio_denominator": 1024
+    },
+    {
+      "j": 6,
+      "n": 4096,
+      "d": 8,
+      "size": 256,
+      "max": 3281,
+      "ratio_numerator": 12544,
+      "ratio_denominator": 4096
+    },
+    {
+      "j": 7,
+      "n": 16384,
+      "d": 9,
+      "size": 512,
+      "max": 9842,
+      "ratio_numerator": 32768,
+      "ratio_denominator": 16384
+    },
+    {
+      "j": 8,
+      "n": 65536,
+      "d": 10,
+      "size": 1024,
+      "max": 29525,
+      "ratio_numerator": 82944,
+      "ratio_denominator": 65536
+    }
+  ],
+  "pairChecks": 689893,
+  "averaging": 6000
+}

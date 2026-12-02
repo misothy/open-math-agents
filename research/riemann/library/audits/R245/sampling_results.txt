@@ -1,0 +1,1 @@
+{'sampler_cases': 756, 'product_distribution_cases': 75, 'field_round_gap_checks': 500, 'majority_repetitions': 201, 'negative_control': 'passed'}

@@ -1,0 +1,9 @@
+{
+  "local_priority_checks": 9126,
+  "adaptive_transcript_checks": 3000,
+  "exposure_budget_checks": 400,
+  "finite_minimax_matrices": 69700,
+  "exact_frontier_checks": 22960,
+  "total": 105186,
+  "status": "pass"
+}

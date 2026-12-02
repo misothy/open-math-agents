@@ -1,0 +1,12 @@
+{
+  "seed": 25202,
+  "cases": 320,
+  "outputs": 2620,
+  "gates": 8356,
+  "optimal": 110,
+  "suboptimal": 210,
+  "duplicate": 55,
+  "positiveLocal": 208,
+  "positiveShare": 162,
+  "maxExcess": 168
+}

@@ -1,0 +1,84 @@
+name: Riemann v2 pinned historical Lean audit
+on:
+  push:
+    branches: [riemann/v2-research]
+    paths:
+      - '.github/workflows/riemann-v2-historical-audit.yml'
+      - 'research/riemann/library/recover_audits_R266.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: riemann-v2-historical-audit
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      OMA_FC: /mnt/oma/fc
+      ELAN_HOME: /mnt/oma/elan
+      FC_SHA: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: v2
+          sparse-checkout: research/riemann/library
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 8d1fd56147992309c09f3a30f1a67d81be5cb55f
+          path: historical
+          sparse-checkout: |
+            research/riemann/query
+            research/riemann/ips
+          persist-credentials: false
+      - name: Recover pinned environment
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma
+          sudo chown "$(id -u):$(id -g)" /mnt/oma
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures.git
+          git -C "$OMA_FC" fetch --depth 1 origin "$FC_SHA"
+          git -C "$OMA_FC" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$OMA_FC" rev-parse HEAD)" = "$FC_SHA"
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-mnt-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      - name: Prepare pinned Lean and Mathlib
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          export PATH="$ELAN_HOME/bin:$PATH"
+          if [ "$HIT" != true ]; then
+            if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+              curl -sSfL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+              sh /tmp/elan-init.sh -y --default-toolchain none
+            fi
+            cd "$OMA_FC"
+            lake exe cache get
+          fi
+      - name: Execute exact historical manifest
+        run: |
+          set -euo pipefail
+          python3 v2/research/riemann/library/recover_audits_R266.py --self-test
+          python3 v2/research/riemann/library/recover_audits_R266.py --repo historical --fc "$OMA_FC" --out "$GITHUB_WORKSPACE/audit-logs"
+      - name: Print actual evidence
+        if: always()
+        run: |
+          if [ -d audit-logs ]; then
+            for f in audit-logs/*; do echo "=== $f ==="; cat "$f"; done
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: riemann-v2-historical-audit
+          path: audit-logs
+          if-no-files-found: warn

@@ -1,0 +1,138 @@
+{
+  "seed": 251,
+  "caseRows": [
+    {
+      "q": 3,
+      "d": 1,
+      "outputs": 9,
+      "oldBound": 18,
+      "exact": 18
+    },
+    {
+      "q": 3,
+      "d": 2,
+      "outputs": 27,
+      "oldBound": 27,
+      "exact": 36
+    },
+    {
+      "q": 5,
+      "d": 1,
+      "outputs": 25,
+      "oldBound": 100,
+      "exact": 100
+    },
+    {
+      "q": 5,
+      "d": 2,
+      "outputs": 125,
+      "oldBound": 250,
+      "exact": 300
+    },
+    {
+      "q": 5,
+      "d": 3,
+      "outputs": 625,
+      "oldBound": 625,
+      "exact": 800
+    },
+    {
+      "q": 7,
+      "d": 1,
+      "outputs": 49,
+      "oldBound": 294,
+      "exact": 294
+    },
+    {
+      "q": 7,
+      "d": 2,
+      "outputs": 343,
+      "oldBound": 1029,
+      "exact": 1176
+    },
+    {
+      "q": 7,
+      "d": 3,
+      "outputs": 2401,
+      "oldBound": 4802,
+      "exact": 5292
+    },
+    {
+      "q": 9,
+      "d": 1,
+      "outputs": 81,
+      "oldBound": 648,
+      "exact": 648
+    },
+    {
+      "q": 9,
+      "d": 2,
+      "outputs": 729,
+      "oldBound": 2916,
+      "exact": 3240
+    },
+    {
+      "q": 9,
+      "d": 3,
+      "outputs": 6561,
+      "oldBound": 13122,
+      "exact": 15552
+    },
+    {
+      "q": 11,
+      "d": 1,
+      "outputs": 121,
+      "oldBound": 1210,
+      "exact": 1210
+    },
+    {
+      "q": 11,
+      "d": 2,
+      "outputs": 1331,
+      "oldBound": 6655,
+      "exact": 7260
+    }
+  ],
+  "outputChecks": 12427,
+  "gateChecks": 35926,
+  "reuseChecks": 35926,
+  "shapeChecks": 4732,
+  "fftOutputs": 7407,
+  "fftCases": [
+    {
+      "q": 3,
+      "d": 1,
+      "outputs": 9,
+      "rawBitXorUpper": 162
+    },
+    {
+      "q": 3,
+      "d": 2,
+      "outputs": 27,
+      "rawBitXorUpper": 498
+    },
+    {
+      "q": 9,
+      "d": 1,
+      "outputs": 81,
+      "rawBitXorUpper": 2754
+    },
+    {
+      "q": 9,
+      "d": 2,
+      "outputs": 729,
+      "rawBitXorUpper": 24354
+    },
+    {
+      "q": 9,
+      "d": 3,
+      "outputs": 6561,
+      "rawBitXorUpper": 280962
+    }
+  ],
+  "hashCases": 409,
+  "hashLabels": 3851,
+  "hashRows": 1268,
+  "hashGates": 12362,
+  "depthMax": 17
+}

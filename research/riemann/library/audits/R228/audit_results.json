@@ -1,0 +1,9 @@
+{
+  "exhaustive_small_partitions": 530,
+  "communication_entries": 262404,
+  "rank_comparisons": 2120,
+  "one_way_message_checks": 530,
+  "four_by_four_partitions": 65536,
+  "identity_minor_checks": 17167690,
+  "status": "pass"
+}

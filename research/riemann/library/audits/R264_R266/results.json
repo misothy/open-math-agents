@@ -1,0 +1,62 @@
+{
+  "seedInitial": 264266,
+  "seedFinal": 2628527617,
+  "allPartitions": 66066,
+  "permutationSignatures": 1575970,
+  "signaturePermanentComparisons": 1035628,
+  "crossHybridComparisons": 169410,
+  "analyticBoundChecks": 1036316,
+  "phaseGridChecks": 250500,
+  "lowerConstructionCases": 36,
+  "randomGraphAverageChecks": 11,
+  "transitiveOrbitChecks": 1824,
+  "greedyCoverCases": 48,
+  "greedyCoverRectangles": 420,
+  "exhaustiveApproxUnions": 1218,
+  "approxBoundChecks": 2219,
+  "fullCompletenessOptima": 6,
+  "randomBlockUnions": 1000,
+  "representativeRoundingChecks": 90878,
+  "negativeControls": 1,
+  "finiteMaxima": [
+    {
+      "n": 1,
+      "byMinorityCellCount": {
+        "0": 1
+      }
+    },
+    {
+      "n": 2,
+      "byMinorityCellCount": {
+        "0": 2,
+        "1": 1,
+        "2": 1
+      }
+    },
+    {
+      "n": 3,
+      "byMinorityCellCount": {
+        "0": 6,
+        "1": 4,
+        "2": 3,
+        "3": 2,
+        "4": 2
+      }
+    },
+    {
+      "n": 4,
+      "byMinorityCellCount": {
+        "0": 24,
+        "1": 18,
+        "2": 14,
+        "3": 11,
+        "4": 9,
+        "5": 6,
+        "6": 6,
+        "7": 6,
+        "8": 4
+      }
+    }
+  ],
+  "passed": true
+}

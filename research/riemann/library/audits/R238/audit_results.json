@@ -1,0 +1,9 @@
+{
+  "exhaustive_trees": 109375,
+  "equality_cases": 661,
+  "zero_rigidity_equalities": 650,
+  "attaining_schedules": 132,
+  "reachable_nodes_checked": 8422,
+  "zero_weight_negative_control": "pass",
+  "status": "pass"
+}

@@ -1,0 +1,7 @@
+{
+  "constructive_parameter_checks": 10320,
+  "position_counts_checked": 275520,
+  "exhaustive_coverage_families": 3292,
+  "total": 289132,
+  "status": "pass"
+}

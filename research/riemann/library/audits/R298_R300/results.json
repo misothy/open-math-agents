@@ -1,0 +1,20 @@
+{
+  "seed": 298300,
+  "dpBrute": 220,
+  "domainPolicies": 1328547,
+  "weightedCases": 220,
+  "valuePolicies": 936,
+  "exhaustiveValuePolicies": 2304,
+  "averagingChecks": 3240,
+  "vertexCoverGraphs": 1094,
+  "vertexCoverDAGs": 100,
+  "commonCoreCases": 7,
+  "gateDAGs": 360,
+  "assignmentChecks": 10824,
+  "emittedStates": 29891,
+  "exactCostChecks": 720,
+  "strictDAGs": 35,
+  "fixedVertices": 26642,
+  "optimalVertices": 25237,
+  "negativeControls": 1
+}

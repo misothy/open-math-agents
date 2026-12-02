@@ -1,0 +1,10 @@
+{
+  "seed": 2942026,
+  "triples": 341376,
+  "ordered": 10000,
+  "negative": 8769,
+  "controls": 3,
+  "lineChecks": 133672,
+  "configurationSizes": 33,
+  "tailChecks": 2000
+}

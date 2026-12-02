@@ -1,0 +1,19 @@
+# R336 independent symbolic circuit review and operational consolidation
+
+Misothy / Project Riemann, 2026-12-01. No new R number: this checkpoint checks existing results and prepares publication, rather than inventing additional theorem claims. GitHub branch read returned HTTP 429 (heavy server load); no subsequent remote request or mutation attempted. Last confirmed remote R303 32b43fa0b0529d171ae4a09642675615267163d7; latest local mathematics R336; 33 unpublished iterations; historical 506/45 Lean count and one upstream merge unchanged. Local lean/lake/elan/gh unavailable. Prior official eligibility and upstream permission issues remain unresolved.
+
+## Symbolic audit
+The independent oracle evaluates the original R325 emitter and R334 shallow adjoint plus coordinate tangents in the free commutative semiring N[w], storing finite dictionaries from square-free weight masks to positive integer coefficients. Actual structural scopes (union of all reachable input blocks, independent of coefficients) are checked disjoint at EVERY emitted multiplication, including inactive nodes and formally zero operands. A coefficient dictionary is evaluated at every ancestor of a designated output. For the expected values, enumerate all assignments and directly run the two state machines in their own orders, without using the reset/parity decomposition. Each accepted assignment contributes one monomial to the total and the corresponding first and ordered second marginal dictionaries, removing the designated weights. Same-block second derivatives are zero. Equality compares complete dictionaries, not evaluations at selected points. The all-accepted controls force dense output support; empty accepting sets, both initial states, mixed variable orders, varying reset patterns and widths are included. Negative control x+x has coefficient 2 despite identical Boolean support.
+
+Results: 128 cases, 2,424 assignment iterations, 882 accepted assignments, 6,683,588 total emitted nodes (including inputs/constants), 3,471,284 syntactic multiplication checks, 1,920,702 symbolic ancestor gate evaluations, 50,980 exact monomial-pair products, 219,430 intermediate nonzero monomials, 7,940 exact output polynomial comparisons, 24,650 nonzero output coefficients, maximum six variables. Every expected polynomial matched and all output nonzero coefficients were 1. The audit is a finite exhaustive coefficient check on these instances, not a proof of correctness on arbitrary sizes, originality or Lean kernel verification.
+
+Run from the repository root:
+
+```
+python research/riemann/library/audits/R336_symbolic_review/symbolic_audit.py research/riemann/library/audits/R325_R327/audit.py research/riemann/library/audits/R334_R336/audit.py
+```
+
+Compare stdout byte-for-byte with symbolic_results.json. Standard library only. The imported R325 and R336 emitters are unchanged from their archived sources.
+
+## Recovery
+The R333 consolidated package and R336 supplement passed both recorded SHA-256 manifests. The new isolated preparation wrapper retains the full predecessor package and integrates R336 and this symbolic review into one pinned-baseline commit. The previous prepare tool verifies older proofs/audits and preserves previous artifacts; the new wrapper reruns the original R336 audit and symbolic review and compares their exact recorded outputs. See fixture_results.json for actual test status, not merely intended behavior. No production push or official submission is performed. A local owner can prepare a bundle from an authorized checkout after verifying the live remote baseline, then review and push by ordinary Git with no force. The user must initiate the owner-side workflow; it is not a bypass of the connector's rate limit. Prioritize actual publication before further routine unpublished refinements.

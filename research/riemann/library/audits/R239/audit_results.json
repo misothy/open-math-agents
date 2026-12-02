@@ -1,0 +1,9 @@
+{
+  "random_instances": 300,
+  "weighted_checks": 900,
+  "case_checks": 4662,
+  "assignments": 19243,
+  "matrix_products": 23613,
+  "leaf_updates": 7524,
+  "status": "pass"
+}

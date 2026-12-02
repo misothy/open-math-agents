@@ -1,0 +1,9 @@
+projective cases, comparisons: (6, 11016)
+exact coding equivalence maps, global shift tests: (4096, 1904640)
+long-tag cases, nonzero-difference checks: (100, 2380)
+compact cases, valid, invalid, unique, zero, tag checks, sizes: (6, 5894, 1058, 5894, 490, 666, [(1, 2, 3, 36, 134), (3, 2, 4, 46, 173), (5, 3, 5, 103, 399), (6, 3, 7, 105, 406), (7, 4, 9, 179, 700), (8, 4, 16, 179, 697)])
+Benchmark:
+8 4 16 old 387 1593 new 179 697
+16 4 16 old 761 3089 new 257 1009
+32 8 64 old 9955 41521 new 923 3665
+32 8 256 old 41191 196129 new 1067 4233

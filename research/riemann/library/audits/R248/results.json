@@ -1,0 +1,48 @@
+{
+  "arbitrary_message_plans": 360,
+  "roundtrip_plans": 360,
+  "visited_actual_states": 14452,
+  "local_transition_checks": 89100,
+  "frontier_cases": 1356,
+  "distinct_deviation_masses_summed": 4267,
+  "dual_checks": 25821,
+  "hull_segments_summed": 1536,
+  "nonlinear_example": {
+    "tree": {
+      "()": [
+        "0",
+        "1/2",
+        "1/2"
+      ],
+      "(0,)": [
+        "0",
+        "0",
+        "1"
+      ],
+      "(1,)": [
+        "0",
+        "0",
+        "1"
+      ],
+      "(2,)": [
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    "hull": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "1/2",
+        "0"
+      ],
+      [
+        "1",
+        "1/2"
+      ]
+    ]
+  }
+}

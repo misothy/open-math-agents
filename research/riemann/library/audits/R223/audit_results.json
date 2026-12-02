@@ -1,0 +1,74 @@
+{
+  "parameter_cases": 449,
+  "enumerated_multisets": 193046,
+  "strict_integrality_gaps": 8,
+  "single_sample_formula_checks": 84,
+  "infinite_family_parameter_checks": 99,
+  "examples": [
+    {
+      "n": 4,
+      "l": 1,
+      "h": 2,
+      "c": 3,
+      "upper": 2,
+      "optimum": 1
+    },
+    {
+      "n": 5,
+      "l": 1,
+      "h": 3,
+      "c": 3,
+      "upper": 2,
+      "optimum": 1
+    },
+    {
+      "n": 5,
+      "l": 2,
+      "h": 2,
+      "c": 4,
+      "upper": 3,
+      "optimum": 2
+    },
+    {
+      "n": 6,
+      "l": 1,
+      "h": 3,
+      "c": 3,
+      "upper": 2,
+      "optimum": 1
+    },
+    {
+      "n": 6,
+      "l": 1,
+      "h": 4,
+      "c": 3,
+      "upper": 2,
+      "optimum": 1
+    },
+    {
+      "n": 6,
+      "l": 1,
+      "h": 4,
+      "c": 4,
+      "upper": 3,
+      "optimum": 2
+    },
+    {
+      "n": 6,
+      "l": 2,
+      "h": 2,
+      "c": 3,
+      "upper": 2,
+      "optimum": 1
+    }
+  ],
+  "explicit_power_of_two_gap": {
+    "n": 8,
+    "l": 2,
+    "h": 4,
+    "c": 4,
+    "upper": 3,
+    "optimum": 2
+  },
+  "status": "pass"
+}

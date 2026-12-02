@@ -1,0 +1,1 @@
+{"counts": {"catalogs": 41, "closed_formula_checks": 105, "coefficient_tuples": 203902, "constraints_checked": 63314, "exact_frontier_duals": 205, "exact_rigidity_duals": 41, "exhaustive_catalog_comparisons": 21, "minimal_false_supports": 7582, "minimal_true_supports": 4234}, "q11_d5_K_B": [["0", "6/11"], ["3/22", "6/11"], ["3/11", "6/11"], ["9/22", "6/11"], ["6/11", "6/11"]]}

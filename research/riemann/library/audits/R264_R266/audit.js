@@ -1,0 +1,44 @@
+// R264–R266 independent finite combinatorial and weighted rectangle regression. Node.js, no dependencies.
+console.log(JSON.stringify((function audit(){
+  let seed=264266;const rng=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed};const pick=n=>(rng()>>>8)%n;const assert=(v,m)=>{if(!v)throw Error(m)};
+  const pc=v=>{let s=0;for(;v;v&=v-1)s++;return s};
+  const fact=n=>{let a=1;for(let i=2;i<=n;i++)a*=i;return a};
+  function perms(n){let out=[];function go(a,used){if(a.length===n){out.push(a);return}for(let j=0;j<n;j++)if(!(used&(1<<j)))go([...a,j],used|(1<<j))}go([],0);return out}
+  function perm(n,allowed){let dp=new Float64Array(1<<n);dp[0]=1;for(let s=0;s<(1<<n)-1;s++){let i=pc(s);if(dp[s])for(let j=0;j<n;j++)if(!(s&(1<<j))&&allowed(i,j))dp[s|(1<<j)]+=dp[s]}return dp[(1<<n)-1]}
+  function sig(P,n,pi){let R=0,C=0;for(let i=0;i<n;i++)if(P[i*n+pi[i]]){R|=1<<i;C|=1<<pi[i]}return R+(C<<n)}
+  function statsOf(P,n,ps){let m=new Map;for(let pi of ps){let s=sig(P,n,pi);m.set(s,(m.get(s)||0)+1)}return m}
+  const out={allPartitions:0,permutationSignatures:0,signaturePermanentComparisons:0,crossHybridComparisons:0,analyticBoundChecks:0,phaseGridChecks:0,lowerConstructionCases:0,randomGraphAverageChecks:0,transitiveOrbitChecks:0,greedyCoverCases:0,greedyCoverRectangles:0,exhaustiveApproxUnions:0,approxBoundChecks:0,fullCompletenessOptima:0,randomBlockUnions:0,representativeRoundingChecks:0,negativeControls:0,finiteMaxima:[]};
+  const H=t=>t===0||t===1?0:-t*Math.log(t)-(1-t)*Math.log(1-t);
+  const exponent=a=>Math.min(-Math.log(1-a),H(1-Math.sqrt(1-a)));
+  const phi=(a,t)=>t===0?Math.log(1-a):t*Math.log(t)+(1-t)*Math.log(Math.min(1-t,(1-a)/(1-t)));
+  for(let ia=1;ia<=500;ia++){let a=ia/1000;let mx=-exponent(a);for(let it=0;it<=500;it++){let t=it/1000;assert(phi(a,t)<=mx+1e-12,"endpoint maximum");out.phaseGridChecks++}}
+  for(let n=1;n<=4;n++){let ps=perms(n),N=n*n;let maxima={};for(let mask=0;mask<2**N;mask++){let P=Array.from({length:N},(_,i)=>(mask>>i)&1),red=pc(mask),b=Math.min(red,N-red);let S=statsOf(P,n,ps);out.allPartitions++;out.permutationSignatures+=ps.length;let best=Math.max(...S.values());maxima[b]=Math.max(maxima[b]||0,best);
+      // Exact independent permanent product for every nonempty signature.
+      for(let [s,v] of S){let R=s&((1<<n)-1),C=s>>n,k=pc(R),r=Array.from({length:n},(_,i)=>i).filter(i=>R&(1<<i)),c=Array.from({length:n},(_,i)=>i).filter(i=>C&(1<<i)),rb=Array.from({length:n},(_,i)=>i).filter(i=>!(R&(1<<i))),cb=Array.from({length:n},(_,i)=>i).filter(i=>!(C&(1<<i)));
+        assert(pc(C)===k&&v===perm(k,(i,j)=>P[r[i]*n+c[j]])*perm(n-k,(i,j)=>!P[rb[i]*n+cb[j]]),"block permanent");out.signaturePermanentComparisons++;
+        if(b>0){let a=b/N,t=Math.min(k,n-k)/n;assert(Math.log(v/fact(n))<=n*phi(a,t)+8*(1+Math.log(n)),"finite entropy bound");out.analyticBoundChecks++}
+      }
+      if(n<=3||mask%251===0){for(let p of ps)for(let q of ps){let rows=Array(n).fill(0),cols=Array(n).fill(0);for(let i=0;i<n;i++){if(P[i*n+p[i]]){rows[i]++;cols[p[i]]++}if(!P[i*n+q[i]]){rows[i]++;cols[q[i]]++}}assert(rows.every(x=>x===1)&&cols.every(x=>x===1)?sig(P,n,p)===sig(P,n,q):sig(P,n,p)!==sig(P,n,q),"hybrid iff signature");out.crossHybridComparisons++}}
+    }out.finiteMaxima.push({n,byMinorityCellCount:maxima})}
+  // Larger explicit block and random graph lower constructions; exact subset-DP permanent.
+  for(let n=4;n<=11;n++)for(const a of [0.125,0.25,1/3,0.4,0.5]){let m=Math.floor((1-a)*n*n+1e-10);if(m<Math.ceil(a*n*n-1e-10))continue;let b=Math.floor(Math.sqrt(m)),k=n-b;if(m-b*b<=2*b*k){let P=Array(n*n).fill(1);for(let i=k;i<n;i++)for(let j=k;j<n;j++)P[i*n+j]=0;let extras=m-b*b;for(let i=0;i<n&&extras;i++)for(let j=0;j<n&&extras;j++)if((i<k)!==(j<k)){P[i*n+j]=0;extras--}assert(extras===0&&P.filter(x=>!x).length===m,"balanced construction");let p=perm(k,(i,j)=>P[i*n+j]),q=perm(b,(i,j)=>!P[(i+k)*n+j+k]);assert(p*q===fact(k)*fact(b),"complete block construction");out.lowerConstructionCases++}
+    let P=Array(n*n).fill(0);for(let t=0;t<20;t++){let ids=Array.from({length:n*n},(_,i)=>i);for(let i=ids.length-1;i>0;i--){let j=pick(i+1);[ids[i],ids[j]]=[ids[j],ids[i]]}P.fill(0);for(let i=0;i<m;i++)P[ids[i]]=1;let p=perm(n,(i,j)=>P[i*n+j]);let deg=Array.from({length:n},(_,i)=>P.slice(i*n,(i+1)*n).reduce((a,b)=>a+b,0));if(deg.every(x=>x>0)&&p){let breg=deg.reduce((s,d)=>s+Math.log(fact(d))/d,0);assert(Math.log(p)<=breg+1e-10,"Bregman finite check");out.analyticBoundChecks++}}
+  }
+  for(let n=1;n<=3;n++){let ps=perms(n),N=n*n;for(let m=n;m<=N;m++){let sum=0,count=0;for(let mask=0;mask<2**N;mask++)if(pc(mask)===m){count++;for(let p of ps)if(p.every((j,i)=>mask&(1<<(i*n+j))))sum++}let expected=fact(n);for(let j=0;j<n;j++)expected*=(m-j)/(N-j);assert(Math.abs(sum/count-expected)<1e-10,"random graph average");out.randomGraphAverageChecks++}}
+  for(let n=2;n<=5;n++){let ps=perms(n),N=ps.length;for(let t=0;t<12;t++){let P=Array.from({length:n*n},()=>pick(2)),S=statsOf(P,n,ps),s=[...S].sort((a,b)=>b[1]-a[1])[0][0],B=ps.filter(pi=>sig(P,n,pi)===s),ind=new Map(ps.map((p,i)=>[p.join(","),i]));let orbit=ps.map(g=>B.map(p=>ind.get(p.map(j=>g[j]).join(","))));let loads=Array(N).fill(0);for(let R of orbit)for(let x of R)loads[x]++;assert(loads.every(x=>x===B.length),"transitive equal incidence");out.transitiveOrbitChecks+=N;let todo=new Set(Array.from({length:N},(_,i)=>i)),used=0;while(todo.size){let old=todo.size;let best=orbit.reduce((a,b)=>b.filter(x=>todo.has(x)).length>a.filter(x=>todo.has(x)).length?b:a,[]);assert(best.filter(x=>todo.has(x)).length*N>=old*B.length,"greedy average");for(let x of best)todo.delete(x);assert(todo.size<old,"greedy progress");used++}assert(used<=Math.ceil((Math.log(N)+1)*N/B.length),"greedy bound");out.greedyCoverCases++;out.greedyCoverRectangles+=used}}
+  function fullBucketMin(w,r){let best=Infinity,loads=Array(r).fill(0);function go(i){if(i===w.length){best=Math.min(best,loads.reduce((s,x)=>s+x*x,0)-w.reduce((s,x)=>s+x*x,0));return}for(let j=0;j<r;j++){loads[j]+=w[i];go(i+1);loads[j]-=w[i]}}go(0);return best}
+  function inspect(M,L,R,w,r){let S=w.length,li=L.map((_,i)=>L.slice(0,i).filter(s=>s===L[i]).length),ri=R.map((_,i)=>R.slice(0,i).filter(s=>s===R[i]).length),nl=w.map((_,s)=>L.filter(x=>x===s).length),nr=w.map((_,s)=>R.filter(x=>x===s).length);let rho=0,eps=0;
+    for(let i=0;i<L.length;i++)for(let j=0;j<R.length;j++)if(M[i*R.length+j]){let s=L[i],t=R[j];if(s===t)rho+=w[s]/(nl[s]*nr[s]);else eps+=w[s]*w[t]/(nl[s]*nr[t])}let delta=Math.max(...w);assert(eps+delta*rho+1e-10>=rho*rho/r,"approx lower");out.approxBoundChecks++;return{rho,eps,nl,nr}}
+  // Exhaustively enumerate unions of at most two rectangles on three singleton signatures.
+  let rect=[];for(let a=0;a<8;a++)for(let b=0;b<8;b++){let m=0;for(let i=0;i<3;i++)for(let j=0;j<3;j++)if((a&(1<<i))&&(b&(1<<j)))m|=1<<(3*i+j);rect.push(m)}rect=[...new Set(rect)];
+  for(let w of [[1/3,1/3,1/3],[.5,.3,.2],[.8,.15,.05]])for(let r=1;r<=2;r++){let best=Infinity;let unions=r===1?rect:[...new Set(rect.flatMap(a=>rect.map(b=>a|b)))];for(let m of unions){let M=Array.from({length:9},(_,i)=>(m>>i)&1),v=inspect(M,[0,1,2],[0,1,2],w,r);out.exhaustiveApproxUnions++;if(Math.abs(v.rho-1)<1e-10)best=Math.min(best,v.eps)}assert(Math.abs(best-fullBucketMin(w,r))<1e-10,"exact bucket optimum");out.fullCompletenessOptima++}
+  for(let t=0;t<1000;t++){let S=1+pick(4),r=1+pick(3),L=[],R=[],w=Array.from({length:S},()=>1+pick(8));let den=w.reduce((a,b)=>a+b);w=w.map(x=>x/den);for(let s=0;s<S;s++){L.push(...Array(1+pick(3)).fill(s));R.push(...Array(1+pick(3)).fill(s))}let rows=Array.from({length:r},()=>L.map(()=>pick(2))),cols=Array.from({length:r},()=>R.map(()=>pick(2))),M=L.flatMap((_,i)=>R.map((_,j)=>+rows.some((a,h)=>a[i]&&cols[h][j])));if(t%5===0){for(let s=0;s<S;s++){let h=pick(r);for(let i=0;i<L.length;i++)if(L[i]===s)rows[h][i]=1;for(let j=0;j<R.length;j++)if(R[j]===s)cols[h][j]=1}M=L.flatMap((_,i)=>R.map((_,j)=>+rows.some((a,h)=>a[i]&&cols[h][j])))}
+    let v=inspect(M,L,R,w,r);let sumCov=0,sumErr=0,count=0;
+    function round(s,labs){if(s===S){let loads=Array(r).fill(0),self=0,cov=0;for(let i=0;i<S;i++)if(labs[i]>=0){loads[labs[i]]+=w[i];self+=w[i]**2;cov+=w[i]}sumCov+=cov;sumErr+=loads.reduce((a,b)=>a+b*b,0)-self;count++;return}
+      for(let i=0;i<L.length;i++)if(L[i]===s)for(let j=0;j<R.length;j++)if(R[j]===s)round(s+1,[...labs,rows.findIndex((a,h)=>a[i]&&cols[h][j])])}
+    round(0,[]);assert(Math.abs(sumCov/count-v.rho)<1e-9&&sumErr/count<=v.eps+1e-9,"rounding expectation");out.representativeRoundingChecks+=count;if(Math.abs(v.rho-1)<1e-9)assert(v.eps+1e-9>=fullBucketMin(w,r),"bucket exact lower");out.randomBlockUnions++;
+  }
+  // Distinct signatures with uniform mass: one full rectangle accepts all, but also all cross pairs.
+  assert(inspect([1,1,1,1],[0,1],[0,1],[.5,.5],1).eps===.5,"cross error control");out.negativeControls++;
+  return {seedInitial:264266,seedFinal:seed,...out,passed:true};
+})(), null, 2));
